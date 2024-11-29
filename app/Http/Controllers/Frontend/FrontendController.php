@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use App\Models\AboutUs;
+use App\Models\Blog;
+use App\Models\Career;
+use App\Models\OurTeam;
+use App\Models\Service;
+use App\Models\ServiceCategory;
+use App\Models\Setting;
+use App\Models\User;
+use App\Models\WhoWeAre;
+use Illuminate\Http\Request;
+
+class FrontendController extends Controller
+{
+    public function Index()
+    {
+        $services = Service::where('status', 'active')
+            ->whereHas('serviceDetail.category', function ($q) {
+                $q->where('name', 'home');
+            })
+            ->latest()
+            ->take(8)
+            ->get();
+
+        $blog = Blog::where('status', 'active')->latest()->take(3)->get();
+
+        $who_we_are = WhoWeAre::where('id', 1)->latest()->get()->first();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are'));
+    } // End Method
+
+    public function ServiceList()
+    {
+        $services = Service::where('status', 'active')->latest()->get();
+        return view('frontend.pages.our_services', compact('services'));
+    } // End Method
+
+    public function ServiceDetails($slug)
+    {
+        $service = Service::where('slug', $slug)->first();
+        return view('frontend.details.service_details', compact('service'));
+    } // End Method
+
+    public function ContactUs()
+    {
+        return view('frontend.pages.contact_us');
+    } // End Method
+
+    public function AboutUs()
+    {
+        $about_us = AboutUs::where('id', 1)->latest()->get()->first();
+
+        $about_message = AboutUs::where('id', 2)->latest()->get()->first();
+
+        $our_team = OurTeam::where('status', 'active')->latest()->get();
+
+        return view('frontend.pages.about_us', compact('about_us', 'about_message', 'our_team'));
+    } // End Method
+
+    public function BlogList()
+    {
+        $blog = Blog::where('status', 'active')->latest()->get();
+        return view('frontend.pages.our_blog', compact('blog'));
+    } // End Method
+
+    public function BlogDetails($slug)
+    {
+        $blog = Blog::where('slug', $slug)->first();
+        $author = User::where('id', $blog->created_by)->first()->name;
+        return view('frontend.details.blog_details', compact('blog', 'author'));
+    } // End Method
+
+    public function PrivacyPolicy()
+    {
+        return view('frontend.pages.privacy_policy');
+    } // End Method
+
+    public function TermsConditions()
+    {
+        return view('frontend.pages.terms_conditions');
+    } // End Method
+
+    public function TeamList()
+    {
+        $team = OurTeam::where('status', 'active')->latest()->get();
+        $top_level_team = $team->filter(function ($item) {
+            return $item->type == 'top_level';
+        });
+        $student_level_team = $team->filter(function ($item) {
+            return $item->type == 'student_level';
+        });
+        return view('frontend.pages.our_team', compact('team', 'top_level_team', 'student_level_team'));
+    } // End Method
+
+    public function CareerList()
+    {
+        $career = Career::where('status', 'active')->latest()->get();
+        return view('frontend.pages.career', compact('career'));
+    } // End Method
+
+    public function CareerDetails($slug)
+    {
+        $job_application = Career::where('slug', $slug)->first();
+        return view('frontend.details.job_details', compact('job_application'));
+    } // End Method
+}
