@@ -1,19 +1,42 @@
 @extends('frontend.master')
 
-@section('frontend_title', 'Home | Mohammad A Zaman - Chartered Accountants')
+@section('frontend_title', 'Home | Trip Travello')
 
 @section('frontend_content')
 
-    {{-- ############### SLIDER ############### --}}
-    @include('frontend.home.slider')
+    {{-- ############### Hero Wrapper ############### --}}
+    @include('frontend.home.hero_wrapper')
 
-    {{-- ############### WHO WE ARE ############### --}}
-    @include('frontend.home.who_we_are')
+    {{-- ############### Start Info ############### --}}
+    @include('frontend.home.start_info')
 
-    {{-- ############### SERVICES ############### --}}
-    @include('frontend.home.services')
+    <div class="section-block"></div>
 
-    {{-- ############### BLOG ############### --}}
-    @include('frontend.home.blog')
+    {{-- ############### Round Trip ############### --}}
+    @include('frontend.home.round_trip')
+
+    {{-- ############### Hotel Area ############### --}}
+    @include('frontend.home.hotel_area')
+
+    {{-- ############### Destination Area ############### --}}
+    @include('frontend.home.destination_area')
+
+    {{-- ############### Car Area ############### --}}
+    @include('frontend.home.car_area')
+
+    {{-- ############### Testimonial Area ############### --}}
+    @include('frontend.home.testimonial_area')
+
+    {{-- ############### CTA Area ############### --}}
+    @include('frontend.home.cta_area')
+
+    {{-- ############### Blog Area ############### --}}
+    @include('frontend.home.blog_area')
+
+    {{-- ############### Mobile Area ############### --}}
+    @include('frontend.home.mobile_area')
+
+    {{-- ############### Client Logo ############### --}}
+    @include('frontend.home.client_logo')
 
 @endsection
