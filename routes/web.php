@@ -40,9 +40,9 @@ Route::group(
             function () {
                 Route::get('/services', 'ServiceList')->name('services.list');
                 Route::get('/services/{slug}', 'ServiceDetails')->name('service.details');
-                Route::get('/contact-us', 'ContactUs')->name('contact-us');
-                Route::get('/about-us', 'AboutUs')->name('about-us');
-                Route::get('/blog', 'BlogList')->name('blog.list');
+                Route::get('/contact-us', 'ContactUs')->name('contact.us');
+                Route::get('/about-us', 'AboutUs')->name('about.us');
+                Route::get('/blog', 'BlogList')->name('blog');
                 Route::get('/blog/{slug}', 'BlogDetails')->name('blog.details');
                 Route::get('/privacy-policy', 'PrivacyPolicy')->name('privacy.policy');
                 Route::get('/terms-conditions', 'TermsConditions')->name('terms.conditions');

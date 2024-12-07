@@ -6,7 +6,7 @@
             <div class="col-lg-3 responsive-column">
                 <div class="footer-item">
                     <div class="footer-logo padding-bottom-30px">
-                        <a href="index.html" class="foot__logo"><img src="{{ asset('/frontend/images/logo.png') }}" alt="logo" /></a>
+                        <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset('/frontend/images/logo.png') }}" width="150" alt="logo" /></a>
                     </div>
                     <p class="footer__desc">
                         Morbi convallis bibendum urna ut viverra. Maecenas consequat
