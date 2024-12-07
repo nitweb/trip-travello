@@ -107,4 +107,34 @@ class FrontendController extends Controller
         $job_application = Career::where('slug', $slug)->first();
         return view('frontend.details.job_details', compact('job_application'));
     } // End Method
+
+    public function Flight()
+    {
+        return view('frontend.pages.flight');
+    }
+
+    public function Hotel()
+    {
+        return view('frontend.pages.hotel');
+    }
+
+    public function VisaTourist()
+    {
+        return view('frontend.pages.visa_tourist');
+    }
+
+    public function VisaStudent()
+    {
+        return view('frontend.pages.visa_student');
+    }
+
+    public function VisaWorkPermit()
+    {
+        return view('frontend.pages.visa_work_permit');
+    }
+
+    public function VisaMedical()
+    {
+        return view('frontend.pages.visa_medical');
+    }
 }

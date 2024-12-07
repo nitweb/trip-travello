@@ -21,15 +21,15 @@
                                 <ul>
                                     <li><a href="{{ route('frontend.index') }}">Home</a></li>
                                     <li><a href="{{ route('frontend.about.us') }}">About Us</a></li>
-                                    <li><a href="#!">Flight</a></li>
-                                    <li><a href="#!">Hotel</a></li>
+                                    <li><a href="{{ route('frontend.flight') }}">Flight</a></li>
+                                    <li><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
                                     <li>
                                         <a href="#">Visa <i class="la la-angle-down"></i></a>
                                         <ul class="dropdown-menu-item">
-                                            <li><a href="#!">Tourist Visa</a></li>
-                                            <li><a href="#!">Student Visa</a></li>
-                                            <li><a href="#!">Work Permit Visa</a></li>
-                                            <li><a href="#!">Medical Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa.tourist') }}">Tourist Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa.student') }}">Student Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa.work.permit') }}">Work Permit Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa.medical') }}">Medical Visa</a></li>
                                         </ul>
                                     </li>
                                     <li><a href="{{ route('frontend.blog') }}">News</a></li>

@@ -50,6 +50,12 @@ Route::group(
                 Route::get('/career', 'CareerList')->name('career.list');
                 Route::get('/job/{slug}', 'CareerDetails')->name('career.details');
                 Route::get('/who-we-are', 'WhoWeAre')->name('who.we.are');
+                Route::get('/flight', 'Flight')->name('flight');
+                Route::get('/hotel', 'Hotel')->name('hotel');
+                Route::get('/visa/tourist', 'VisaTourist')->name('visa.tourist');
+                Route::get('/visa/student', 'VisaStudent')->name('visa.student');
+                Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
+                Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
             },
         );
     },
