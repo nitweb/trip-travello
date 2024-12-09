@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title . ' | MAZ-CA')
+@section('admin_title', $title . ' | Trip Travello')
 
 @section('admin_content')
 
@@ -41,7 +41,7 @@
                                         </thead>
 
                                         <tbody>
-                                            @foreach ($about_message as $key => $item)
+                                            @foreach ($who_we_are as $key => $item)
                                                 <tr>
                                                     <td>
                                                         <div class="table_about_us_list_image" style="background-image: url({{ asset($item->about_us_image) }});"></div>
@@ -49,7 +49,7 @@
                                                     <td>{!! $item->description !!}</td>
                                                     <td>
                                                         <div class="table_actions">
-                                                            <a href="{{ route('admin.about-message.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
+                                                            <a href="{{ route('admin.who-we-are.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>

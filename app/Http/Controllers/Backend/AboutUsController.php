@@ -67,7 +67,7 @@ class AboutUsController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $about_us_image->getClientOriginalExtension();
                 $image = $manager->read($about_us_image);
-                // $image->resize(464, 500);
+                $image->resize(600, 546);
                 $image->toJpeg(80)->save(base_path('public/uploads/about_us/' . $name_gen));
                 $data->about_us_image = 'uploads/about_us/' . $name_gen;
             }
@@ -90,16 +90,16 @@ class AboutUsController extends Controller
         }
     } // End Method
 
-    public function AboutMessageList()
+    public function WhoWeAreList()
     {
-        $title = 'Chairman Message';
+        $title = 'Who We Are?';
 
-        $about_message = AboutUs::where('id', '=', 2)->latest()->take(1)->get();
+        $who_we_are = AboutUs::where('id', '=', 2)->latest()->take(1)->get();
 
-        return view('backend.about_message.list', compact('title', 'about_message'));
+        return view('backend.about_us.who_we_are.list', compact('title', 'who_we_are'));
     } // End Method
 
-    public function AboutMessageEdit($id)
+    public function WhoWeAreEdit($id)
     {
         $title = 'Chairman Message Edit';
 
@@ -108,7 +108,7 @@ class AboutUsController extends Controller
         return view('backend.about_message.edit', compact('title', 'about_message'));
     } // End Method
 
-    public function AboutMessageUpdate(Request $request)
+    public function WhoWeAreUpdate(Request $request)
     {
         DB::beginTransaction();
 

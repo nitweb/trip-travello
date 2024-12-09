@@ -189,6 +189,48 @@ Route::group(
             },
         );
 
+        // Who We Are? All Routes
+        Route::group(
+            [
+                'prefix' => 'who-we-are',
+                'controller' => AboutUsController::class,
+                'as' => 'who-we-are.',
+            ],
+            function () {
+                Route::get('/list', 'WhoWeAreList')->name('list');
+                Route::get('/edit/{id}', 'WhoWeAreEdit')->name('edit');
+                Route::post('/update', 'WhoWeAreUpdate')->name('update');
+            },
+        );
+
+        // What We Do? All Routes
+        Route::group(
+            [
+                'prefix' => 'about-us',
+                'controller' => AboutUsController::class,
+                'as' => 'about-us.',
+            ],
+            function () {
+                Route::get('/list', 'AboutUsList')->name('list');
+                Route::get('/edit/{id}', 'AboutUsEdit')->name('edit');
+                Route::post('/update', 'AboutUsUpdate')->name('update');
+            },
+        );
+
+        // Our Mission All Routes
+        Route::group(
+            [
+                'prefix' => 'about-us',
+                'controller' => AboutUsController::class,
+                'as' => 'about-us.',
+            ],
+            function () {
+                Route::get('/list', 'AboutUsList')->name('list');
+                Route::get('/edit/{id}', 'AboutUsEdit')->name('edit');
+                Route::post('/update', 'AboutUsUpdate')->name('update');
+            },
+        );
+
         // Chairman Message All Routes
         Route::group(
             [

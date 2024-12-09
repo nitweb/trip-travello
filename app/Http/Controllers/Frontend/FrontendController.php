@@ -54,11 +54,11 @@ class FrontendController extends Controller
     {
         $about_us = AboutUs::where('id', 1)->latest()->get()->first();
 
-        $about_message = AboutUs::where('id', 2)->latest()->get()->first();
+        $who_we_are = AboutUs::where('id', 2)->latest()->get()->first();
 
         $our_team = OurTeam::where('status', 'active')->latest()->get();
 
-        return view('frontend.pages.about_us', compact('about_us', 'about_message', 'our_team'));
+        return view('frontend.pages.about_us', compact('about_us', 'who_we_are', 'our_team'));
     } // End Method
 
     public function BlogList()

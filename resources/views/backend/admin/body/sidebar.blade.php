@@ -47,6 +47,9 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">About Us</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.who-we-are.list') }}">Who We Are?</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">What We Do?</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">Our Mission</a></li>
                 </ul>
             </li>
 
