@@ -6716,8 +6716,8 @@ body.layout-3 .main-footer {
 }
 
 .main-sidebar .sidebar-brand a .header-logo {
-    height: 50px;
-    width: 50%;
+    height: 40px;
+    /* width: 50%; */
 }
 
 .main-sidebar .sidebar-brand a .logo-name {

@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', 'Dashboard | MAZ-CA')
+@section('admin_title', 'Dashboard | Trip Travello')
 
 @section('admin_content')
 

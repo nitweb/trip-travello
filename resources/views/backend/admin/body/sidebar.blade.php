@@ -4,8 +4,8 @@
 
         <div class="sidebar-brand">
             <a href="{{ route('admin.dashboard') }}">
-                <img alt="image" src="{{ asset('/backend/assets/img/favicon_lg.svg') }}" class="header-logo" />
-                <span class="logo-name">MAZ-CA</span>
+                <img alt="image" src="{{ asset('/favicon.svg') }}" class="header-logo" />
+                <span class="logo-name">Trip Travello</span>
             </a>
         </div>
 
@@ -30,7 +30,7 @@
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.slider.list') ? 'active' : '' }}">
+            {{-- <li class="dropdown {{ request()->routeIs('admin.slider.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>
                     <span>Who We Are</span>
@@ -38,7 +38,7 @@
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.who-we-are.list') }}">Who We Are List</a></li>
                 </ul>
-            </li>
+            </li> --}}
 
             <li class="dropdown {{ request()->routeIs('admin.about-us.list') || request()->routeIs('admin.who-we-are.list') || request()->routeIs('admin.what-we-do.list') || request()->routeIs('admin.our-mission.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">

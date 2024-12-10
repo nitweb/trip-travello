@@ -9,7 +9,7 @@
     <title>@yield('frontend_title')</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('/frontend/images/favicon.png') }}" />
+    <link rel="icon" href="{{ asset('/favicon.svg') }}" />
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet" />
