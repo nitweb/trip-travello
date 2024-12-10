@@ -40,20 +40,20 @@
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.about-us.list') ? 'active' : '' }}">
+            <li class="dropdown {{ request()->routeIs('admin.about-us.list') || request()->routeIs('admin.who-we-are.list') || request()->routeIs('admin.what-we-do.list') || request()->routeIs('admin.our-mission.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>
                     <span>About Us</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">About Us</a></li>
-                    <li><a class="nav-link" href="{{ route('admin.who-we-are.list') }}">Who We Are?</a></li>
-                    <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">What We Do?</a></li>
-                    <li><a class="nav-link" href="{{ route('admin.about-us.list') }}">Our Mission</a></li>
+                    <li class="{{ request()->routeIs('admin.about-us.list') ? 'active' : '' }}"><a class="nav-link" href="{{ route('admin.about-us.list') }}">About Us</a></li>
+                    <li class="{{ request()->routeIs('admin.who-we-are.list') ? 'active' : '' }}"><a class="nav-link" href="{{ route('admin.who-we-are.list') }}">Who We Are?</a></li>
+                    <li class="{{ request()->routeIs('admin.what-we-do.list') ? 'active' : '' }}"><a class="nav-link" href="{{ route('admin.what-we-do.list') }}">What We Do?</a></li>
+                    <li class="{{ request()->routeIs('admin.our-mission.list') ? 'active' : '' }}"><a class="nav-link" href="{{ route('admin.our-mission.list') }}">Our Mission</a></li>
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.about-message.list') ? 'active' : '' }}">
+            {{-- <li class="dropdown {{ request()->routeIs('admin.about-message.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>
                     <span>Chairman Message</span>
@@ -61,7 +61,7 @@
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.about-message.list') }}">Chairman Message</a></li>
                 </ul>
-            </li>
+            </li> --}}
 
             <li class="dropdown {{ request()->routeIs('admin.our-team.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">

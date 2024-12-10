@@ -54,13 +54,12 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <img src="{{ asset('/frontend/images/img22.jpg') }}" alt="about-img" />
+                            <img src="{{ asset($what_we_do->about_us_image) }}" alt="about-img" />
                         </div>
                         <div class="card-body">
                             <h3 class="card-title mb-2">What We Do?</h3>
                             <p class="card-text">
-                                Duis cursus lectus sed dui imperdiet, id pharetra nunc
-                                ullamcorper donec luctus.
+                                {!! $what_we_do->description !!}
                             </p>
                         </div>
                     </div>
@@ -68,13 +67,12 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <img src="{{ asset('/frontend/images/img23.jpg') }}" alt="about-img" />
+                            <img src="{{ asset($our_mission->about_us_image) }}" alt="about-img" />
                         </div>
                         <div class="card-body">
                             <h3 class="card-title mb-2">Our Mission</h3>
                             <p class="card-text">
-                                Duis cursus lectus sed dui imperdiet, id pharetra nunc
-                                ullamcorper donec luctus.
+                                {!! $our_mission->description !!}
                             </p>
                         </div>
                     </div>

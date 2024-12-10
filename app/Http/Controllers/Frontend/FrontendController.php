@@ -56,9 +56,13 @@ class FrontendController extends Controller
 
         $who_we_are = AboutUs::where('id', 2)->latest()->get()->first();
 
+        $what_we_do = AboutUs::where('id', 3)->latest()->get()->first();
+
+        $our_mission = AboutUs::where('id', 4)->latest()->get()->first();
+
         $our_team = OurTeam::where('status', 'active')->latest()->get();
 
-        return view('frontend.pages.about_us', compact('about_us', 'who_we_are', 'our_team'));
+        return view('frontend.pages.about_us', compact('about_us', 'who_we_are', 'what_we_do', 'our_mission', 'our_team'));
     } // End Method
 
     public function BlogList()

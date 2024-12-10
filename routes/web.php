@@ -206,44 +206,44 @@ Route::group(
         // What We Do? All Routes
         Route::group(
             [
-                'prefix' => 'about-us',
+                'prefix' => 'what-we-do',
                 'controller' => AboutUsController::class,
-                'as' => 'about-us.',
+                'as' => 'what-we-do.',
             ],
             function () {
-                Route::get('/list', 'AboutUsList')->name('list');
-                Route::get('/edit/{id}', 'AboutUsEdit')->name('edit');
-                Route::post('/update', 'AboutUsUpdate')->name('update');
+                Route::get('/list', 'WhatWeDoList')->name('list');
+                Route::get('/edit/{id}', 'WhatWeDoEdit')->name('edit');
+                Route::post('/update', 'WhatWeDoUpdate')->name('update');
             },
         );
 
         // Our Mission All Routes
         Route::group(
             [
-                'prefix' => 'about-us',
+                'prefix' => 'our-mission',
                 'controller' => AboutUsController::class,
-                'as' => 'about-us.',
+                'as' => 'our-mission.',
             ],
             function () {
-                Route::get('/list', 'AboutUsList')->name('list');
-                Route::get('/edit/{id}', 'AboutUsEdit')->name('edit');
-                Route::post('/update', 'AboutUsUpdate')->name('update');
+                Route::get('/list', 'OurMissionList')->name('list');
+                Route::get('/edit/{id}', 'OurMissionEdit')->name('edit');
+                Route::post('/update', 'OurMissionUpdate')->name('update');
             },
         );
 
         // Chairman Message All Routes
-        Route::group(
-            [
-                'prefix' => 'about-message',
-                'controller' => AboutUsController::class,
-                'as' => 'about-message.',
-            ],
-            function () {
-                Route::get('/list', 'AboutMessageList')->name('list');
-                Route::get('/edit/{id}', 'AboutMessageEdit')->name('edit');
-                Route::post('/update', 'AboutMessageUpdate')->name('update');
-            },
-        );
+        // Route::group(
+        //     [
+        //         'prefix' => 'about-message',
+        //         'controller' => AboutUsController::class,
+        //         'as' => 'about-message.',
+        //     ],
+        //     function () {
+        //         Route::get('/list', 'AboutMessageList')->name('list');
+        //         Route::get('/edit/{id}', 'AboutMessageEdit')->name('edit');
+        //         Route::post('/update', 'AboutMessageUpdate')->name('update');
+        //     },
+        // );
 
         // Our Team All Routes
         Route::group(
@@ -328,18 +328,18 @@ Route::group(
         );
 
         // Who We Are All Routes
-        Route::group(
-            [
-                'prefix' => 'who-we-are',
-                'controller' => WhoWeAreController::class,
-                'as' => 'who-we-are.',
-            ],
-            function () {
-                Route::get('/list', 'WhoWeAreList')->name('list');
-                Route::get('/edit/{id}', 'WhoWeAreEdit')->name('edit');
-                Route::post('/update', 'WhoWeAreUpdate')->name('update');
-            },
-        );
+        // Route::group(
+        //     [
+        //         'prefix' => 'who-we-are',
+        //         'controller' => WhoWeAreController::class,
+        //         'as' => 'who-we-are.',
+        //     ],
+        //     function () {
+        //         Route::get('/list', 'WhoWeAreList')->name('list');
+        //         Route::get('/edit/{id}', 'WhoWeAreEdit')->name('edit');
+        //         Route::post('/update', 'WhoWeAreUpdate')->name('update');
+        //     },
+        // );
     },
 );
 

@@ -27,19 +27,19 @@
 
                                 @include('widgets.errors')
 
-                                <form id="form" action="{{ route('admin.about-message.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
+                                <form id="form" action="{{ route('admin.who-we-are.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 
                                     @csrf
 
-                                    <input type="hidden" name="id" value="{{ $about_message->id }}">
+                                    <input type="hidden" name="id" value="{{ $who_we_are->id }}">
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Image [512px by 450px]</label>
+                                            <label class="col-form-label">Image [600px by 400px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="about_us_image" id="image-upload" />
-                                                <div class="table_slider_update_image" style="background-image: url({{ asset($about_message->about_us_image) }}); background-size: cover; background-position: center;" id="imageShow"></div>
+                                                <div class="table_slider_update_image" style="background-image: url({{ asset($who_we_are->about_us_image) }}); background-size: cover; background-position: center;" id="imageShow"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -47,7 +47,7 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Description</label>
-                                            <textarea class="summernote" name="description" required data-parsley-required-message="Service Long Description is required*">{{ $about_message->description }}</textarea>
+                                            <textarea class="summernote" name="description" required data-parsley-required-message="Service Long Description is required*">{{ $who_we_are->description }}</textarea>
                                         </div>
                                     </div>
 
