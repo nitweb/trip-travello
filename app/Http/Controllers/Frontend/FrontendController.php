@@ -60,7 +60,7 @@ class FrontendController extends Controller
 
         $our_mission = AboutUs::where('id', 4)->latest()->get()->first();
 
-        $our_team = OurTeam::where('status', 'active')->latest()->get();
+        $our_team = OurTeam::where('status', 'active')->where('type', 'top_level')->oldest()->get();
 
         return view('frontend.pages.about_us', compact('about_us', 'who_we_are', 'what_we_do', 'our_mission', 'our_team'));
     } // End Method

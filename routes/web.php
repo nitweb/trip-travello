@@ -231,20 +231,6 @@ Route::group(
             },
         );
 
-        // Chairman Message All Routes
-        // Route::group(
-        //     [
-        //         'prefix' => 'about-message',
-        //         'controller' => AboutUsController::class,
-        //         'as' => 'about-message.',
-        //     ],
-        //     function () {
-        //         Route::get('/list', 'AboutMessageList')->name('list');
-        //         Route::get('/edit/{id}', 'AboutMessageEdit')->name('edit');
-        //         Route::post('/update', 'AboutMessageUpdate')->name('update');
-        //     },
-        // );
-
         // Our Team All Routes
         Route::group(
             [

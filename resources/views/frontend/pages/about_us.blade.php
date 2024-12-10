@@ -38,6 +38,7 @@
     <section class="info-area padding-top-100px padding-bottom-70px">
         <div class="container">
             <div class="row">
+
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
@@ -51,6 +52,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
@@ -64,6 +66,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
@@ -77,6 +80,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -85,17 +89,20 @@
     <section class="about-area padding-bottom-90px overflow-hidden">
         <div class="container">
             <div class="row">
+
                 <div class="col-lg-6">
                     <div class="section-heading margin-bottom-40px">
                         <h2 class="sec__title">About Us</h2>
                         <p>{!! $about_us->description !!}</p>
                     </div>
                 </div>
+
                 <div class="col-lg-5 ms-auto">
                     <div class="image-box about-img-box">
                         <img src="{{ asset($about_us->about_us_image) }}" alt="about-img" class="img__item img__item-1" />
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -111,157 +118,34 @@
                 </div>
             </div>
             <div class="row padding-top-100px">
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team1.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">David Roberts</h3>
-                            <p class="card-meta">Founder & Director</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team2.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Augusta Silva</h3>
-                            <p class="card-meta">Chief Operating Officer</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
+                @foreach ($our_team as $item)
+                    <div class="col-lg-4 responsive-column">
+                        <div class="card-item team-card">
+                            <div class="card-img">
+                                <img src="{{ asset($item->team_image) }}" alt="team-img" />
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">{{ $item->name }}</h3>
+                                <p class="card-meta">{{ $item->designation }}</p>
+                                <ul class="social-profile padding-top-20px pb-2">
+                                    <li>
+                                        <a href="#!"><i class="lab la-facebook-f"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-twitter"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-instagram"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-linkedin-in"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team3.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Bernice Lucas</h3>
-                            <p class="card-meta">Account Manager</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- end card-item -->
-                </div>
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team4.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">David Jackson</h3>
-                            <p class="card-meta">Sales Support</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team5.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Kyle Martin</h3>
-                            <p class="card-meta">Order Manager</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 responsive-column">
-                    <div class="card-item team-card">
-                        <div class="card-img">
-                            <img src="{{ asset('/frontend/images/team6.jpg') }}" alt="team-img" />
-                        </div>
-                        <div class="card-body">
-                            <h3 class="card-title">Evan Porter</h3>
-                            <p class="card-meta">Head of Design</p>
-                            <ul class="social-profile padding-top-20px pb-2">
-                                <li>
-                                    <a href="#"><i class="lab la-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#"><i class="lab la-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
+
             </div>
         </div>
     </section>

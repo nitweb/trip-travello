@@ -69,7 +69,7 @@ class OurTeamController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $team_image->getClientOriginalExtension();
                 $image = $manager->read($team_image);
-                $image->resize(306, 337);
+                $image->resize(200, 200);
                 $image->toJpeg(80)->save(base_path('public/uploads/our_team/' . $name_gen));
                 $data->team_image = 'uploads/our_team/' . $name_gen;
             }
@@ -148,7 +148,7 @@ class OurTeamController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $team_image->getClientOriginalExtension();
                 $image = $manager->read($team_image);
-                $image->resize(306, 337);
+                $image->resize(200, 200);
                 $image->toJpeg(80)->save(base_path('public/uploads/our_team/' . $name_gen));
                 $data->team_image = 'uploads/our_team/' . $name_gen;
             }
