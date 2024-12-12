@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Blog\BlogCategoryController;
 use App\Http\Controllers\Backend\Blog\BlogController;
 use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
+use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\JobApplyController;
 use App\Http\Controllers\Backend\OurTeamController;
@@ -79,7 +80,7 @@ Route::group(
             Route::post('/password/update', 'AdminPasswordUpdate')->name('password.update');
         });
 
-        // HotelBooking All Routes
+        // Hotel All Routes
         Route::group(
             [
                 'prefix' => 'hotel',
@@ -93,6 +94,23 @@ Route::group(
                 Route::get('/edit/{id}', 'HotelEdit')->name('edit');
                 Route::post('/update', 'HotelUpdate')->name('update');
                 Route::get('/delete/{id}', 'HotelDelete')->name('delete');
+            },
+        );
+
+        // Hotel Booking All Routes
+        Route::group(
+            [
+                'prefix' => 'hotel-booking',
+                'controller' => HotelBookingController::class,
+                'as' => 'hotel-booking.',
+            ],
+            function () {
+                Route::get('/list', 'HotelBookingList')->name('list');
+                Route::get('/add', 'HotelBookingAdd')->name('add');
+                Route::post('/store', 'HotelBookingStore')->name('store');
+                Route::get('/edit/{id}', 'HotelBookingEdit')->name('edit');
+                Route::post('/update', 'HotelBookingUpdate')->name('update');
+                Route::get('/delete/{id}', 'HotelBookingDelete')->name('delete');
             },
         );
 

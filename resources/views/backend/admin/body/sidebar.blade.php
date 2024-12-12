@@ -37,6 +37,7 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.hotel.list') }}">Hotel List</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.hotel-booking.list') }}">Hotel Booking List</a></li>
                 </ul>
             </li>
 
