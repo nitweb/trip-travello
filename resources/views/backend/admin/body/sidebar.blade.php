@@ -20,13 +20,23 @@
                 </a>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.slider.list') ? 'active' : '' }}">
+            <li class="dropdown {{ request()->routeIs('admin.our-team.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="image"></i>
-                    <span>Sliders</span>
+                    <i data-feather="list"></i>
+                    <span>Our Team</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.slider.list') }}">Slider List</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.our-team.list') }}">Our Team List</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown {{ request()->routeIs('admin.hotel.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="image"></i>
+                    <span>Hotels</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.hotel.list') }}">Hotel List</a></li>
                 </ul>
             </li>
 

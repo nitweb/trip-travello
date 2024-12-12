@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Blog\BlogCategoryController;
 use App\Http\Controllers\Backend\Blog\BlogController;
 use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
+use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\JobApplyController;
 use App\Http\Controllers\Backend\OurTeamController;
 use App\Http\Controllers\Backend\ServiceCategoryController;
@@ -77,6 +78,23 @@ Route::group(
             Route::post('/profile/update', 'AdminProfileUpdate')->name('profile.update');
             Route::post('/password/update', 'AdminPasswordUpdate')->name('password.update');
         });
+
+        // HotelBooking All Routes
+        Route::group(
+            [
+                'prefix' => 'hotel',
+                'controller' => HotelController::class,
+                'as' => 'hotel.',
+            ],
+            function () {
+                Route::get('/list', 'HotelList')->name('list');
+                Route::get('/add', 'HotelAdd')->name('add');
+                Route::post('/store', 'HotelStore')->name('store');
+                Route::get('/edit/{id}', 'HotelEdit')->name('edit');
+                Route::post('/update', 'HotelUpdate')->name('update');
+                Route::get('/delete/{id}', 'HotelDelete')->name('delete');
+            },
+        );
 
         // Slider All Routes
         Route::group(
