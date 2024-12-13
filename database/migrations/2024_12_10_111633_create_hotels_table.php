@@ -21,7 +21,6 @@ return new class extends Migration {
             $table->string('zip_code')->nullable();
             $table->unsignedTinyInteger('stars')->default(3);
             $table->text('description')->nullable();
-            $table->decimal('price_per_night', 10, 2);
             $table->string('image')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

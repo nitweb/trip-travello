@@ -39,7 +39,7 @@
                                                 <th>Image</th>
                                                 <th>Name</th>
                                                 <th>Address</th>
-                                                <th>Price Per Night</th>
+                                                <th>Stars</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
@@ -54,7 +54,7 @@
                                                     </td>
                                                     <td>{{ $item->name }}</td>
                                                     <td>{{ $item->address }}</td>
-                                                    <td>{{ $item->price_per_night }}</td>
+                                                    <td>{{ $item->stars }} Star</td>
                                                     <td>
                                                         <div class="badges">
                                                             @if ($item->status == 'active')

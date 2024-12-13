@@ -8,6 +8,7 @@ use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
 use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
+use App\Http\Controllers\Backend\HotelRoomController;
 use App\Http\Controllers\Backend\JobApplyController;
 use App\Http\Controllers\Backend\OurTeamController;
 use App\Http\Controllers\Backend\ServiceCategoryController;
@@ -94,6 +95,23 @@ Route::group(
                 Route::get('/edit/{id}', 'HotelEdit')->name('edit');
                 Route::post('/update', 'HotelUpdate')->name('update');
                 Route::get('/delete/{id}', 'HotelDelete')->name('delete');
+            },
+        );
+
+        // Hotel Room All Routes
+        Route::group(
+            [
+                'prefix' => 'hotel-room',
+                'controller' => HotelRoomController::class,
+                'as' => 'hotel-room.',
+            ],
+            function () {
+                Route::get('/list', 'HotelRoomList')->name('list');
+                Route::get('/add', 'HotelRoomAdd')->name('add');
+                Route::post('/store', 'HotelRoomStore')->name('store');
+                Route::get('/edit/{id}', 'HotelRoomEdit')->name('edit');
+                Route::post('/update', 'HotelRoomUpdate')->name('update');
+                Route::get('/delete/{id}', 'HotelRoomDelete')->name('delete');
             },
         );
 

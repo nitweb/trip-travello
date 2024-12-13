@@ -41,7 +41,6 @@ class HotelController extends Controller
                 'zip_code' => 'nullable|string|max:10',
                 'stars' => 'nullable|integer|min:1|max:5',
                 'description' => 'nullable|string',
-                'price_per_night' => 'required|numeric|min:0',
                 'image' => 'nullable|image|max:2048',
             ],
             [
@@ -58,8 +57,6 @@ class HotelController extends Controller
                 'stars.min' => 'Stars must be at least 1',
                 'stars.max' => 'Stars must not be greater than 5',
                 'description.string' => 'Description must be a string',
-                'price_per_night.numeric' => 'Price per night must be a number',
-                'price_per_night.min' => 'Price per night must be at least 0',
                 'image.image' => 'Image must be an image',
                 'image.max' => 'Image must not be greater than 2MB',
             ],
@@ -76,7 +73,6 @@ class HotelController extends Controller
             $data->zip_code = $request->zip_code;
             $data->stars = $request->stars;
             $data->description = $request->description;
-            $data->price_per_night = $request->price_per_night;
 
             if ($request->file('image')) {
                 $image = $request->file('image');
@@ -131,7 +127,6 @@ class HotelController extends Controller
                 'zip_code' => 'nullable|string|max:10',
                 'stars' => 'nullable|integer|min:1|max:5',
                 'description' => 'nullable|string',
-                'price_per_night' => 'required|numeric|min:0',
                 'image' => 'nullable|image|max:2048',
                 'status' => 'required',
             ],
@@ -150,8 +145,6 @@ class HotelController extends Controller
                 'stars.min' => 'Stars must be at least 1',
                 'stars.max' => 'Stars must not be greater than 5',
                 'description.string' => 'Description must be a string',
-                'price_per_night.numeric' => 'Price per night must be a number',
-                'price_per_night.min' => 'Price per night must be at least 0',
                 'image.image' => 'Image must be an image',
                 'image.max' => 'Image must not be greater than 2MB',
                 'status.required' => 'Status is required',
@@ -172,7 +165,6 @@ class HotelController extends Controller
             $data->zip_code = $request->zip_code;
             $data->stars = $request->stars;
             $data->description = $request->description;
-            $data->price_per_night = $request->price_per_night;
             $data->status = $request->status;
 
             if ($request->file('image')) {
@@ -204,7 +196,7 @@ class HotelController extends Controller
                 return redirect()->back()->with('error', 'Something Went Wrong!');
             }
         }
-    } 
+    }
 
     public function HotelDelete($id)
     {

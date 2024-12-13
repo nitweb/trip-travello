@@ -30,14 +30,15 @@
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.hotel.list') ? 'active' : '' }}">
+            <li class="dropdown {{ request()->routeIs('admin.hotel.list') || request()->routeIs('admin.hotel-room.list') || request()->routeIs('admin.hotel-booking.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="image"></i>
                     <span>Hotels</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.hotel.list') }}">Hotel List</a></li>
-                    <li><a class="nav-link" href="{{ route('admin.hotel-booking.list') }}">Hotel Booking List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.hotel.list') ? 'active' : '' }}" href="{{ route('admin.hotel.list') }}">Hotel List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.hotel-room.list') ? 'active' : '' }}" href="{{ route('admin.hotel-room.list') }}">Hotel Room List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.hotel-booking.list') ? 'active' : '' }}" href="{{ route('admin.hotel-booking.list') }}">Hotel Booking List</a></li>
                 </ul>
             </li>
 
