@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\Blog;
 use App\Models\Career;
+use App\Models\Hotel;
+use App\Models\HotelRoom;
 use App\Models\OurTeam;
 use App\Models\Service;
 use App\Models\ServiceCategory;
@@ -119,8 +121,16 @@ class FrontendController extends Controller
 
     public function Hotel()
     {
-        return view('frontend.pages.hotel');
+        $hotel = Hotel::where('status', 'active')->latest()->get();
+
+        return view('frontend.pages.hotel', compact('hotel'));
     }
+
+    public function HotelDetails($slug)
+    {
+        $hotel = Hotel::where('slug', $slug)->first();
+        return view('frontend.details.hotel_details', compact('hotel'));
+    } // End Method
 
     public function VisaTourist()
     {

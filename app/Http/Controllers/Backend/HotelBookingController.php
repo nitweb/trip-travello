@@ -14,15 +14,12 @@ class HotelBookingController extends Controller
     {
         $title = 'Hotel Bookings List';
         $hotel_bookings = HotelBooking::with(['hotel', 'room'])->get();
-        return view('backend.hotel_booking.list', compact('hotel_bookings', 'title'));
+        return view('backend.hotels.hotel_booking.list', compact('hotel_bookings', 'title'));
     }
 
     public function HotelBookingAdd()
     {
         $title = 'Hotel Booking Add';
-        return view('backend.hotel_booking.add', compact('title'));
+        return view('backend.hotels.hotel_booking.add', compact('title'));
     }
-
-
-
 }

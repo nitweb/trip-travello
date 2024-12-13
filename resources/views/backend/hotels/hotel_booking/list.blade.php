@@ -36,10 +36,13 @@
                                         <thead>
                                             <tr>
                                                 <th>SN</th>
-                                                <th>Image</th>
-                                                <th>Name</th>
-                                                <th>Address</th>
-                                                <th>Price Per Night</th>
+                                                <th>User Name</th>
+                                                <th>Hotel Name</th>
+                                                <th>Room Type</th>
+                                                <th>Check In Date</th>
+                                                <th>Check Out Date</th>
+                                                <th>Total Person</th>
+                                                <th>Total Price</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
@@ -49,15 +52,14 @@
                                             @foreach ($hotel_bookings as $key => $item)
                                                 <tr>
                                                     <td>{{ $hotel_bookings->count() - $key }}</td>
-                                                    <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->image) }});"></div>
-                                                    </td>
-                                                    <td>{{ $item->name }}</td>
+                                                    <td>{{ $item->user->name }}</td>
+                                                    <td>{{ $item->hotel->name }}</td>
+                                                    <td>{{ $item->room->room_type }}</td>
                                                     <td>{{ $item->check_in_date }}</td>
                                                     <td>{{ $item->check_out_date }}</td>
-                                                    <td>{{ $item->total_price }}</td>
                                                     <td>{{ $item->address }}</td>
-                                                    <td>{{ $item->price_per_night }}</td>
+                                                    <td>{{ $item->total_person }}</td>
+                                                    <td>{{ $item->total_price }}</td>
                                                     <td>
                                                         <div class="badges">
                                                             @if ($item->status == 'active')

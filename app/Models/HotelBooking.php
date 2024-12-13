@@ -17,4 +17,9 @@ class HotelBooking extends Model
     {
         return $this->belongsTo(HotelRoom::class);
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
