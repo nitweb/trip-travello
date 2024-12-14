@@ -48,7 +48,13 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Room Type</label>
-                                            <input type="text" class="form-control @error('room_type') is-invalid @enderror" name="room_type" value="{{ $hotel_room->room_type }}" data-parsley-required-message="Room Type is required*" required>
+                                            <select class="form-control selectric" name="room_type">
+                                                <option value="">- SELECT TYPE -</option>
+                                                <option value="single" {{ $hotel_room->room_type == 'single' ? 'selected' : '' }}>Single</option>
+                                                <option value="double" {{ $hotel_room->room_type == 'double' ? 'selected' : '' }}>Double</option>
+                                                <option value="triple" {{ $hotel_room->room_type == 'triple' ? 'selected' : '' }}>Triple</option>
+                                                <option value="quad" {{ $hotel_room->room_type == 'quad' ? 'selected' : '' }}>Quad</option>
+                                            </select>
                                         </div>
                                     </div>
 
@@ -62,7 +68,7 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Capacity</label>
-                                            <input type="text" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ $hotel_room->capacity }}" data-parsley-required-message="Capacity is required*" required>
+                                            <input type="number" min="1" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ $hotel_room->capacity }}" data-parsley-required-message="Capacity is required*" required>
                                         </div>
                                     </div>
 

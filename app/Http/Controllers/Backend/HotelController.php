@@ -71,6 +71,7 @@ class HotelController extends Controller
             $data->state = $request->state;
             $data->country = $request->country;
             $data->zip_code = $request->zip_code;
+            $data->price_per_night = $request->price_per_night;
             $data->stars = $request->stars;
             $data->description = $request->description;
 
@@ -79,7 +80,7 @@ class HotelController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
                 $image = $manager->read($image);
-                $image->resize(600, 400);
+                $image->resize(1920, 765);
                 $image->toJpeg(80)->save(base_path('public/uploads/hotels/' . $name_gen));
                 $data->image = 'uploads/hotels/' . $name_gen;
             }
@@ -163,6 +164,7 @@ class HotelController extends Controller
             $data->state = $request->state;
             $data->country = $request->country;
             $data->zip_code = $request->zip_code;
+            $data->price_per_night = $request->price_per_night;
             $data->stars = $request->stars;
             $data->description = $request->description;
             $data->status = $request->status;
@@ -175,7 +177,7 @@ class HotelController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
                 $image = $manager->read($image);
-                $image->resize(600, 400);
+                $image->resize(1920, 765);
                 $image->toJpeg(80)->save(base_path('public/uploads/hotels/' . $name_gen));
                 $data->image = 'uploads/hotels/' . $name_gen;
             }

@@ -22,4 +22,21 @@ class HotelBookingController extends Controller
         $title = 'Hotel Booking Add';
         return view('backend.hotels.hotel_booking.add', compact('title'));
     }
+
+    public function store(Request $request)
+    {
+        if($customer_id = 0){
+        $customer = new Customer();
+        $customer->name = $request->name;
+        $customer->email = $request->email;
+        $customer->phone = $request->phone;
+        $customer->save();
+        $customer_id = $customer->id;
+        }else{
+            $customer_id = $request->customer_id;
+        }
+
+        $book = new HotelBooking();
+        $book->customer_id = $customer_id;
+    }
 }

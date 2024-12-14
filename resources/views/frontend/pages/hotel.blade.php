@@ -241,7 +241,7 @@
                         <div class="col-lg-4 responsive-column">
                             <div class="card-item">
                                 <div class="card-img">
-                                    <a href="hotel-single.html" class="d-block">
+                                    <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
                                         <img src="{{ asset($item->image) }}" alt="hotel-img" />
                                     </a>
                                     <div class="add-to-wishlist icon-element" data-bs-toggle="tooltip" data-placement="top" title="Bookmark">
@@ -250,7 +250,7 @@
                                 </div>
                                 <div class="card-body">
                                     <h3 class="card-title">
-                                        <a href="hotel-single.html">{{ $item->name }}</a>
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
                                     </h3>
                                     <p class="card-meta">{{ $item->address }}</p>
                                     <div class="card-rating">
@@ -258,7 +258,12 @@
                                         <span class="review__text">Stars</span>
                                     </div>
                                     <div class="card-price d-flex align-items-center justify-content-between">
-                                        <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
+                                        <p>
+                                            <span class="price__from">From</span>
+                                            <span class="price__num">৳{{ $item->price_per_night }}</span>
+                                            <span class="price__text">Per night</span>
+                                          </p>
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                     </div>
                                 </div>
                             </div>

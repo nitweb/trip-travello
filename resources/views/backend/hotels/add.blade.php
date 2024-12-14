@@ -33,7 +33,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Image [600px by 400px]</label>
+                                            <label class="col-form-label">Image [1920px by 765]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="image" id="image-upload" data-parsley-required-message="Image is required*" required />
@@ -80,6 +80,13 @@
                                         <div class="col-md-8">
                                             <label class="col-form-label">Zip Code</label>
                                             <input type="text" class="form-control @error('zip_code') is-invalid @enderror" name="zip_code" value="{{ old('zip_code') }}" data-parsley-required-message="Zip Code is required*" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-4">
+                                        <div class="col-md-8">
+                                            <label class="col-form-label">Price Per Night</label>
+                                            <input type="text" class="form-control @error('price_per_night') is-invalid @enderror" name="price_per_night" value="{{ old('price_per_night') }}" data-parsley-required-message="Price Per Night is required*" required>
                                         </div>
                                     </div>
 

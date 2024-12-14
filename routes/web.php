@@ -55,6 +55,7 @@ Route::group(
                 Route::get('/who-we-are', 'WhoWeAre')->name('who.we.are');
                 Route::get('/flight', 'Flight')->name('flight');
                 Route::get('/hotel', 'Hotel')->name('hotel');
+                Route::get('/hotel/{slug}', 'HotelDetails')->name('hotel.details');
                 Route::get('/visa/tourist', 'VisaTourist')->name('visa.tourist');
                 Route::get('/visa/student', 'VisaStudent')->name('visa.student');
                 Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');

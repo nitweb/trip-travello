@@ -129,6 +129,7 @@ class FrontendController extends Controller
     public function HotelDetails($slug)
     {
         $hotel = Hotel::where('slug', $slug)->first();
+
         return view('frontend.details.hotel_details', compact('hotel'));
     } // End Method
 

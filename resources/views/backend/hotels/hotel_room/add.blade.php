@@ -37,7 +37,7 @@
                                             <select class="form-control selectric" name="hotel_id">
                                                 <option value="">- SELECT HOTEL -</option>
                                                 @foreach ($hotels as $hotel)
-                                                    <option value="{{ $hotel->id }}">{{ $hotel->name }}</option>
+                                                    <option value="{{ $hotel->id }}" {{ old('hotel_id') == $hotel->id ? 'selected' : '' }}>{{ $hotel->name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -46,7 +46,13 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Room Type</label>
-                                            <input type="text" class="form-control @error('room_type') is-invalid @enderror" name="room_type" value="{{ old('room_type') }}" data-parsley-required-message="Room Type is required*" required>
+                                            <select class="form-control selectric" name="room_type">
+                                                <option value="">- SELECT TYPE -</option>
+                                                <option value="single" {{ old('room_type') == 'single' ? 'selected' : '' }}>Single</option>
+                                                <option value="double" {{ old('room_type') == 'double' ? 'selected' : '' }}>Double</option>
+                                                <option value="triple" {{ old('room_type') == 'triple' ? 'selected' : '' }}>Triple</option>
+                                                <option value="quad" {{ old('room_type') == 'quad' ? 'selected' : '' }}>Quad</option>
+                                            </select>
                                         </div>
                                     </div>
 
@@ -60,7 +66,7 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Capacity</label>
-                                            <input type="text" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ old('capacity') }}" data-parsley-required-message="Capacity is required*" required>
+                                            <input type="number" min="1" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ old('capacity') }}" data-parsley-required-message="Capacity is required*" required>
                                         </div>
                                     </div>
 
@@ -69,8 +75,8 @@
                                             <label class="col-form-label">Is Available</label>
                                             <select class="form-control selectric" name="is_available">
                                                 <option value="">- SELECT AVAILABILITY -</option>
-                                                <option value="1">Available</option>
-                                                <option value="0">Unavailable</option>
+                                                <option value="1" {{ old('is_available') == '1' ? 'selected' : '' }}>Available</option>
+                                                <option value="0" {{ old('is_available') == '0' ? 'selected' : '' }}>Unavailable</option>
                                             </select>
                                         </div>
                                     </div>
