@@ -719,8 +719,7 @@
                                             <i class="la la-thumbs-up icon-element me-2"></i>Hand-picked Tours & Activities
                                         </li>
                                         <li>
-                                            <i class="la la-file-text icon-element me-2"></i>Free
-                                            Travel Insureance
+                                            <i class="la la-file-text icon-element me-2"></i>Free Travel Insureance
                                         </li>
                                     </ul>
                                 </div>
