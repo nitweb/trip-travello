@@ -9,6 +9,8 @@ use App\Models\HotelRoom;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class HotelBookingController extends Controller
@@ -43,31 +45,78 @@ class HotelBookingController extends Controller
         return response()->json($rooms);
     }
 
-    // public function store(Request $request)
-    // {
-    //     if($customer_id = 0){
-    //     $customer = new Customer();
-    //     $customer->name = $request->name;
-    //     $customer->email = $request->email;
-    //     $customer->phone = $request->phone;
-    //     $customer->save();
-    //     $customer_id = $customer->id;
-    //     }else{
-    //         $customer_id = $request->customer_id;
-    //     }
+    public function ShowTotalPrice(Request $request)
+    {
+        $room_id = $request->room_id;
 
-    //     $book = new HotelBooking();
-    //     $book->customer_id = $customer_id;
-    // }
+        if (!$room_id) {
+            return response()->json(['error' => 'Invalid Room ID'], 400);
+        }
 
-    // public function GetRoomsByHotel(Request $request)
-    // {
-    //     $hotel_id = $request->hotel_id;
-    //     // dd($hotel_id);
-    //     $rooms = HotelRoom::where('hotel_id', $hotel_id)->get();
+        $room_price = HotelRoom::where('id', $room_id)->first();
 
-    //     // dd($rooms);
+        return response()->json($room_price);
+    }
 
-    //     return response()->json($rooms);
-    // }
+    public function HotelBookingStore(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                // 'name' => 'required|max:100',
+            ],
+            [
+                'name.required' => 'Name is required',
+                'name.max' => 'Name is too long',
+            ],
+        );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        DB::beginTransaction();
+
+        try {
+            $total_person = $request->adults + $request->children + $request->infants;
+            // dd($request->all());
+            $room = HotelRoom::findOrFail($request->room_id);
+            if ($total_person > $room->capacity) {
+                DB::commit();
+                return redirect()->back()->with('error', 'Room capacity is not enough.')->withInput();
+            } else {
+                if ($request->user_id === 'new_user') {
+                    $new_user = new User();
+                    $new_user->name = $request->name;
+                    $new_user->email = $request->email;
+                    $new_user->phone = $request->phone;
+                    $new_user->password = Hash::make('password');
+                    $new_user->save();
+                    $user_id = $new_user->id;
+                } else {
+                    $user_id = $request->user_id;
+                }
+
+                $data = new HotelBooking();
+                $data->user_id = $user_id;
+                $data->hotel_id = $request->hotel_id;
+                $data->room_id = $request->room_id;
+                $data->check_in_date = $request->check_in_date;
+                $data->check_out_date = $request->check_out_date;
+                $data->adults = $request->adults;
+                $data->children = $request->children;
+                $data->infants = $request->infants;
+                $data->total_price = $request->total_price;
+                $data->save();
+
+                DB::commit();
+
+                return redirect()->route('admin.hotel-booking.list')->with('success', 'Hotel Booking created successfully.');
+            }
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error occurred while creating hotel booking: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong!')->withInput();
+        }
+    }
 }

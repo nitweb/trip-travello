@@ -131,7 +131,7 @@ Route::group(
                 Route::post('/update', 'HotelBookingUpdate')->name('update');
                 Route::get('/delete/{id}', 'HotelBookingDelete')->name('delete');
                 Route::post('/get-rooms-by-hotel', 'GetRoomsByHotel')->name('get-rooms-by-hotel');
-
+                Route::post('/show-total-price', 'ShowTotalPrice')->name('show-total-price');
             },
         );
 

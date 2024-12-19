@@ -32,6 +32,7 @@
                             <div class="card-body">
 
                                 @include('widgets.errors')
+                                @include('widgets.success')
 
                                 <form id="form" action="{{ route('admin.hotel-booking.store') }}" method="post" data-parsley-validate>
 
@@ -39,18 +40,13 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <!-- Toggle Button -->
-                                            <p class="d-inline-flex gap-1 mt-3">
-                                                <a class="btn btn-outline-primary" id="addNewUser" role="button">
-                                                    Add New User
-                                                </a>
-                                            </p>
 
                                             <!-- Old User Section -->
                                             <div id="oldUser">
                                                 <label class="col-form-label">User</label>
-                                                <select class="form-control selectric" name="user_id">
+                                                <select class="form-control selectric" name="user_id" id="addNewUser">
                                                     <option value="">- SELECT USER -</option>
+                                                    <option value="new_user">- NEW USER -</option>
                                                     @foreach ($users as $user)
                                                         <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                                                     @endforeach
@@ -58,27 +54,25 @@
                                             </div>
 
                                             <!-- New User Section -->
-                                            <div id="newUser" style="display: none;">
-                                                <div class="card card-body">
-                                                    <div class="form-group row mb-4">
-                                                        <div class="col-md-12">
-                                                            <label class="col-form-label">User Name</label>
-                                                            <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" data-parsley-required-message="User Name is required*" required>
-                                                        </div>
+                                            <div id="newUser" style="display: none">
+                                                <div class="form-group row mt-5 mb-4">
+                                                    <div class="col-md-12">
+                                                        <label class="col-form-label">User Name</label>
+                                                        <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" data-parsley-required-message="User Name is required*">
                                                     </div>
+                                                </div>
 
-                                                    <div class="form-group row mb-4">
-                                                        <div class="col-md-12">
-                                                            <label class="col-form-label">User Email</label>
-                                                            <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" data-parsley-required-message="User Email is required*" required>
-                                                        </div>
+                                                <div class="form-group row mb-4">
+                                                    <div class="col-md-12">
+                                                        <label class="col-form-label">User Email</label>
+                                                        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" data-parsley-required-message="User Email is required*">
                                                     </div>
+                                                </div>
 
-                                                    <div class="form-group row mb-4">
-                                                        <div class="col-md-12">
-                                                            <label class="col-form-label">User Phone</label>
-                                                            <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone" value="{{ old('phone') }}" data-parsley-required-message="User Phone is required*" required>
-                                                        </div>
+                                                <div class="form-group row mb-4">
+                                                    <div class="col-md-12">
+                                                        <label class="col-form-label">User Phone</label>
+                                                        <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone" value="{{ old('phone') }}" data-parsley-required-message="User Phone is required*">
                                                     </div>
                                                 </div>
                                             </div>
@@ -110,12 +104,12 @@
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check In Date</label>
-                                            <input type="date" class="form-control @error('check_in_date') is-invalid @enderror" name="check_in_date" value="{{ old('check_in_date') }}" data-parsley-required-message="Check In Date is required*" required>
+                                            <input type="date" id="check_in_date" class="form-control @error('check_in_date') is-invalid @enderror" name="check_in_date" value="{{ old('check_in_date') }}" data-parsley-required-message="Check In Date is required*" required min="{{ date('Y-m-d') }}">
                                         </div>
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check Out Date</label>
-                                            <input type="date" class="form-control @error('check_out_date') is-invalid @enderror" name="check_out_date" value="{{ old('check_out_date') }}" data-parsley-required-message="Check Out Date is required*" required>
+                                            <input type="date" id="check_out_date" class="form-control @error('check_out_date') is-invalid @enderror" name="check_out_date" value="{{ old('check_out_date') }}" data-parsley-required-message="Check Out Date is required*" required min="{{ date('Y-m-d') }}">
                                         </div>
 
                                         <div class="col-md-6  mb-4">
@@ -135,7 +129,7 @@
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Total Price</label>
-                                            <input type="number" min="0" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ old('total_price') }}" data-parsley-required-message="Total Price is required*" required>
+                                            <input id="total_price" type="number" min="0" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ old('total_price') }}" data-parsley-required-message="Total Price is required*" required>
                                         </div>
 
                                         <div class="col-md-12  mb-4">
@@ -195,23 +189,284 @@
         });
     </script>
 
+    {{-- <script>
+        $(document).ready(function() {
+
+            $('#room_id').change(function() {
+
+                $('#check_in_date, #check_out_date').keyup(function() {
+                    function calculateTotalDays() {
+                        let check_in_date = $('#check_in_date').val();
+                        let check_out_date = $('#check_out_date').val();
+
+                        // Ensure both dates are valid
+                        if (check_in_date && check_out_date) {
+                            let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                            return days >= 0 ? days : 0; // Return 0 if the difference is negative
+                        }
+                        return 0;
+                    }
+
+                    // Display the total days or perform other actions
+                    let totalDays = calculateTotalDays();
+                    console.log(`Total days: ${totalDays}`);
+                });
+
+
+                let room_id = $(this).val();
+                let total_price = $(this).val();
+
+                $.ajax({
+                    url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                    type: 'POST',
+                    data: {
+                        room_id: room_id,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        $("#total_price").val(response.price_per_night * totalDays);
+                    }
+                });
+            });
+        });
+    </script> --}}
+
+    {{-- <script>
+        $(document).ready(function() {
+            function calculateTotalDays() {
+                let check_in_date = $('#check_in_date').val();
+                let check_out_date = $('#check_out_date').val();
+    
+                // Ensure both dates are valid
+                if (check_in_date && check_out_date) {
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    return days >= 0 ? days : 0; // Return 0 if the difference is negative
+                }
+                return 0;
+            }
+    
+            // Calculate total days on keyup
+            $('#room_id').change(function() {
+                let totalDays = calculateTotalDays();
+                $('#total_days').text(`Total Days: ${totalDays}`); // Display total days (optional)
+            });
+    
+            // Handle room selection and price calculation
+            $('#room_id, #check_in_date, #check_out_date').on('keyup change click', function() {
+                let room_id = $(this).val();
+                let totalDays = calculateTotalDays();
+    
+                if (room_id) {
+                    $.ajax({
+                        url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                        type: 'POST',
+                        data: {
+                            room_id: room_id,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response.price_per_night) {
+                                let totalPrice = response.price_per_night * totalDays;
+                                $("#total_price").val(totalPrice);
+                                console.log(`Total Price: ${totalPrice}`);
+                            } else {
+                                console.error('Invalid response data');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(`AJAX Error: ${error}`);
+                        }
+                    });
+                } else {
+                    $("#total_price").val('');
+                }
+            });
+        });
+    </script> --}}
+
+    <script>
+        $(document).ready(function() {
+            // Function to calculate total days
+            function calculateTotalDays() {
+                let check_in_date = $('#check_in_date').val();
+                let check_out_date = $('#check_out_date').val();
+
+                // Ensure both dates are valid
+                if (check_in_date && check_out_date) {
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    return days >= 0 ? days : 0; // Return 0 if the difference is negative
+                }
+                return 0;
+            }
+
+            // Function to update total price
+            function updateTotalPrice() {
+                let room_id = $('#room_id').val();
+                let totalDays = calculateTotalDays();
+
+                // Ensure valid room ID and total days before making AJAX call
+                if (room_id && totalDays > 0) {
+                    $.ajax({
+                        url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                        type: 'POST',
+                        data: {
+                            room_id: room_id,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response && response.price_per_night) {
+                                let totalPrice = response.price_per_night * totalDays;
+                                $("#total_price").val(totalPrice);
+                                console.log(`Total Price: ${totalPrice}`);
+                            } else {
+                                console.error('Invalid response data');
+                                $("#total_price").val('');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(`AJAX Error: ${error}`);
+                        }
+                    });
+                } else {
+                    $("#total_price").val('');
+                }
+            }
+
+            // Update total days display
+            function updateTotalDaysDisplay() {
+                let totalDays = calculateTotalDays();
+                $('#total_days').text(`Total Days: ${totalDays}`); // Optional: Display total days
+            }
+
+            // Bind events to check_in_date, check_out_date, and room_id
+            $('#check_in_date, #check_out_date').on('keyup change', function() {
+                updateTotalDaysDisplay();
+                updateTotalPrice(); // Update price on date changes
+            });
+
+            $('#room_id').on('change', function() {
+                updateTotalPrice(); // Update price on room change
+            });
+        });
+    </script>
+
+    {{-- <script>
+        $(document).ready(function() {
+            function calculateTotalDays() {
+                let check_in_date = $('#check_in_date').val();
+                let check_out_date = $('#check_out_date').val();
+    
+                // Ensure both dates are valid
+                if (check_in_date && check_out_date) {
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    return days >= 0 ? days : 0; // Return 0 if the difference is negative
+                }
+                return 0;
+            }
+    
+            function updateTotalPrice() {
+                let room_id = $('#room_id').val();
+                let totalDays = calculateTotalDays();
+    
+                // Ensure room_id and totalDays are valid before making the AJAX call
+                if (room_id && totalDays > 0) {
+                    $.ajax({
+                        url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                        type: 'POST',
+                        data: {
+                            room_id: room_id,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response.price_per_night) {
+                                let totalPrice = response.price_per_night * totalDays;
+                                $("#total_price").val(totalPrice);
+                                console.log(`Total Price: ${totalPrice}`);
+                            } else {
+                                console.error('Invalid response data');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(`AJAX Error: ${error}`);
+                        }
+                    });
+                } else {
+                    $("#total_price").val('');
+                }
+            }
+    
+            // Calculate total days and update total price on changes
+            $('#check_in_date, #check_out_date').on('keyup change', function() {
+                let totalDays = calculateTotalDays();
+                $('#total_days').text(`Total Days: ${totalDays}`); // Optional: Display total days
+                updateTotalPrice(); // Update total price whenever dates change
+            });
+    
+            $('#room_id').change(function() {
+                updateTotalPrice(); // Update total price whenever the room changes
+            });
+        });
+    </script> --}}
+
+
+
+
+
+
+    {{-- <script>
+        $(document).ready(function() {
+
+            function calculateTotalDays() {
+                let check_in_date = $('#check_in_date').val();
+                let check_out_date = $('#check_out_date').val();
+                return Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+            }
+
+            function fetchTotalPrice() {
+                let room_id = $('#room_id').val();
+                let totalDays = calculateTotalDays();
+
+                $.ajax({
+                    url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                    type: 'POST',
+                    data: {
+                        room_id: room_id,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        let total_price = response.price_per_night * totalDays;
+                        $("#total_price").val(total_price);
+                    }
+                });
+            }
+
+            $('#room_id').change(fetchTotalPrice);
+            $('#check_in_date, #check_out_date').keyup(fetchTotalPrice);
+        });
+    </script> --}}
+
+
+
+
+
+
+
+
+
+
     <script>
         $(document).ready(function() {
             let isNewUserActive = false; // State to track if "Add New User" is active
 
-            $('#addNewUser').on('click', function() {
-                if (isNewUserActive) {
-                    // If "Add New User" is active, hide it and show "Old User"
-                    $('#newUser').hide();
-                    $('#oldUser').show();
-                    $(this).text('Add New User'); // Update button text
-                } else {
-                    // If "Add New User" is not active, show it and hide "Old User"
+            $('#addNewUser').on('change', function() {
+                let add_new_user = $(this).val();
+                // alert(add_new_user);
+                if (add_new_user === 'new_user') {
                     $('#newUser').show();
-                    $('#oldUser').hide();
-                    $(this).text('Back to Select User'); // Update button text
+
+                } else {
+                    $('#newUser').hide();
                 }
-                isNewUserActive = !isNewUserActive; // Toggle the state
             });
         });
     </script>

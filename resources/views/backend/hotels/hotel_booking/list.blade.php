@@ -57,15 +57,16 @@
                                                     <td>{{ $item->room->room_type }}</td>
                                                     <td>{{ $item->check_in_date }}</td>
                                                     <td>{{ $item->check_out_date }}</td>
-                                                    <td>{{ $item->address }}</td>
-                                                    <td>{{ $item->total_person }}</td>
+                                                    <td>{{ $item->adults + $item->children + $item->infants }}</td>
                                                     <td>{{ $item->total_price }}</td>
                                                     <td>
                                                         <div class="badges">
-                                                            @if ($item->status == 'active')
-                                                                <span class="badge badge-success">Active</span>
-                                                            @elseif ($item->status == 'inactive')
-                                                                <span class="badge badge-danger">Inactive</span>
+                                                            @if ($item->status == 'Pending')
+                                                                <span class="badge badge-warning">Pending</span>
+                                                            @elseif ($item->status == 'Confirmed')
+                                                                <span class="badge badge-success">Confirmed</span>
+                                                            @elseif ($item->status == 'Cancelled')
+                                                                <span class="badge badge-danger">Cancelled</span>
                                                             @endif
                                                         </div>
                                                     </td>
