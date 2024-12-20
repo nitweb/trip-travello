@@ -130,7 +130,9 @@ class FrontendController extends Controller
     {
         $hotel = Hotel::where('slug', $slug)->first();
 
-        return view('frontend.details.hotel_details', compact('hotel'));
+        $rooms = HotelRoom::where('hotel_id', $hotel->id)->get();
+
+        return view('frontend.details.hotel_details', compact('hotel', 'rooms'));
     } // End Method
 
     public function VisaTourist()

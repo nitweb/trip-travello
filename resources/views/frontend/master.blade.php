@@ -59,7 +59,7 @@
     </div>
     <!-- end back-to-top -->
 
-    <!-- end modal-shared -->
+    <!-- Sing Up -->
     <div class="modal-popup">
         <div class="modal fade" id="signupPopupForm" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
@@ -77,60 +77,53 @@
                     </div>
                     <div class="modal-body">
                         <div class="contact-form-action">
-                            <form method="post">
+                            <form method="post" action="{{ route('user.registration') }}">
+                                @csrf
+
                                 <div class="input-box">
-                                    <label class="label-text">Username</label>
+                                    <label class="label-text">Full Name</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type your username" />
+                                        <input class="form-control" type="text" name="name" placeholder="Type your full name" required/>
                                     </div>
                                 </div>
-                                <!-- end input-box -->
+
                                 <div class="input-box">
                                     <label class="label-text">Email Address</label>
                                     <div class="form-group">
                                         <span class="la la-envelope form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type your email" />
+                                        <input class="form-control" type="email" name="email" placeholder="Type your email" required/>
                                     </div>
                                 </div>
-                                <!-- end input-box -->
+
+                                <div class="input-box">
+                                    <label class="label-text">Phone Number</label>
+                                    <div class="form-group">
+                                        <span class="la la-user form-icon"></span>
+                                        <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required/>
+                                    </div>
+                                </div>
+
                                 <div class="input-box">
                                     <label class="label-text">Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type password" />
+                                        <input class="form-control" type="password" name="password" placeholder="Type password" required/>
                                     </div>
                                 </div>
-                                <!-- end input-box -->
+
                                 <div class="input-box">
                                     <label class="label-text">Repeat Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type again password" />
+                                        <input class="form-control" type="password" name="password_confirmation" placeholder="Type password again" required/>
                                     </div>
                                 </div>
-                                <!-- end input-box -->
+                               
                                 <div class="btn-box pt-3 pb-4">
-                                    <button type="button" class="theme-btn w-100">
+                                    <button type="submit" class="theme-btn w-100">
                                         Register Account
                                     </button>
-                                </div>
-                                <div class="action-box text-center">
-                                    <p class="font-size-14">Or Sign up Using</p>
-                                    <ul class="social-profile py-3">
-                                        <li>
-                                            <a href="#" class="bg-5 text-white"><i class="lab la-facebook-f"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-6 text-white"><i class="lab la-twitter"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-7 text-white"><i class="lab la-instagram"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-5 text-white"><i class="lab la-linkedin-in"></i></a>
-                                        </li>
-                                    </ul>
                                 </div>
                             </form>
                         </div>
@@ -140,9 +133,9 @@
             </div>
         </div>
     </div>
-    <!-- end modal-popup -->
+    <!-- Sing Up -->
 
-    <!-- end modal-shared -->
+    <!-- Login -->
     <div class="modal-popup">
         <div class="modal fade" id="loginPopupForm" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
@@ -216,10 +209,11 @@
             </div>
         </div>
     </div>
-    <!-- end modal-popup -->
+    <!-- Login -->
 
     <!-- Template JS Files -->
     <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="{{ asset('/frontend/js/jquery-ui.js') }}"></script>
 
     <script src="{{ asset('/frontend/js/bootstrap.bundle.min.js') }}"></script>

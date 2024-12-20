@@ -4,6 +4,9 @@
 
 @section('frontend_content')
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
     {{-- ############### Breadcrumb Area ############### --}}
     <section class="breadcrumb-area bread-bg-7 py-0" style="background-image:  url({{ asset($hotel->image) }});">
         <div class="breadcrumb-wrap">
@@ -635,7 +638,9 @@
                                     <div class="sidebar-book-title-wrap mb-3">
                                         <h3>Popular</h3>
                                         <p>
-                                            <span class="text-form">From</span><span class="text-value ms-2 me-1">৳{{ $hotel->price_per_night }}</span>
+                                            <span class="text-form">From</span>
+                                            <span class="text-value ms-2 me-1">$<span id="total_price">{{ $hotel->price_per_night }}</span></span>
+                                            <span class="text-form">Per night</span>
                                         </p>
                                     </div>
                                 </div>
@@ -643,32 +648,37 @@
                                 <div class="sidebar-widget-item">
                                     <div class="contact-form-action">
                                         <form action="#">
+                                            @csrf
                                             <div class="input-box">
                                                 <label class="label-text">Check In</label>
                                                 <div class="form-group">
-                                                    <input type="date" class="form-control" name="check_in_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
+                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
                                                 </div>
                                             </div>
                                             <div class="input-box">
                                                 <label class="label-text">Check Out</label>
                                                 <div class="form-group">
-                                                    <input type="date" class="form-control" name="check_out_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
+                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
                                                 </div>
                                             </div>
+
                                             <div class="input-box">
                                                 <label class="label-text">Room Types</label>
                                                 <div class="form-group select2-container-wrapper">
                                                     <div class="select-contain w-auto">
-                                                        <select class="select-contain-select">
-                                                            <option value="">Select Type</option>
-                                                            <option value="single">Single</option>
-                                                            <option value="double">Double</option>
-                                                            <option value="triple">Triple</option>
-                                                            <option value="quad">Quad</option>
+                                                        <select class="select-contain-select" id="room_id" name="room_id">
+                                                            <option value="">- SELECT ROOM TYPE -</option>
+                                                            @foreach ($rooms as $room_type)
+                                                                <option value="{{ $room_type->id }}">
+                                                                    {{ ucwords($room_type->room_type) }} (Capacity: {{ $room_type->capacity }}, Price: ${{ $room_type->price_per_night }})
+                                                                </option>
+                                                            @endforeach
+
                                                         </select>
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
                                                 <label class="font-size-16">Adults <span>Age 18+</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
@@ -744,7 +754,7 @@
                                 </div>
                             </div>
 
-                        </div>0
+                        </div>
                     </div>
 
                 </div>
@@ -752,6 +762,77 @@
         </div>
 
     </section>
+
+    {{-- #################### Total Price (Include Number of days count) Script #################### --}}
+    <script>
+        $(document).ready(function() {
+            // Function to calculate total days
+            function calculateTotalDays() {
+                let check_in_date = $('#check_in_date').val();
+                let check_out_date = $('#check_out_date').val();
+
+                // Ensure both dates are valid
+                if (check_in_date && check_out_date) {
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    return days >= 0 ? days : 0; // Return 0 if the difference is negative
+                }
+                return 0;
+            }
+
+            // Function to update total price
+            function updateTotalPrice() {
+                let room_id = $('#room_id').val();
+                let totalDays = calculateTotalDays();
+                if (totalDays == 0) {
+                    totalDays = 1;
+                }
+
+                // Ensure valid room ID and total days before making AJAX call
+                if (room_id && totalDays > 0) {
+                    $.ajax({
+                        url: "{{ route('admin.hotel-booking.show-total-price') }}",
+                        type: 'POST',
+                        data: {
+                            room_id: room_id,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            if (response && response.price_per_night) {
+                                let totalPrice = response.price_per_night * totalDays;
+                                $("#total_price").text(totalPrice);
+                                console.log(`Total Price: ${totalPrice}`);
+                            } else {
+                                console.error('Invalid response data');
+                                $("#total_price").text('');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(`AJAX Error: ${error}`);
+                        }
+                    });
+                } else {
+                    $("#total_price").text('');
+                }
+            }
+
+            // Update total days display
+            function updateTotalDaysDisplay() {
+                let totalDays = calculateTotalDays();
+                $('#total_days').text(`Total Days: ${totalDays}`); // Optional: Display total days
+            }
+
+            // Bind events to check_in_date, check_out_date, and room_id
+            $('#check_in_date, #check_out_date').on('keyup change', function() {
+                updateTotalDaysDisplay();
+                updateTotalPrice(); // Update price on date changes
+            });
+
+            $('#room_id').on('change', function() {
+                updateTotalPrice(); // Update price on room change
+            });
+        });
+    </script>
+
 
 
 @endsection

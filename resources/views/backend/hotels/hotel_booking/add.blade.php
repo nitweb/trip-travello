@@ -113,7 +113,7 @@
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Total Price</label>
-                                            <input id="total_price" type="number" min="0" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ old('total_price') }}" data-parsley-required-message="Total Price is required*" required>
+                                            <input id="total_price" type="text" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ old('total_price') }}" data-parsley-required-message="Total Price is required*" readonly>
                                         </div>
 
                                         <div class="col-md-12  mb-4">
@@ -194,7 +194,9 @@
             function updateTotalPrice() {
                 let room_id = $('#room_id').val();
                 let totalDays = calculateTotalDays();
-                if (totalDays == 0) {
+                if (totalDays < 0) {
+                    totalDays = 0;
+                } else if (totalDays == 0) {
                     totalDays = 1;
                 }
 

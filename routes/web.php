@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\WhoWeAreController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -60,6 +61,21 @@ Route::group(
                 Route::get('/visa/student', 'VisaStudent')->name('visa.student');
                 Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
                 Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
+            },
+        );
+
+        // User All Routes
+        Route::group(
+            [
+                'prefix' => '',
+                'controller' => UserController::class,
+                'as' => 'user.',
+            ],
+            function () {
+                Route::post('/registration', 'UserRegistration')->name('registration');
+                // Route::get('/edit/{id}', 'HotelEdit')->name('edit');
+                // Route::post('/update', 'HotelUpdate')->name('update');
+                // Route::get('/delete/{id}', 'HotelDelete')->name('delete');
             },
         );
     },
