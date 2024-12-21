@@ -72,7 +72,7 @@ Route::group(
                 'as' => 'user.',
             ],
             function () {
-                Route::post('/registration', 'UserRegistration')->name('registration');
+                Route::post('/registration/store', 'UserRegistrationStore')->name('registration.store');
                 // Route::get('/edit/{id}', 'HotelEdit')->name('edit');
                 // Route::post('/update', 'HotelUpdate')->name('update');
                 // Route::get('/delete/{id}', 'HotelDelete')->name('delete');
@@ -401,5 +401,22 @@ Route::group(
         // );
     },
 );
+
+// ############################## Routes for Frontend Dashboard ##############################
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    // User All Routes
+    Route::controller(UserController::class)->group(function () {
+        Route::get('/user/profile', 'UserProfile')->name('user.profile');
+        Route::post('/user/profile/store', 'UserProfileStore')->name('user.profile.store');
+        Route::post('/user/logout', 'UserLogout')->name('user.logout');
+        Route::post('/user/password/update', 'UserPasswordUpdate')->name('user.password.update');
+    });
+});
+
+Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');
 
 require __DIR__ . '/auth.php';

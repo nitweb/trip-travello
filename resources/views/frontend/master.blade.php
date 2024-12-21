@@ -27,19 +27,20 @@
     <link rel="stylesheet" href="{{ asset('/frontend/css/jquery-ui.css') }}" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/flag-icon.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/style.css') }}" />
+
+    <!-- Parsley CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/parsleyjs/src/parsley.css">
+    <!-- Parsley JS -->
+    <script src="https://cdn.jsdelivr.net/npm/parsleyjs/dist/parsley.min.js"></script>
 </head>
 
 <body>
-    <!-- start cssload-loader -->
-    <div class="preloader" id="preloader">
-        <div class="loader">
-            <svg class="spinner" viewBox="0 0 50 50">
-                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
-            </svg>
-        </div>
-    </div>
-    <!-- end cssload-loader -->
+    @include('widgets.errors')
+    @include('widgets.success')
 
+    {{-- ############### PRELOADER ############### --}}
+    @include('frontend.body.preload')
+    {{-- ############### End: PRELOADER ############### --}}
 
     {{-- ############### HEADER SECTION ############### --}}
     @include('frontend.body.header')
@@ -59,7 +60,7 @@
     </div>
     <!-- end back-to-top -->
 
-    <!-- Sing Up -->
+    {{-- ############### Sing Up ############### --}}
     <div class="modal-popup">
         <div class="modal fade" id="signupPopupForm" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
@@ -77,14 +78,15 @@
                     </div>
                     <div class="modal-body">
                         <div class="contact-form-action">
-                            <form method="post" action="{{ route('user.registration') }}">
+                            <form method="post" action="{{ route('user.registration.store') }}">
+
                                 @csrf
 
                                 <div class="input-box">
                                     <label class="label-text">Full Name</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="name" placeholder="Type your full name" required/>
+                                        <input class="form-control" type="text" name="name" placeholder="Type your full name" required />
                                     </div>
                                 </div>
 
@@ -92,7 +94,7 @@
                                     <label class="label-text">Email Address</label>
                                     <div class="form-group">
                                         <span class="la la-envelope form-icon"></span>
-                                        <input class="form-control" type="email" name="email" placeholder="Type your email" required/>
+                                        <input class="form-control" type="email" name="email" placeholder="Type your email" required />
                                     </div>
                                 </div>
 
@@ -100,7 +102,7 @@
                                     <label class="label-text">Phone Number</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required/>
+                                        <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required />
                                     </div>
                                 </div>
 
@@ -108,7 +110,7 @@
                                     <label class="label-text">Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password" placeholder="Type password" required/>
+                                        <input class="form-control" type="password" name="password" placeholder="Type password" required />
                                     </div>
                                 </div>
 
@@ -116,15 +118,24 @@
                                     <label class="label-text">Repeat Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password_confirmation" placeholder="Type password again" required/>
+                                        <input class="form-control" type="password" name="password_confirmation" placeholder="Type password again" required />
                                     </div>
                                 </div>
-                               
+
+                                <div class="input-box">
+                                    <label class="label-text">Address</label>
+                                    <div class="form-group">
+                                        <span class="la la-map-marked form-icon"></span>
+                                        <input class="form-control" type="text" name="address" placeholder="Type your address" required />
+                                    </div>
+                                </div>
+
                                 <div class="btn-box pt-3 pb-4">
                                     <button type="submit" class="theme-btn w-100">
                                         Register Account
                                     </button>
                                 </div>
+
                             </form>
                         </div>
                         <!-- end contact-form-action -->
@@ -133,9 +144,9 @@
             </div>
         </div>
     </div>
-    <!-- Sing Up -->
+    {{-- ############### End: Sing Up ############### --}}
 
-    <!-- Login -->
+    {{-- ############### Login ############### --}}
     <div class="modal-popup">
         <div class="modal fade" id="loginPopupForm" tabindex="-1" role="dialog" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
@@ -153,12 +164,13 @@
                     </div>
                     <div class="modal-body">
                         <div class="contact-form-action">
-                            <form method="post">
+                            <form method="post" action="{{ route('user.login') }}" data-parsley-validate>
+                                @csrf
                                 <div class="input-box">
-                                    <label class="label-text">Username</label>
+                                    <label class="label-text">Email</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type your username" />
+                                        <input class="form-control" type="text" name="email" placeholder="Type your email" required />
                                     </div>
                                 </div>
                                 <!-- end input-box -->
@@ -166,7 +178,7 @@
                                     <label class="label-text">Password</label>
                                     <div class="form-group mb-2">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="text" name="text" placeholder="Type your password" />
+                                        <input class="form-control" type="password" name="password" placeholder="Type your password" required />
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="custom-checkbox mb-0">
@@ -180,26 +192,9 @@
                                 </div>
                                 <!-- end input-box -->
                                 <div class="btn-box pt-3 pb-4">
-                                    <button type="button" class="theme-btn w-100">
+                                    <button type="submit" class="theme-btn w-100">
                                         Login Account
                                     </button>
-                                </div>
-                                <div class="action-box text-center">
-                                    <p class="font-size-14">Or Login Using</p>
-                                    <ul class="social-profile py-3">
-                                        <li>
-                                            <a href="#" class="bg-5 text-white"><i class="lab la-facebook-f"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-6 text-white"><i class="lab la-twitter"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-7 text-white"><i class="lab la-instagram"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#" class="bg-5 text-white"><i class="lab la-linkedin-in"></i></a>
-                                        </li>
-                                    </ul>
                                 </div>
                             </form>
                         </div>
@@ -209,7 +204,7 @@
             </div>
         </div>
     </div>
-    <!-- Login -->
+    {{-- ############### End: Login ############### --}}
 
     <!-- Template JS Files -->
     <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}"></script>

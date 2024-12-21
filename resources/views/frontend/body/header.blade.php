@@ -37,9 +37,28 @@
                                 </ul>
                             </nav>
                         </div>
+
                         <div class="nav-btn">
-                            <a href="#" class="theme-btn theme-btn-small theme-btn-transparent me-1" data-bs-toggle="modal" data-bs-target="#signupPopupForm">Sign Up</a>
-                            <a href="#" class="theme-btn theme-btn-small" data-bs-toggle="modal" data-bs-target="#loginPopupForm">Login</a>
+                            @auth
+                                <div class="dropdown d-flex align-items-center">
+                                    <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <span style="background-image: url({{ asset('user_profile.jpg') }}); background-size: cover; background-position: center; display: inline-block; width: 40px; height: 40px; border-radius: 50%;"></span>
+                                        <span class="ms-2">{{ auth()->user()->name }}</span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li><a class="dropdown-item" href="{{ route('user.profile') }}">Profile Dashboard</a></li>
+                                        <li>
+                                            <form action="{{ route('user.logout') }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item">Logout</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            @else
+                                <a href="#" class="theme-btn theme-btn-small theme-btn-transparent me-1" data-bs-toggle="modal" data-bs-target="#signupPopupForm">Sign Up</a>
+                                <a href="#" class="theme-btn theme-btn-small" data-bs-toggle="modal" data-bs-target="#loginPopupForm">Login</a>
+                            @endauth
                         </div>
 
                     </div>
