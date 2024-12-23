@@ -403,17 +403,14 @@ Route::group(
 );
 
 // ############################## Routes for Frontend Dashboard ##############################
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     // User All Routes
     Route::controller(UserController::class)->group(function () {
         Route::get('/user/profile', 'UserProfile')->name('user.profile');
         Route::post('/user/profile/store', 'UserProfileStore')->name('user.profile.store');
-        Route::post('/user/logout', 'UserLogout')->name('user.logout');
+        Route::post('/user/profile/update', 'UserProfileUpdate')->name('user.profile.update');
         Route::post('/user/password/update', 'UserPasswordUpdate')->name('user.password.update');
+        Route::post('/user/logout', 'UserLogout')->name('user.logout');
     });
 });
 

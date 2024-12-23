@@ -35,8 +35,6 @@
 </head>
 
 <body>
-    @include('widgets.errors')
-    @include('widgets.success')
 
     {{-- ############### PRELOADER ############### --}}
     @include('frontend.body.preload')

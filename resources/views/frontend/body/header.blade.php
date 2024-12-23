@@ -42,7 +42,7 @@
                             @auth
                                 <div class="dropdown d-flex align-items-center">
                                     <a href="#" class="dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <span style="background-image: url({{ asset('user_profile.jpg') }}); background-size: cover; background-position: center; display: inline-block; width: 40px; height: 40px; border-radius: 50%;"></span>
+                                        <span style="background-image: url({{ asset(auth()->user()->thumbnail) }}); background-size: cover; background-position: center; display: inline-block; width: 40px; height: 40px; border-radius: 50%;"></span>
                                         <span class="ms-2">{{ auth()->user()->name }}</span>
                                     </a>
                                     <ul class="dropdown-menu dropdown-menu-end">
