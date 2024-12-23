@@ -5,6 +5,7 @@
 @section('frontend_content')
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 
     {{-- ############### Breadcrumb Area ############### --}}
@@ -634,21 +635,21 @@
 
                             <div class="sidebar-widget single-content-widget">
 
-                                <div class="sidebar-widget-item">
-                                    <div class="sidebar-book-title-wrap mb-3">
-                                        <h3>Popular</h3>
-                                        <p>
-                                            <span class="text-form">From</span>
-                                            <span class="text-value ms-2 me-1">$<span id="total_price">{{ $hotel->price_per_night }}</span></span>
-                                            <span class="text-form">Per night</span>
-                                        </p>
+                                <form action="{{ route('frontend.confirm.hotel.booking', $hotel->id) }}">
+                                    @csrf
+                                    <div class="sidebar-widget-item">
+                                        <div class="sidebar-book-title-wrap mb-3">
+                                            <h3>Popular</h3>
+                                            <p>
+                                                <span class="text-form">From</span>
+                                                <span class="text-value ms-2 me-1">$<span id="total_price">{{ $hotel->price_per_night }}</span></span>
+                                                <span class="text-form">Per night</span>
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="sidebar-widget-item">
-                                    <div class="contact-form-action">
-                                        <form action="#">
-                                            @csrf
+                                    <div class="sidebar-widget-item">
+                                        <div class="contact-form-action">
                                             <div class="input-box">
                                                 <label class="label-text">Check In</label>
                                                 <div class="form-group">
@@ -673,7 +674,6 @@
                                                                     {{ ucwords($room_type->room_type) }} (Capacity: {{ $room_type->capacity }}, Price: ${{ $room_type->price_per_night }})
                                                                 </option>
                                                             @endforeach
-
                                                         </select>
                                                     </div>
                                                 </div>
@@ -704,13 +704,13 @@
                                                 </div>
                                             </div>
                                             <div class="btn-box pt-2">
-                                                <a href="tour-booking.html" class="theme-btn text-center w-100 mb-2"><i class="la la-shopping-cart me-2 font-size-18"></i>
+                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i class="la la-shopping-cart me-2 font-size-18"></i>
                                                     Book Now
-                                                </a>
+                                                </button>
                                             </div>
-                                        </form>
+                                        </div>
                                     </div>
-                                </div>
+                                </form>
 
                             </div>
 

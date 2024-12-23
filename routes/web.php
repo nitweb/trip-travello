@@ -61,6 +61,7 @@ Route::group(
                 Route::get('/visa/student', 'VisaStudent')->name('visa.student');
                 Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
                 Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
+                Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
             },
         );
 
@@ -147,7 +148,7 @@ Route::group(
                 Route::post('/update', 'HotelBookingUpdate')->name('update');
                 Route::get('/delete/{id}', 'HotelBookingDelete')->name('delete');
                 Route::post('/get-rooms-by-hotel', 'GetRoomsByHotel')->name('get-rooms-by-hotel');
-                Route::post('/show-total-price', 'ShowTotalPrice')->name('show-total-price');
+                // Route::post('/show-total-price', 'ShowTotalPrice')->name('show-total-price');
             },
         );
 
@@ -413,6 +414,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/user/logout', 'UserLogout')->name('user.logout');
     });
 });
+
+Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::class, 'showTotalPrice'])
+    ->name('admin.hotel-booking.show-total-price')
+    ->middleware('auth');
 
 Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');
 

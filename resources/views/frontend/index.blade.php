@@ -22,7 +22,7 @@
     @include('frontend.home.destination_area')
 
     {{-- ############### Car Area ############### --}}
-    @include('frontend.home.car_area')
+    {{-- @include('frontend.home.car_area') --}}
 
     {{-- ############### Testimonial Area ############### --}}
     @include('frontend.home.testimonial_area')

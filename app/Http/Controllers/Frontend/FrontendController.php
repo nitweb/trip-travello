@@ -7,6 +7,7 @@ use App\Models\AboutUs;
 use App\Models\Blog;
 use App\Models\Career;
 use App\Models\Hotel;
+use App\Models\HotelBooking;
 use App\Models\HotelRoom;
 use App\Models\OurTeam;
 use App\Models\Service;
@@ -15,6 +16,7 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FrontendController extends Controller
 {
@@ -154,4 +156,20 @@ class FrontendController extends Controller
     {
         return view('frontend.pages.visa_medical');
     }
+
+    public function ConfirmHotelBooking($id)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('user.login')->with('error', 'Please login or register to confirm your booking');
+        }
+
+        $hotel = Hotel::where('status', 'active')->findOrFail($id);
+
+        $rooms = HotelRoom::where('hotel_id', $hotel->id)->get();
+
+        $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)->where('user_id', Auth::user()->id)->first();
+
+        return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking'));
+
+    } // End Method
 }

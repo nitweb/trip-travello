@@ -55,6 +55,8 @@ class HotelBookingController extends Controller
 
         $room_price = HotelRoom::where('id', $room_id)->first();
 
+        // dd($room_price);
+
         return response()->json($room_price);
     }
 
