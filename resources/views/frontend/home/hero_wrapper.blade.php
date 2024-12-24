@@ -8,7 +8,7 @@
         <span class="line-bg line-bg6"></span>
         <div class="container">
             <div class="row">
-                <div class="col-lg-10 mx-auto responsive--column-l">
+                <div class="col-lg-12 mx-auto responsive--column-l">
                     <div class="hero-content pb-5">
                         <div class="section-heading">
                             <h2 class="sec__title cd-headline zoom">
@@ -43,22 +43,22 @@
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link d-flex align-items-center" id="package-tab" data-bs-toggle="tab" href="#package" role="tab" aria-controls="package" aria-selected="false">
-                                    <i class="la la-shopping-bag me-1"></i>Vacation Packages
+                                    <i class="la la-globe me-1"></i>Tourist Visa
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link d-flex align-items-center" id="car-tab" data-bs-toggle="tab" href="#car" role="tab" aria-controls="car" aria-selected="true">
-                                    <i class="la la-car me-1"></i>Cars
+                                    <i class="la la-globe me-1"></i>Student Visa
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link d-flex align-items-center" id="cruise-tab" data-bs-toggle="tab" href="#cruise" role="tab" aria-controls="cruise" aria-selected="false">
-                                    <i class="la la-ship me-1"></i>Cruises
+                                    <i class="la la-globe me-1"></i>Work Permit Visa
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link d-flex align-items-center" id="tour-tab" data-bs-toggle="tab" href="#tour" role="tab" aria-controls="tour" aria-selected="false">
-                                    <i class="la la-globe me-1"></i>Tours
+                                    <i class="la la-globe me-1"></i>Medical Visa
                                 </a>
                             </li>
                         </ul>
@@ -999,754 +999,311 @@
                                 <a href="hotel-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                        <!-- end tab-pane -->
+                 
                         <div class="tab-pane fade" id="package" role="tabpanel" aria-labelledby="package-tab">
-                            <div class="section-tab section-tab-2 pb-3">
-                                <ul class="nav nav-tabs" id="myTab2" role="tablist">
-                                    <li class="nav-item">
-                                        <a class="nav-link active" id="flight-hotel-tab" data-bs-toggle="tab" href="#flight-hotel" role="tab" aria-controls="flight-hotel" aria-selected="true">
-                                            Flight + Hotel
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="flight-hotel-car-tab" data-bs-toggle="tab" href="#flight-hotel-car" role="tab" aria-controls="flight-hotel-car" aria-selected="false">
-                                            Flight + Hotel + Car
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="flight-car-tab" data-bs-toggle="tab" href="#flight-car" role="tab" aria-controls="flight-car" aria-selected="false">
-                                            Flight + Car
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a class="nav-link" id="hotel-car-tab" data-bs-toggle="tab" href="#hotel-car" role="tab" aria-controls="hotel-car" aria-selected="true">
-                                            Hotel + Car
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!-- end section-tab -->
-                            <div class="tab-content" id="myTabContent2">
-                                <div class="tab-pane fade show active" id="flight-hotel" role="tabpanel" aria-labelledby="flight-hotel-tab">
-                                    <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying from</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying to</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Departing - Returning</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3">
-                                                <div class="input-box">
-                                                    <label class="label-text">Guests and Rooms</label>
-                                                    <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Rooms</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="room_number" value="0" class="qty-input" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                        </form>
-                                    </div>
-                                    <div class="checkmark-wrap">
-                                        <div class="custom-checkbox d-inline-block mb-0 me-3">
-                                            <input type="checkbox" class="form-check-input" id="directFlightChb" />
-                                            <label for="directFlightChb">Direct flights only</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block mb-0">
-                                            <input type="checkbox" class="form-check-input" id="onlyHotelChb" />
-                                            <label for="onlyHotelChb">I only need a hotel for part of my stay</label>
-                                        </div>
-                                    </div>
-                                    <!-- end checkmark-wrap -->
-                                    <div class="btn-box pt-3">
-                                        <a href="activity-search-result.html" class="theme-btn">Search Now</a>
-                                    </div>
-                                </div>
-                                <!-- end tab-pane -->
-                                <div class="tab-pane fade" id="flight-hotel-car" role="tabpanel" aria-labelledby="flight-hotel-car-tab">
-                                    <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying from</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input type="text" class="form-control" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying to</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Departing - Returning</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3">
-                                                <div class="input-box">
-                                                    <label class="label-text">Guests and Rooms</label>
-                                                    <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Rooms</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="room_number" value="0" class="qty-input" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                        </form>
-                                    </div>
-                                    <div class="checkmark-wrap">
-                                        <div class="custom-checkbox d-inline-block mb-0 me-3">
-                                            <input type="checkbox" class="form-check-input" id="directFlightChb2" />
-                                            <label for="directFlightChb2">Direct flights only</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block mb-0">
-                                            <input type="checkbox" class="form-check-input" id="onlyHotelChb2" />
-                                            <label for="onlyHotelChb2">I only need a hotel for part of my stay</label>
-                                        </div>
-                                    </div>
-                                    <!-- end checkmark-wrap -->
-                                    <div class="btn-box pt-3">
-                                        <a href="activity-search-result.html" class="theme-btn">Search Now</a>
-                                    </div>
-                                </div>
-                                <!-- end tab-pane -->
-                                <div class="tab-pane fade" id="flight-car" role="tabpanel" aria-labelledby="flight-car-tab">
-                                    <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying from</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Flying to</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Departing - Returning</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <div class="input-box">
-                                                    <label class="label-text">Passengers</label>
-                                                    <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Rooms</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="room_number" value="0" class="qty-input" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </form>
-                                        <!-- end row -->
-                                    </div>
-                                    <div class="checkmark-wrap">
-                                        <div class="custom-checkbox d-inline-block mb-0">
-                                            <input type="checkbox" class="form-check-input" id="directFlightChb3" />
-                                            <label for="directFlightChb3">Direct flights only</label>
-                                        </div>
-                                    </div>
-                                    <!-- end checkmark-wrap -->
-                                    <div class="btn-box pt-3">
-                                        <a href="activity-search-result.html" class="theme-btn">Search Now</a>
-                                    </div>
-                                </div>
-                                <!-- end tab-pane -->
-                                <div class="tab-pane fade" id="hotel-car" role="tabpanel" aria-labelledby="hotel-car-tab">
-                                    <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Going to</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="Enter City or property" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Check in - Check-out</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Room Type</label>
-                                                    <div class="form-group select2-container-wrapper">
-                                                        <div class="select-contain w-auto">
-                                                            <select class="select-contain-select">
-                                                                <option value="0">Select Type</option>
-                                                                <option value="1">Single</option>
-                                                                <option value="2">Double</option>
-                                                                <option value="3">Triple</option>
-                                                                <option value="4">Quad</option>
-                                                                <option value="5">Queen</option>
-                                                                <option value="6">King</option>
-                                                                <option value="7">Twin</option>
-                                                                <option value="8">Double-double</option>
-                                                                <option value="9">Studio</option>
-                                                                <option value="10">Suite</option>
-                                                                <option value="11">Mini Suite</option>
-                                                                <option value="12">President Suite</option>
-                                                                <option value="13">President Suite</option>
-                                                                <option value="14">Apartments</option>
-                                                                <option value="15">Connecting rooms</option>
-                                                                <option value="16">Murphy Room</option>
-                                                                <option value="17">Accessible Room</option>
-                                                                <option value="18">Cabana</option>
-                                                                <option value="19">Adjoining rooms</option>
-                                                                <option value="20">Adjacent rooms</option>
-                                                                <option value="21">Villa</option>
-                                                                <option value="22">Executive Floor</option>
-                                                                <option value="23">Smoking room</option>
-                                                                <option value="24">Non-Smoking Room</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3">
-                                                <div class="input-box">
-                                                    <label class="label-text">Guests and Rooms</label>
-                                                    <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Rooms</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="room_number" value="0" class="qty-input" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                        </form>
-                                    </div>
-                                    <div class="btn-box pt-2">
-                                        <a href="activity-search-result.html" class="theme-btn">Search Now</a>
-                                    </div>
-                                </div>
-                                <!-- end tab-pane -->
-                            </div>
-                        </div>
-                        <!-- end tab-pane -->
-                        <div class="tab-pane fade" id="car" role="tabpanel" aria-labelledby="car-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
-                                    <div class="col-lg-4 pe-0">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">Picking up</label>
-                                            <div class="form-group">
-                                                <span class="la la-map-marker form-icon"></span>
-                                                <input class="form-control" type="text" placeholder="City, airport or address" />
+                                            <label class="label-text">Going to</label>
+                                            <div class="form-group select2-container-wrapper">
+                                                <div class="select-contain w-auto">
+                                                    <select class="select-contain-select">
+                                                        <option value="">Select destination</option>
+                                                        <optgroup label="Most Popular">
+                                                            <option value="caribbean">Caribbean</option>
+                                                            <option value="bahamas">Bahamas</option>
+                                                            <option value="mexico">Mexico</option>
+                                                            <option value="alaska">Alaska</option>
+                                                            <option value="europe">Europe</option>
+                                                            <option value="bermuda">Bermuda</option>
+                                                            <option value="hawaii">Hawaii</option>
+                                                            <option value="nepal">Nepal</option>
+                                                            <option value="italy">Italy</option>
+                                                            <option value="canada-new-england">
+                                                                Canada / New England
+                                                            </option>
+                                                        </optgroup>
+                                                        <optgroup label="Other Destinations">
+                                                            <option value="arctic-antarctic">
+                                                                Arctic / Antarctic
+                                                            </option>
+                                                            <option value="middle-east">
+                                                                Middle East
+                                                            </option>
+                                                            <option value="africa">Africa</option>
+                                                            <option value="panama-canal">
+                                                                Panama Canal
+                                                            </option>
+                                                            <option value="asia">Asia</option>
+                                                            <option value="pacific-coastal">
+                                                                Pacific Coastal
+                                                            </option>
+                                                            <option value="australia-new-zealand">
+                                                                Australia / New Zealand
+                                                            </option>
+                                                            <option value="central-america">
+                                                                Central America
+                                                            </option>
+                                                            <option value="galapagos">Galapagos</option>
+                                                            <option value="getaway-at-sea">
+                                                                Getaway at Sea
+                                                            </option>
+                                                            <option value="transatlantic">
+                                                                Transatlantic
+                                                            </option>
+                                                            <option value="world-cruise">World</option>
+                                                            <option value="south-america">
+                                                                South America
+                                                            </option>
+                                                            <option value="south-pacific">
+                                                                South Pacific
+                                                            </option>
+                                                            <option value="transpacific">
+                                                                Transpacific
+                                                            </option>
+                                                        </optgroup>
+                                                    </select>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4 pe-0">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">Pick-up date</label>
+                                            <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
                                                 <input class="date-range form-control" type="text" name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">Time</label>
-                                            <div class="form-group select2-container-wrapper">
-                                                <div class="select-contain w-auto">
-                                                    <select class="select-contain-select">
-                                                        <option value="1200AM">12:00AM</option>
-                                                        <option value="1230AM">12:30AM</option>
-                                                        <option value="0100AM">1:00AM</option>
-                                                        <option value="0130AM">1:30AM</option>
-                                                        <option value="0200AM">2:00AM</option>
-                                                        <option value="0230AM">2:30AM</option>
-                                                        <option value="0300AM">3:00AM</option>
-                                                        <option value="0330AM">3:30AM</option>
-                                                        <option value="0400AM">4:00AM</option>
-                                                        <option value="0430AM">4:30AM</option>
-                                                        <option value="0500AM">5:00AM</option>
-                                                        <option value="0530AM">5:30AM</option>
-                                                        <option value="0600AM">6:00AM</option>
-                                                        <option value="0630AM">6:30AM</option>
-                                                        <option value="0700AM">7:00AM</option>
-                                                        <option value="0730AM">7:30AM</option>
-                                                        <option value="0800AM">8:00AM</option>
-                                                        <option value="0830AM">8:30AM</option>
-                                                        <option value="0900AM" selected>9:00AM</option>
-                                                        <option value="0930AM">9:30AM</option>
-                                                        <option value="1000AM">10:00AM</option>
-                                                        <option value="1030AM">10:30AM</option>
-                                                        <option value="1100AM">11:00AM</option>
-                                                        <option value="1130AM">11:30AM</option>
-                                                        <option value="1200PM">12:00PM</option>
-                                                        <option value="1230PM">12:30PM</option>
-                                                        <option value="0100PM">1:00PM</option>
-                                                        <option value="0130PM">1:30PM</option>
-                                                        <option value="0200PM">2:00PM</option>
-                                                        <option value="0230PM">2:30PM</option>
-                                                        <option value="0300PM">3:00PM</option>
-                                                        <option value="0330PM">3:30PM</option>
-                                                        <option value="0400PM">4:00PM</option>
-                                                        <option value="0430PM">4:30PM</option>
-                                                        <option value="0500PM">5:00PM</option>
-                                                        <option value="0530PM">5:30PM</option>
-                                                        <option value="0600PM">6:00PM</option>
-                                                        <option value="0630PM">6:30PM</option>
-                                                        <option value="0700PM">7:00PM</option>
-                                                        <option value="0730PM">7:30PM</option>
-                                                        <option value="0800PM">8:00PM</option>
-                                                        <option value="0830PM">8:30PM</option>
-                                                        <option value="0900PM">9:00PM</option>
-                                                        <option value="0930PM">9:30PM</option>
-                                                        <option value="1000PM">10:00PM</option>
-                                                        <option value="1030PM">10:30PM</option>
-                                                        <option value="1100PM">11:00PM</option>
-                                                        <option value="1130PM">11:30PM</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- end col-lg-4 -->
-                                </form>
-                                <form action="#" class="row align-items-center">
-                                    <div class="col-lg-4 pe-0">
-                                        <div class="input-box">
-                                            <label class="label-text">Drop-off</label>
-                                            <div class="form-group">
-                                                <span class="la la-map-marker form-icon"></span>
-                                                <input class="form-control" type="text" placeholder="Same as pick-up" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4 pe-0">
-                                        <div class="input-box">
-                                            <label class="label-text">Drop-off date</label>
+                                            <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
                                                 <input class="date-range form-control" type="text" name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-3">
                                         <div class="input-box">
-                                            <label class="label-text">Time</label>
-                                            <div class="form-group select2-container-wrapper">
-                                                <div class="select-contain w-auto">
-                                                    <select class="select-contain-select">
-                                                        <option value="1200AM">12:00AM</option>
-                                                        <option value="1230AM">12:30AM</option>
-                                                        <option value="0100AM">1:00AM</option>
-                                                        <option value="0130AM">1:30AM</option>
-                                                        <option value="0200AM">2:00AM</option>
-                                                        <option value="0230AM">2:30AM</option>
-                                                        <option value="0300AM">3:00AM</option>
-                                                        <option value="0330AM">3:30AM</option>
-                                                        <option value="0400AM">4:00AM</option>
-                                                        <option value="0430AM">4:30AM</option>
-                                                        <option value="0500AM">5:00AM</option>
-                                                        <option value="0530AM">5:30AM</option>
-                                                        <option value="0600AM">6:00AM</option>
-                                                        <option value="0630AM">6:30AM</option>
-                                                        <option value="0700AM">7:00AM</option>
-                                                        <option value="0730AM">7:30AM</option>
-                                                        <option value="0800AM">8:00AM</option>
-                                                        <option value="0830AM">8:30AM</option>
-                                                        <option value="0900AM" selected>9:00AM</option>
-                                                        <option value="0930AM">9:30AM</option>
-                                                        <option value="1000AM">10:00AM</option>
-                                                        <option value="1030AM">10:30AM</option>
-                                                        <option value="1100AM">11:00AM</option>
-                                                        <option value="1130AM">11:30AM</option>
-                                                        <option value="1200PM">12:00PM</option>
-                                                        <option value="1230PM">12:30PM</option>
-                                                        <option value="0100PM">1:00PM</option>
-                                                        <option value="0130PM">1:30PM</option>
-                                                        <option value="0200PM">2:00PM</option>
-                                                        <option value="0230PM">2:30PM</option>
-                                                        <option value="0300PM">3:00PM</option>
-                                                        <option value="0330PM">3:30PM</option>
-                                                        <option value="0400PM">4:00PM</option>
-                                                        <option value="0430PM">4:30PM</option>
-                                                        <option value="0500PM">5:00PM</option>
-                                                        <option value="0530PM">5:30PM</option>
-                                                        <option value="0600PM">6:00PM</option>
-                                                        <option value="0630PM">6:30PM</option>
-                                                        <option value="0700PM">7:00PM</option>
-                                                        <option value="0730PM">7:30PM</option>
-                                                        <option value="0800PM">8:00PM</option>
-                                                        <option value="0830PM">8:30PM</option>
-                                                        <option value="0900PM">9:00PM</option>
-                                                        <option value="0930PM">9:30PM</option>
-                                                        <option value="1000PM">10:00PM</option>
-                                                        <option value="1030PM">10:30PM</option>
-                                                        <option value="1100PM">11:00PM</option>
-                                                        <option value="1130PM">11:30PM</option>
-                                                    </select>
+                                            <label class="label-text">Travelers</label>
+                                            <div class="form-group">
+                                                <div class="dropdown dropdown-contain gty-container">
+                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                        -
+                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-wrap">
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Adults</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Children</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Infants</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
+                                                <!-- end dropdown -->
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
                                 </form>
-                                <!-- end row -->
                             </div>
-                            <div class="advanced-wrap">
-                                <a class="btn collapse-btn theme-btn-hover-gray font-size-15" data-bs-toggle="collapse" href="#collapseSix" role="button" aria-expanded="false" aria-controls="collapseSix">
-                                    Advanced options <i class="la la-angle-down ms-1"></i>
-                                </a>
-                                <div class="pt-3 collapse" id="collapseSix">
-                                    <div class="row">
-                                        <div class="col-lg-3 pe-0">
-                                            <div class="input-box">
-                                                <label class="label-text">Car type</label>
-                                                <div class="form-group select2-container-wrapper">
-                                                    <div class="select-contain w-auto">
-                                                        <select class="select-contain-select">
-                                                            <option value="1">No preference</option>
-                                                            <option value="2">Economy</option>
-                                                            <option value="3">Compact</option>
-                                                            <option value="4">Midsize</option>
-                                                            <option value="5">Standard</option>
-                                                            <option value="6">Fullsize</option>
-                                                            <option value="7">Premium</option>
-                                                            <option value="8">Luxury</option>
-                                                            <option value="9">Convertible</option>
-                                                            <option value="10">Minivan</option>
-                                                            <option value="11">Sport Utility</option>
-                                                            <option value="12">Sports car</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end col-lg-3 -->
-                                        <div class="col-lg-3 pe-0">
-                                            <div class="input-box">
-                                                <label class="label-text">Rental car company</label>
-                                                <div class="form-group select2-container-wrapper">
-                                                    <div class="select-contain w-auto">
-                                                        <select class="select-contain-select">
-                                                            <option value="">No preference</option>
-                                                            <option value="AC">ACE Rent A Car</option>
-                                                            <option value="AD">
-                                                                Advantage Rent-A-Car
-                                                            </option>
-                                                            <option value="AL">Alamo Rent A Car</option>
-                                                            <option value="ZI">Avis</option>
-                                                            <option value="ZD">Budget</option>
-                                                            <option value="ZR">Dollar Rent A Car</option>
-                                                            <option value="EY">Economy Rent a Car</option>
-                                                            <option value="ET">Enterprise</option>
-                                                            <option value="EP">Europcar</option>
-                                                            <option value="FX">Fox Rental Cars</option>
-                                                            <option value="ZE">Hertz</option>
-                                                            <option value="MW">Midway Car Rental</option>
-                                                            <option value="ZL">
-                                                                National Car Rental
-                                                            </option>
-                                                            <option value="NU">Nü Car</option>
-                                                            <option value="ZA">Payless</option>
-                                                            <option value="RO">Routes Car Rental</option>
-                                                            <option value="SX">Sixt</option>
-                                                            <option value="ZT">Thrifty Car Rental</option>
-                                                            <option value="SV">U-Save</option>
-                                                            <option value="SC">Silvercar</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end col-lg-3 -->
-                                        <div class="col-lg-3">
-                                            <div class="input-box">
-                                                <label class="label-text">Discount code</label>
-                                                <div class="form-group select2-container-wrapper">
-                                                    <div class="select-contain w-auto">
-                                                        <select class="select-contain-select">
-                                                            <option value="0">I don't have a code</option>
-                                                            <option value="1">
-                                                                Corporate or contracted
-                                                            </option>
-                                                            <option value="2">
-                                                                Special or advertised
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end col-lg-3 -->
-                                    </div>
-                                    <!-- end row -->
-                                </div>
-                            </div>
-                            <!-- end advanced-wrap -->
                             <div class="btn-box pt-3">
                                 <a href="car-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                        <!-- end tab-pane -->
+             
+                        <div class="tab-pane fade" id="car" role="tabpanel" aria-labelledby="car-tab">
+                            <div class="contact-form-action">
+                                <form action="#" class="row align-items-center">
+                                    <div class="col-lg-3 pe-0">
+                                        <div class="input-box">
+                                            <label class="label-text">Going to</label>
+                                            <div class="form-group select2-container-wrapper">
+                                                <div class="select-contain w-auto">
+                                                    <select class="select-contain-select">
+                                                        <option value="">Select destination</option>
+                                                        <optgroup label="Most Popular">
+                                                            <option value="caribbean">Caribbean</option>
+                                                            <option value="bahamas">Bahamas</option>
+                                                            <option value="mexico">Mexico</option>
+                                                            <option value="alaska">Alaska</option>
+                                                            <option value="europe">Europe</option>
+                                                            <option value="bermuda">Bermuda</option>
+                                                            <option value="hawaii">Hawaii</option>
+                                                            <option value="nepal">Nepal</option>
+                                                            <option value="italy">Italy</option>
+                                                            <option value="canada-new-england">
+                                                                Canada / New England
+                                                            </option>
+                                                        </optgroup>
+                                                        <optgroup label="Other Destinations">
+                                                            <option value="arctic-antarctic">
+                                                                Arctic / Antarctic
+                                                            </option>
+                                                            <option value="middle-east">
+                                                                Middle East
+                                                            </option>
+                                                            <option value="africa">Africa</option>
+                                                            <option value="panama-canal">
+                                                                Panama Canal
+                                                            </option>
+                                                            <option value="asia">Asia</option>
+                                                            <option value="pacific-coastal">
+                                                                Pacific Coastal
+                                                            </option>
+                                                            <option value="australia-new-zealand">
+                                                                Australia / New Zealand
+                                                            </option>
+                                                            <option value="central-america">
+                                                                Central America
+                                                            </option>
+                                                            <option value="galapagos">Galapagos</option>
+                                                            <option value="getaway-at-sea">
+                                                                Getaway at Sea
+                                                            </option>
+                                                            <option value="transatlantic">
+                                                                Transatlantic
+                                                            </option>
+                                                            <option value="world-cruise">World</option>
+                                                            <option value="south-america">
+                                                                South America
+                                                            </option>
+                                                            <option value="south-pacific">
+                                                                South Pacific
+                                                            </option>
+                                                            <option value="transpacific">
+                                                                Transpacific
+                                                            </option>
+                                                        </optgroup>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 pe-0">
+                                        <div class="input-box">
+                                            <label class="label-text">Departs as early as</label>
+                                            <div class="form-group">
+                                                <span class="la la-calendar form-icon"></span>
+                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 pe-0">
+                                        <div class="input-box">
+                                            <label class="label-text">Departs as late as</label>
+                                            <div class="form-group">
+                                                <span class="la la-calendar form-icon"></span>
+                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="input-box">
+                                            <label class="label-text">Travelers</label>
+                                            <div class="form-group">
+                                                <div class="dropdown dropdown-contain gty-container">
+                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                        -
+                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-wrap">
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Adults</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Children</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Infants</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- end dropdown -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="btn-box pt-3">
+                                <a href="car-search-result.html" class="theme-btn">Search Now</a>
+                            </div>
+                        </div>
+                     
                         <div class="tab-pane fade" id="cruise" role="tabpanel" aria-labelledby="cruise-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
@@ -1815,7 +1372,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
                                     <div class="col-lg-3 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">Departs as early as</label>
@@ -1825,7 +1381,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
                                     <div class="col-lg-3 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">Departs as late as</label>
@@ -1835,10 +1390,9 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
                                     <div class="col-lg-3">
                                         <div class="input-box">
-                                            <label class="label-text">Travelers in the cabin</label>
+                                            <label class="label-text">Travelers</label>
                                             <div class="form-group">
                                                 <div class="dropdown dropdown-contain gty-container">
                                                     <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
@@ -1895,106 +1449,164 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
                                 </form>
                             </div>
                             <div class="btn-box">
                                 <a href="cruise-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                        <!-- end tab-pane -->
+      
                         <div class="tab-pane fade" id="tour" role="tabpanel" aria-labelledby="tour-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
-                                    <div class="col-lg-4 pe-0">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">Where would like to go?</label>
-                                            <div class="form-group">
-                                                <span class="la la-map-marker form-icon"></span>
-                                                <input class="form-control" type="text" placeholder="Destination, city, or region" />
+                                            <label class="label-text">Going to</label>
+                                            <div class="form-group select2-container-wrapper">
+                                                <div class="select-contain w-auto">
+                                                    <select class="select-contain-select">
+                                                        <option value="">Select destination</option>
+                                                        <optgroup label="Most Popular">
+                                                            <option value="caribbean">Caribbean</option>
+                                                            <option value="bahamas">Bahamas</option>
+                                                            <option value="mexico">Mexico</option>
+                                                            <option value="alaska">Alaska</option>
+                                                            <option value="europe">Europe</option>
+                                                            <option value="bermuda">Bermuda</option>
+                                                            <option value="hawaii">Hawaii</option>
+                                                            <option value="nepal">Nepal</option>
+                                                            <option value="italy">Italy</option>
+                                                            <option value="canada-new-england">
+                                                                Canada / New England
+                                                            </option>
+                                                        </optgroup>
+                                                        <optgroup label="Other Destinations">
+                                                            <option value="arctic-antarctic">
+                                                                Arctic / Antarctic
+                                                            </option>
+                                                            <option value="middle-east">
+                                                                Middle East
+                                                            </option>
+                                                            <option value="africa">Africa</option>
+                                                            <option value="panama-canal">
+                                                                Panama Canal
+                                                            </option>
+                                                            <option value="asia">Asia</option>
+                                                            <option value="pacific-coastal">
+                                                                Pacific Coastal
+                                                            </option>
+                                                            <option value="australia-new-zealand">
+                                                                Australia / New Zealand
+                                                            </option>
+                                                            <option value="central-america">
+                                                                Central America
+                                                            </option>
+                                                            <option value="galapagos">Galapagos</option>
+                                                            <option value="getaway-at-sea">
+                                                                Getaway at Sea
+                                                            </option>
+                                                            <option value="transatlantic">
+                                                                Transatlantic
+                                                            </option>
+                                                            <option value="world-cruise">World</option>
+                                                            <option value="south-america">
+                                                                South America
+                                                            </option>
+                                                            <option value="south-pacific">
+                                                                South Pacific
+                                                            </option>
+                                                            <option value="transpacific">
+                                                                Transpacific
+                                                            </option>
+                                                        </optgroup>
+                                                    </select>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4 pe-0">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">From</label>
+                                            <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
                                                 <input class="date-range form-control" type="text" name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-3 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">To</label>
+                                            <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
                                                 <input class="date-range form-control" type="text" name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-4 -->
+                                    <div class="col-lg-3">
+                                        <div class="input-box">
+                                            <label class="label-text">Travelers</label>
+                                            <div class="form-group">
+                                                <div class="dropdown dropdown-contain gty-container">
+                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                        -
+                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                    </a>
+                                                    <div class="dropdown-menu dropdown-menu-wrap">
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Adults</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Children</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="dropdown-item">
+                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <label>Infants</label>
+                                                                <div class="qtyBtn d-flex align-items-center">
+                                                                    <div class="qtyDec">
+                                                                        <i class="la la-minus"></i>
+                                                                    </div>
+                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <div class="qtyInc">
+                                                                        <i class="la la-plus"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </form>
-                            </div>
-                            <div class="advanced-wrap">
-                                <a class="btn collapse-btn theme-btn-hover-gray font-size-15" data-bs-toggle="collapse" href="#collapseSeven" role="button" aria-expanded="false" aria-controls="collapseSeven">
-                                    Advanced search <i class="la la-angle-down ms-1"></i>
-                                </a>
-                                <div class="pt-3 collapse" id="collapseSeven">
-                                    <div class="slider-range-wrap">
-                                        <div class="price-slider-amount padding-bottom-20px">
-                                            <label for="amount" class="filter__label">Price Range</label>
-                                            <input type="text" id="amount" class="amounts" />
-                                        </div>
-                                        <!-- end price-slider-amount -->
-                                        <div id="slider-range"></div>
-                                        <!-- end slider-range -->
-                                    </div>
-                                    <!-- end slider-range-wrap -->
-                                    <div class="checkbox-wrap padding-top-30px">
-                                        <h3 class="title font-size-15 pb-3">Tour Categories</h3>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb1" />
-                                            <label for="tourChb1">Active Adventure Tours</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb2" />
-                                            <label for="tourChb2">Ecotourism</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb3" />
-                                            <label for="tourChb3">Escorted Tours</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb4" />
-                                            <label for="tourChb4">Group Tours</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb5" />
-                                            <label for="tourChb5">Ligula</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb6" />
-                                            <label for="tourChb6">Family Tours</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb7" />
-                                            <label for="tourChb7">City Trips</label>
-                                        </div>
-                                        <div class="custom-checkbox d-inline-block me-4">
-                                            <input type="checkbox" class="form-check-input" id="tourChb8" />
-                                            <label for="tourChb8">National Parks Tours</label>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                             <div class="btn-box pt-3">
                                 <a href="tour-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                        <!-- end tab-pane -->
+                        
                     </div>
                 </div>
                 <!-- end col-lg-12 -->

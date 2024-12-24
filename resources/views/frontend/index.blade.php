@@ -7,8 +7,27 @@
     {{-- ############### Hero Wrapper ############### --}}
     @include('frontend.home.hero_wrapper')
 
-    {{-- ############### Start Info ############### --}}
-    @include('frontend.home.start_info')
+    {{-- ############### Exclusive Offers ############### --}}
+    @include('frontend.home.exclusive_offers')
+
+    {{-- ############### Explore Bangladesh ############### --}}
+    @include('frontend.home.explore_bangladesh')
+
+    {{-- ############### Search Top Airlines ############### --}}
+    @include('frontend.home.search_top_airlines')
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <div class="section-block"></div>
 
