@@ -661,7 +661,7 @@
                                 <div>
                                     <div class="text-end">
                                         <span class="font-weight-regular font-size-14 d-block">avg/person</span>
-                                        <h6 class="font-weight-bold color-text">$350.00</h6>
+                                        <h6 class="font-weight-bold color-text">৳350.00</h6>
                                     </div>
                                 </div>
                             </div>
@@ -716,7 +716,7 @@
                                 <div>
                                     <div class="text-end">
                                         <span class="font-weight-regular font-size-14 d-block">avg/person</span>
-                                        <h6 class="font-weight-bold color-text">$650.00</h6>
+                                        <h6 class="font-weight-bold color-text">৳650.00</h6>
                                     </div>
                                 </div>
                             </div>
@@ -776,7 +776,7 @@
                                 <div>
                                     <div class="text-end">
                                         <span class="font-weight-regular font-size-14 d-block">avg/person</span>
-                                        <h6 class="font-weight-bold color-text">$350.00</h6>
+                                        <h6 class="font-weight-bold color-text">৳350.00</h6>
                                     </div>
                                 </div>
                             </div>

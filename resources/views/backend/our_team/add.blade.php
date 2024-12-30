@@ -33,7 +33,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Image [200px by 200px]</label>
+                                            <label class="col-form-label">Image [174px by 174px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="team_image" id="image-upload" data-parsley-required-message="Team Image is required*" required />

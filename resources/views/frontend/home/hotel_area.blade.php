@@ -40,7 +40,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -70,7 +70,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$58.00</span>
+                                        <span class="price__num">৳58.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -101,7 +101,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -132,7 +132,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -162,7 +162,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -194,7 +194,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -225,7 +225,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$88.00</span>
+                                        <span class="price__num">৳88.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -255,7 +255,7 @@
                                 <div class="card-price d-flex align-items-center justify-content-between">
                                     <p>
                                         <span class="price__from">From</span>
-                                        <span class="price__num">$58.00</span>
+                                        <span class="price__num">৳58.00</span>
                                         <span class="price__text">Per night</span>
                                     </p>
                                     <a href="hotel-single.html" class="btn-text">See details<i class="la la-angle-right"></i></a>

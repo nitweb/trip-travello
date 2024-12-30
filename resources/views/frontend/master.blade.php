@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="{{ asset('/frontend/css/animated-headline.css') }}" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/jquery-ui.css') }}" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/flag-icon.min.css') }}" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/style.css') }}" />
 
     <!-- Parsley CSS -->
@@ -219,6 +220,7 @@
     <script src="{{ asset('/frontend/js/animated-headline.js') }}"></script>
     <script src="{{ asset('/frontend/js/jquery.ripples-min.js') }}"></script>
     <script src="{{ asset('/frontend/js/quantity-input.js') }}"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
     <script src="{{ asset('/frontend/js/main.js') }}"></script>
 </body>
 

@@ -39,51 +39,79 @@
     <section class="contact-area section--padding">
         <div class="container">
             <div class="row">
+                
                 <div class="col-lg-8">
+
                     <div class="form-box">
+
                         <div class="form-title-wrap">
                             <h3 class="title">We'd love to hear from you</h3>
                             <p class="font-size-15">
                                 Send us a message, and we'll respond as soon as possible
                             </p>
                         </div>
-                        <!-- form-title-wrap -->
+
                         <div class="form-content">
                             <div class="contact-form-action">
+
                                 <div id="contact-success-message" class="alert alert-success" role="alert">
                                     Thank You! Your message has been sent.
                                 </div>
-                                <form id="contact-form" method="post" action="https://techydevs.com/demos/themes/html/trizen-demo/html/php/contact.php" class="row">
+
+                                <form method="post" action="{{ route('admin.contact.store') }}" class="row">
+
+                                    @csrf
+
                                     <div class="col-lg-6 responsive-column">
                                         <div class="input-box">
                                             <label class="label-text">Your Name</label>
                                             <div class="form-group">
                                                 <span class="la la-user form-icon"></span>
-                                                <input class="form-control" type="text" name="name" placeholder="Your name" />
+                                                <input class="form-control" type="text" name="name" value="{{ old('name') }}" placeholder="Your name" required />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-6 -->
+
                                     <div class="col-lg-6 responsive-column">
                                         <div class="input-box">
                                             <label class="label-text">Your Email</label>
                                             <div class="form-group">
                                                 <span class="la la-envelope-o form-icon"></span>
-                                                <input class="form-control" type="email" name="email" placeholder="Email address" />
+                                                <input class="form-control" type="email" name="email" value="{{ old('email') }}" placeholder="Email address" required />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-6 -->
+
+                                    <div class="col-lg-6 responsive-column">
+                                        <div class="input-box">
+                                            <label class="label-text">Your Phone</label>
+                                            <div class="form-group">
+                                                <span class="la la-user form-icon"></span>
+                                                <input class="form-control" type="text" name="phone" value="{{ old('phone') }}" placeholder="Your phone" required />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6 responsive-column">
+                                        <div class="input-box">
+                                            <label class="label-text">Your Subject</label>
+                                            <div class="form-group">
+                                                <span class="la la-envelope-o form-icon"></span>
+                                                <input class="form-control" type="text" name="subject" value="{{ old('subject') }}" placeholder="Your subject" required />
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="col-lg-12">
                                         <div class="input-box">
                                             <label class="label-text">Message</label>
                                             <div class="form-group">
                                                 <span class="la la-pencil form-icon"></span>
-                                                <textarea class="message-control form-control" name="message" placeholder="Write message"></textarea>
+                                                <textarea class="message-control form-control" name="message" placeholder="Write message" required>{{ old('message') }}</textarea>
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-12 -->
+
                                     <div class="col-lg-12">
                                         <div class="btn-box">
                                             <button id="send-message-btn" type="submit" class="theme-btn">
@@ -91,16 +119,18 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-12 -->
+
                                 </form>
+
                             </div>
-                            <!-- end contact-form-action -->
+
                         </div>
-                        <!-- end form-content -->
+
                     </div>
-                    <!-- end form-box -->
+
                 </div>
-                <!-- end col-lg-8 -->
+
+
                 <div class="col-lg-4">
                     <div class="form-box">
                         <div class="form-title-wrap">
@@ -153,11 +183,11 @@
                     </div>
                     <!-- end form-box -->
                 </div>
-                <!-- end col-lg-4 -->
+
             </div>
-            <!-- end row -->
+
         </div>
-        <!-- end container -->
+
     </section>
 
     {{-- ############### MAP AREA ############### --}}
@@ -176,5 +206,21 @@
         </div>
         <!-- end container -->
     </section>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.4.24/sweetalert2.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.4.24/sweetalert2.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            @if (session('success'))
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Your message has been sent successfully!',
+                    icon: 'success',
+                    confirmButtonText: 'OK',
+                    timer: 4000
+                });
+            @endif
+        })
+    </script>
 
 @endsection

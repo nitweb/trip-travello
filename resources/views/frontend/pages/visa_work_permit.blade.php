@@ -370,7 +370,7 @@
                             <div class="card-price d-flex align-items-center justify-content-between">
                                 <p>
                                     <span class="price__from">From</span>
-                                    <span class="price__num">$124.00</span>
+                                    <span class="price__num">৳124.00</span>
                                 </p>
                                 <span class="tour-hour"><i class="la la-clock-o me-1"></i>Full day</span>
                             </div>
@@ -403,8 +403,8 @@
                             <div class="card-price d-flex align-items-center justify-content-between">
                                 <p>
                                     <span class="price__from">From</span>
-                                    <span class="price__num">$100.00</span>
-                                    <span class="price__num before-price color-text-3">$124.00</span>
+                                    <span class="price__num">৳100.00</span>
+                                    <span class="price__num before-price color-text-3">৳124.00</span>
                                 </p>
                                 <span class="tour-hour"><i class="la la-clock-o me-1"></i>7 days</span>
                             </div>
@@ -435,7 +435,7 @@
                             <div class="card-price d-flex align-items-center justify-content-between">
                                 <p>
                                     <span class="price__from">From</span>
-                                    <span class="price__num">$124.00</span>
+                                    <span class="price__num">৳124.00</span>
                                 </p>
                                 <span class="tour-hour"><i class="la la-clock-o me-1"></i>8 Hours</span>
                             </div>

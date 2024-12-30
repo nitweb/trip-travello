@@ -67,7 +67,7 @@ class AboutUsController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $about_us_image->getClientOriginalExtension();
                 $image = $manager->read($about_us_image);
-                $image->resize(600, 546);
+                $image->resize(476, 433);
                 $image->toJpeg(80)->save(base_path('public/uploads/about_us/' . $name_gen));
                 $data->about_us_image = 'uploads/about_us/' . $name_gen;
             }
@@ -143,7 +143,7 @@ class AboutUsController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $about_us_image->getClientOriginalExtension();
                 $image = $manager->read($about_us_image);
-                // $image->resize(464, 500);
+                $image->resize(376, 300);
                 $image->toJpeg(80)->save(base_path('public/uploads/about_us/' . $name_gen));
                 $data->about_us_image = 'uploads/about_us/' . $name_gen;
             }
@@ -219,7 +219,7 @@ class AboutUsController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $about_us_image->getClientOriginalExtension();
                 $image = $manager->read($about_us_image);
-                // $image->resize(464, 500);
+                $image->resize(376, 300);
                 $image->toJpeg(80)->save(base_path('public/uploads/about_us/' . $name_gen));
                 $data->about_us_image = 'uploads/about_us/' . $name_gen;
             }
@@ -295,7 +295,7 @@ class AboutUsController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $about_us_image->getClientOriginalExtension();
                 $image = $manager->read($about_us_image);
-                // $image->resize(464, 500);
+                $image->resize(376, 300);
                 $image->toJpeg(80)->save(base_path('public/uploads/about_us/' . $name_gen));
                 $data->about_us_image = 'uploads/about_us/' . $name_gen;
             }

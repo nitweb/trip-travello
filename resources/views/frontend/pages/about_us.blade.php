@@ -5,7 +5,7 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg-9">
+    <section class="breadcrumb-area" style="background-image: url('{{ asset('/frontend/images/about_us_cover.webp') }}');">
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">

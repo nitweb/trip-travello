@@ -16,6 +16,11 @@
     {{-- ############### Search Top Airlines ############### --}}
     @include('frontend.home.search_top_airlines')
 
+    {{-- ############### Most Popular Destinations ############### --}}
+    @include('frontend.home.most_popular_destinations')
+
+    {{-- ############### Top Domestic & International Routes ############### --}}
+    @include('frontend.home.top_domestic_international_routes')
 
 
 
@@ -32,19 +37,19 @@
     <div class="section-block"></div>
 
     {{-- ############### Round Trip ############### --}}
-    @include('frontend.home.round_trip')
+    {{-- @include('frontend.home.round_trip') --}}
 
     {{-- ############### Hotel Area ############### --}}
     @include('frontend.home.hotel_area')
 
     {{-- ############### Destination Area ############### --}}
-    @include('frontend.home.destination_area')
+    {{-- @include('frontend.home.destination_area') --}}
 
     {{-- ############### Car Area ############### --}}
     {{-- @include('frontend.home.car_area') --}}
 
     {{-- ############### Testimonial Area ############### --}}
-    @include('frontend.home.testimonial_area')
+    {{-- @include('frontend.home.testimonial_area') --}}
 
     {{-- ############### CTA Area ############### --}}
     @include('frontend.home.cta_area')
