@@ -62,6 +62,8 @@ Route::group(
                 Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
                 Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
+
+                Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
             },
         );
 

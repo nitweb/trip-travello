@@ -167,9 +167,15 @@ class FrontendController extends Controller
 
         $rooms = HotelRoom::where('hotel_id', $hotel->id)->get();
 
-        $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)->where('user_id', Auth::user()->id)->first();
+        $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)
+            ->where('user_id', Auth::user()->id)
+            ->first();
 
         return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking'));
+    } // End Method
 
+    public function ExploreBangladesh()
+    {
+        return view('frontend.pages.explore_bangladesh_search');
     } // End Method
 }

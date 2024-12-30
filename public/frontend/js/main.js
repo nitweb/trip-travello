@@ -514,17 +514,17 @@ Author Email:   contact@tecydevs.com
         if ($(rangeSliderTwo).length) {
             $(rangeSliderTwo).slider({
                 range: true,
-                min: 0,
-                max: 1000,
-                values: [ 40, 800 ],
+                min: 2520,
+                max: 7459,
+                values: [ 2520, 7459 ],
                 slide: function( event, ui ) {
-                    $(rangeSliderAmountTwo).val( "$" + ui.values[ 0 ] + " - $" + ui.values[ 1 ] );
+                    $(rangeSliderAmountTwo).val( "৳" + ui.values[ 0 ] + " - ৳" + ui.values[ 1 ] );
                 }
             });
         }
 
-        $(rangeSliderAmountTwo).val( "$" + $(rangeSliderTwo).slider( "values", 0 ) +
-            " - $" + $(rangeSliderTwo).slider( "values", 1 ) );
+        $(rangeSliderAmountTwo).val( "৳" + $(rangeSliderTwo).slider( "values", 0 ) +
+            " - ৳" + $(rangeSliderTwo).slider( "values", 1 ) );
 
 
         /*==== Daterangepicker =====*/

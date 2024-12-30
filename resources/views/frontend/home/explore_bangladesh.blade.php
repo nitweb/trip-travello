@@ -23,12 +23,12 @@
                     <div class="card-body d-flex align-items-center justify-content-between">
                         <div>
                             <h3 class="card-title mb-0">
-                                <a href="tour-details.html">Cox's Bazar</a>
+                                <a href="{{ route('frontend.explore.bangladesh') }}">Cox's Bazar</a>
                             </h3>
                             <p class="card-meta">97 Hotels Available</p>
                         </div>
                         <div>
-                            <a href="tour-details.html" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
+                            <a href="{{ route('frontend.explore.bangladesh') }}" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -42,12 +42,12 @@
                     <div class="card-body d-flex align-items-center justify-content-between">
                         <div>
                             <h3 class="card-title mb-0">
-                                <a href="tour-details.html">Sylhet</a>
+                                <a href="{{ route('frontend.explore.bangladesh') }}">Sylhet</a>
                             </h3>
                             <p class="card-meta">44 Hotels Available</p>
                         </div>
                         <div>
-                            <a href="tour-details.html" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
+                            <a href="{{ route('frontend.explore.bangladesh') }}" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -61,12 +61,12 @@
                     <div class="card-body d-flex align-items-center justify-content-between">
                         <div>
                             <h3 class="card-title mb-0">
-                                <a href="tour-details.html">Chittagong</a>
+                                <a href="{{ route('frontend.explore.bangladesh') }}">Chittagong</a>
                             </h3>
                             <p class="card-meta">36 Hotels Available</p>
                         </div>
                         <div>
-                            <a href="tour-details.html" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
+                            <a href="{{ route('frontend.explore.bangladesh') }}" class="theme-btn theme-btn-small border-0">Explore <i class="la la-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
