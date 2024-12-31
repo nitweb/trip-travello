@@ -27,7 +27,7 @@
                                 <a href="#" class="badge">lifestyle</a>
                             </div>
                             <h3 class="card-title line-height-26">
-                                <a href="blog-single.html">When Traveling Avoid Expensive Hotels & Resorts</a>
+                                <a href="#!">When Traveling Avoid Expensive Hotels & Resorts</a>
                             </h3>
                             <p class="card-meta">
                                 <span class="post__date"> 1 January, 2020</span>
@@ -80,7 +80,7 @@
                                 <a href="#" class="badge">Video</a>
                             </div>
                             <h3 class="card-title line-height-26">
-                                <a href="blog-single.html">My Best Travel Tips: The Ultimate Travel Guide</a>
+                                <a href="#!">My Best Travel Tips: The Ultimate Travel Guide</a>
                             </h3>
                             <p class="card-meta">
                                 <span class="post__date"> 1 February, 2020</span>
@@ -133,7 +133,7 @@
                                 <a href="#" class="badge">audio</a>
                             </div>
                             <h3 class="card-title line-height-26">
-                                <a href="blog-single.html">By all Means, Travel to Popular Sites & Don’t Rule Out
+                                <a href="#!">By all Means, Travel to Popular Sites & Don’t Rule Out
                                     Other Locations</a>
                             </h3>
                             <p class="card-meta">
@@ -180,7 +180,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="btn-box text-center pt-4">
-                    <a href="blog-grid.html" class="theme-btn">Read More Post</a>
+                    <a href="#!" class="theme-btn">Read More Post</a>
                 </div>
             </div>
         </div>

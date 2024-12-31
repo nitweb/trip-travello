@@ -6,7 +6,7 @@
                 <div class="section-heading text-center">
                     <h2 class="sec__title">Most Popular Destinations</h2>
                     <p class="sec__desc pt-3">
-                        Expand your travel horizons with new facets! Explore the world by choosing your ideal travel destinations in Asia, Europe, America, Australia, and more with ShareTrip.
+                        Expand your travel horizons with new facets! Explore the world by choosing your ideal travel destinations in Dhaka, Chittagong, Sylhet, and more with Trip Travello.
                     </p>
                 </div>
             </div>
@@ -18,45 +18,45 @@
                 <div class="swiper-wrapper">
                     <!-- Slide 1 -->
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Kathmandu">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpg') }}" alt="Kathmandu">
                         <div class="slide-info">
-                            <h3>Kathmandu</h3>
+                            <h3>Dhaka</h3>
                             <p>1,152 Hotels Available</p>
                         </div>
                     </div>
                     <!-- Slide 2 -->
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Bangkok">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_02.jpg') }}" alt="Bangkok">
                         <div class="slide-info">
-                            <h3>Bangkok</h3>
+                            <h3>Chittagong</h3>
                             <p>4,351 Hotels Available</p>
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Bangkok">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_03.jpg') }}" alt="Bangkok">
                         <div class="slide-info">
-                            <h3>Bangkok</h3>
+                            <h3>Sylhet</h3>
                             <p>4,351 Hotels Available</p>
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Bangkok">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_04.jpg') }}" alt="Bangkok">
                         <div class="slide-info">
-                            <h3>Bangkok</h3>
+                            <h3>Cox's Bazar</h3>
                             <p>4,351 Hotels Available</p>
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Bangkok">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_05.jpg') }}" alt="Bangkok">
                         <div class="slide-info">
-                            <h3>Bangkok</h3>
+                            <h3>Rajshahi</h3>
                             <p>4,351 Hotels Available</p>
                         </div>
                     </div>
                     <div class="swiper-slide">
-                        <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpeg') }}" alt="Bangkok">
+                        <img src="{{ asset('/frontend/images/most_popular_destinations_06.jpg') }}" alt="Bangkok">
                         <div class="slide-info">
-                            <h3>Bangkok</h3>
+                            <h3>Gazipur</h3>
                             <p>4,351 Hotels Available</p>
                         </div>
                     </div>

@@ -16,7 +16,7 @@
                 </div>
                 <!-- end section-heading -->
                 <div class="btn-box padding-top-35px">
-                    <a href="become-local-expert.html" class="theme-btn border-0">Join with us</a>
+                    <a href="#!" class="theme-btn border-0">Join with us</a>
                 </div>
             </div>
             <!-- end col-lg-12 -->

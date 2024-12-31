@@ -34,7 +34,9 @@ class FrontendController extends Controller
 
         $who_we_are = WhoWeAre::where('id', 1)->latest()->get()->first();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are'));
+        $hotel = Hotel::where('status', 'active')->latest()->get();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel'));
     } // End Method
 
     public function ServiceList()
