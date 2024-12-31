@@ -1,3 +1,86 @@
+<style>
+    /* Main Card Styling */
+.deal-card {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+/* Image Styling */
+.image-container {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+}
+
+.airline-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Title Section */
+.deal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-left: 60px; /* Add spacing to avoid overlapping the image */
+    margin-bottom: 10px;
+}
+
+.route-info .deal__title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.route-info .airport-code {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+.route-info .airport-details {
+    font-size: 14px;
+    color: #757575;
+    margin: 5px 0 0;
+}
+
+.date-info .date {
+    font-size: 14px;
+    color: #757575;
+}
+
+/* Action Section */
+.deal-action-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e6e6e6;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.price-box .price__num {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff5722;
+}
+
+.trip-type {
+    font-size: 14px;
+    font-weight: bold;
+    color: #009688;
+}
+
+</style>
+
 <section class="deal padding-top-60px padding-bottom-80px">
 
     <div class="container">
@@ -46,127 +129,70 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Cox's Bazar
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img2.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Cox's Bazar</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳740</span>
                                             </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
+                                            <a href="{{ route('frontend.flight.details') }}" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img3.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Jashore
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img3.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Jashore</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳140</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
                                     </div>
-                                    <!-- end deal-card -->
                                 </div>
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img4.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Chattogram
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img4.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Chattogram</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳340</span>
-                                            </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img5.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Sylhet
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳100</span>
-                                            </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
-                                        </div>
-                                    </div>
-                                    <!-- end deal-card -->
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img6.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Barisal
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳640</span>
-                                            </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img2.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Saidpur
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳740</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
@@ -182,18 +208,21 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Agartala
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img2.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Agartala</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳740</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -203,40 +232,45 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img3.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Hyderabad
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img3.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Hyderabad</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳140</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
                                     </div>
-                                    <!-- end deal-card -->
                                 </div>
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img4.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Madinah
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img4.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Madinah</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳340</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -246,61 +280,21 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img5.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Colombo
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img5.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳100</span>
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Colombo</span>
+                                                </h3>
                                             </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img6.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Neryungri
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳640</span>
-                                            </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img2.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Bangkok
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳740</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -310,39 +304,21 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Delhi
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img6.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
-                                                <span class="price__from me-1">From</span><span class="price__num">৳740</span>
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Neryungri</span>
+                                                </h3>
                                             </div>
-                                            <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-lg-4 responsive-column">
-                                    <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img3.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Chennai
-                                                </a>
-                                            </h3>
-                                        </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳140</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -352,18 +328,21 @@
 
                                 <div class="col-lg-4 responsive-column">
                                     <div class="deal-card">
-                                        <div class="deal-title d-flex align-items-center">
-                                            <img src="{{ asset('/frontend/images/airline-img4.png') }}" alt="air-line-img" />
-                                            <h3 class="deal__title">
-                                                <a href="#!" class="d-flex align-items-center">
-                                                    Dhaka
-                                                    <i class="la la-exchange mx-2"></i>
-                                                    Kuala Lumpur
-                                                </a>
-                                            </h3>
+                                        <div class="image-container">
+                                            <img src="{{ asset('/frontend/images/airline-img7.png') }}" alt="air-line-img"
+                                                class="airline-logo" />
                                         </div>
-                                        <div class="deal-action-box d-flex align-items-center justify-content-between">
-                                            <div class="price-box d-flex align-items-center">
+                                        <div class="deal-title d-flex justify-content-between align-items-start mt-1 mb-4">
+                                            <div class="route-info">
+                                                <h3 class="deal__title">
+                                                    <span class="airport-code">Dhaka</span>
+                                                    <i class="la la-exchange mx-2"></i>
+                                                    <span class="airport-code">Bangkok</span>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="deal-action-box d-flex justify-content-between align-items-center">
+                                            <div class="price-box">
                                                 <span class="price__from me-1">From</span><span class="price__num">৳340</span>
                                             </div>
                                             <a href="#!" class="btn-text">See details<i class="la la-angle-right"></i></a>
@@ -372,6 +351,7 @@
                                 </div>
 
                             </div>
+
                         </div>
 
                     </div>

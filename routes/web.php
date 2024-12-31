@@ -64,6 +64,8 @@ Route::group(
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
 
                 Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
+                Route::get('/airline', 'Airline')->name('airline');
+                Route::get('/flight/details', 'FlightDetails')->name('flight.details');
             },
         );
 

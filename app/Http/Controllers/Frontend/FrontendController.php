@@ -180,4 +180,14 @@ class FrontendController extends Controller
     {
         return view('frontend.pages.explore_bangladesh_search');
     } // End Method
+
+    public function Airline()
+    {
+        return view('frontend.pages_flight.airline');
+    } // End Method
+
+    public function FlightDetails()
+    {
+        return view('frontend.details.flight_details');
+    } // End Method
 }

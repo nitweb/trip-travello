@@ -55,10 +55,10 @@
     @include('frontend.home.cta_area')
 
     {{-- ############### Blog Area ############### --}}
-    @include('frontend.home.blog_area')
+    {{-- @include('frontend.home.blog_area') --}}
 
     {{-- ############### Mobile Area ############### --}}
-    @include('frontend.home.mobile_area')
+    {{-- @include('frontend.home.mobile_area') --}}
 
     {{-- ############### Client Logo ############### --}}
     @include('frontend.home.client_logo')
