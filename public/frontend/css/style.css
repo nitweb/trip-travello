@@ -12681,6 +12681,15 @@ label {
   border-radius: 50%;
 }
 
+a {
+  text-decoration: none;
+  color: #d91213;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
 /*===== footer-social-box =======*/
 @media only screen and (min-width: 768px) and (max-width: 991px) {
   .footer-social-box {

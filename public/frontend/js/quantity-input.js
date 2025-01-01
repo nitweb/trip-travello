@@ -5,7 +5,7 @@ $(document).on('click', '.qtyDec, .qtyInc', function () {
 });
 
 function numberButtonFunc($button) {
-    var oldValue = $button.parent().find("input").val();
+    var oldValue = $button.parent().find("input").val() || 0;
     var total = 0;
     $('input[type="text"]').each(function () {
         total += parseInt($(this).val());

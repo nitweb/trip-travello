@@ -159,11 +159,21 @@ class FrontendController extends Controller
         return view('frontend.pages.visa_medical');
     }
 
-    public function ConfirmHotelBooking($id)
+    public function ConfirmHotelBooking($id, Request $request)
     {
         if (!Auth::check()) {
-            return redirect()->route('user.login')->with('error', 'Please login or register to confirm your booking');
+            return redirect()->route('frontend.user.login')->with('error', 'Please login or register to confirm your booking');
         }
+
+        // dd($request->all());
+
+        $total_price = $request->total_price;
+        $adults = $request->adults;
+        $children = $request->children;
+        $infants = $request->infants;
+        $check_in_date = $request->check_in_date;
+        $check_out_date = $request->check_out_date;
+        $duration = $request->duration;
 
         $hotel = Hotel::where('status', 'active')->findOrFail($id);
 
@@ -172,8 +182,9 @@ class FrontendController extends Controller
         $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)
             ->where('user_id', Auth::user()->id)
             ->first();
+        
 
-        return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking'));
+        return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration'));
     } // End Method
 
     public function ExploreBangladesh()

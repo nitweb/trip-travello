@@ -246,13 +246,13 @@
                                     <div class="section-block"></div>
                                     <ul class="list-items list-items-2 list-items-flush py-2">
                                         <li class="font-size-15">
-                                            <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check in</span>{{ $hotel->check_in }}
+                                            <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check in</span>{{ $check_in_date }}
                                         </li>
                                         <li class="font-size-15">
-                                            <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check out</span>15 May 2020 7:40am
+                                            <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check out</span>{{ $check_out_date }}
                                         </li>
                                         <li class="font-size-15">
-                                            <span class="w-auto d-block mb-n1"><i class="la la-clock-o me-1 text-black font-size-17"></i>Duration</span>3 days 3 hours
+                                            <span class="w-auto d-block mb-n1"><i class="la la-clock-o me-1 text-black font-size-17"></i>Duration</span>{{ $duration }} days
                                         </li>
                                         <li class="font-size-15">
                                             <span class="w-auto d-block mb-n1"><i class="la la-map-marker me-1 text-black font-size-17"></i>Location</span>{{ $hotel->address }}
@@ -261,15 +261,17 @@
                                     <h3 class="card-title pb-3">Order Details</h3>
                                     <div class="section-block"></div>
                                     <ul class="list-items list-items-2 py-3">
-                                        <li><span>Tour:</span>3 Days</li>
-                                        <li><span>Extra Benefits:</span>No</li>
-                                        <li><span>Travellers:</span>4</li>
+                                        {{-- <li><span>Tour:</span>3 Days</li>
+                                        <li><span>Extra Benefits:</span>No</li> --}}
+                                        <li><span>Adults:</span>{{ $adults }}</li>
+                                        <li><span>Children:</span>{{ $children}}</li>
+                                        <li><span>Infants:</span>{{ $infants}}</li>
                                     </ul>
                                     <div class="section-block"></div>
                                     <ul class="list-items list-items-2 pt-3">
-                                        <li><span>Sub Total:</span>$240</li>
-                                        <li><span>Taxes And Fees:</span>$5</li>
-                                        <li><span>Total Price:</span>$245</li>
+                                        {{-- <li><span>Sub Total:</span>$240</li> --}}
+                                        {{-- <li><span>Taxes And Fees:</span>$5</li> --}}
+                                        <li><span>Total Price:</span> ৳{{ $total_price }}</li>
                                     </ul>
                                 </div>
                             </div>

@@ -244,4 +244,14 @@ class UserController extends Controller
             return redirect()->back()->with('error', 'Something Went Wrong!');
         }
     } // End Method
+
+    public function FrontendUserLogin()
+    {
+        return view('frontend.pages_auth.login');
+    } // End Method
+
+    public function FrontendUserRegister()
+    {
+        return view('frontend.pages_auth.register');
+    } // End Method
 }

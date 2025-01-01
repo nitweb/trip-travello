@@ -16,16 +16,21 @@
                     <div class="col-lg-12">
                         <div class="breadcrumb-btn">
                             <div class="btn-box">
-                                <a class="theme-btn" data-fancybox="video" data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
+                                <a class="theme-btn" data-fancybox="video"
+                                    data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
                                     <i class="la la-video-camera me-2"></i>Video
                                 </a>
-                                <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}" data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
+                                <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}"
+                                    data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
                                     <i class="la la-photo me-2"></i>More Photos
                                 </a>
                             </div>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}" data-caption="Showing image - 02" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}" data-caption="Showing image - 03" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img4.jpg') }}" data-caption="Showing image - 04" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}"
+                                data-caption="Showing image - 02" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}"
+                                data-caption="Showing image - 03" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img4.jpg') }}"
+                                data-caption="Showing image - 04" data-speed="700"></a>
                         </div>
                     </div>
                 </div>
@@ -44,7 +49,8 @@
                         <div class="single-content-nav" id="single-content-nav">
                             <ul>
                                 <li>
-                                    <a data-scroll="description" href="#description" class="scroll-link active">Hotel Details</a>
+                                    <a data-scroll="description" href="#description" class="scroll-link active">Hotel
+                                        Details</a>
                                 </li>
                                 <li>
                                     <a data-scroll="amenities" href="#amenities" class="scroll-link">Amenities</a>
@@ -525,7 +531,11 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingFour">
                                                 <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="true" aria-controls="faqCollapseFour">
+                                                    <button
+                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
+                                                        type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="#faqCollapseFour" aria-expanded="true"
+                                                        aria-controls="faqCollapseFour">
                                                         <span class="ms-3">How do I know a reservation is accepted or
                                                             confirmed?</span>
                                                         <i class="la la-minus"></i>
@@ -533,7 +543,8 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseFour" class="collapse show" aria-labelledby="faqHeadingFour" data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseFour" class="collapse show"
+                                                aria-labelledby="faqHeadingFour" data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -550,7 +561,11 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingFive">
                                                 <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
+                                                    <button
+                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
+                                                        type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="#faqCollapseFive" aria-expanded="false"
+                                                        aria-controls="faqCollapseFive">
                                                         <span class="ms-3">Am I allowed to decline reservation
                                                             requests?</span>
                                                         <i class="la la-minus"></i>
@@ -558,7 +573,8 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive" data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive"
+                                                data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -575,7 +591,11 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingSix">
                                                 <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
+                                                    <button
+                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
+                                                        type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="#faqCollapseSix" aria-expanded="false"
+                                                        aria-controls="faqCollapseSix">
                                                         <span class="ms-3">What happens if I let a reservation request
                                                             expire?</span>
                                                         <i class="la la-minus"></i>
@@ -583,7 +603,8 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix" data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix"
+                                                data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -600,14 +621,19 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingSeven">
                                                 <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSeven" aria-expanded="false" aria-controls="faqCollapseSeven">
+                                                    <button
+                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
+                                                        type="button" data-bs-toggle="collapse"
+                                                        data-bs-target="#faqCollapseSeven" aria-expanded="false"
+                                                        aria-controls="faqCollapseSeven">
                                                         <span class="ms-3">How do I set reservation requirements?</span>
                                                         <i class="la la-minus"></i>
                                                         <i class="la la-plus"></i>
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven" data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven"
+                                                data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -635,14 +661,25 @@
 
                             <div class="sidebar-widget single-content-widget">
 
+
                                 <form action="{{ route('frontend.confirm.hotel.booking', $hotel->id) }}">
                                     @csrf
+
+                                    <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
+                                    <input type="hidden" name="total_price" class="total_price" value="{{ $hotel->price_per_night }}">
+
+                                    <input type="hidden" name="duration" id="duration" value="{{ $hotel->duration }}">
+
+                                    
+                                    
+
                                     <div class="sidebar-widget-item">
                                         <div class="sidebar-book-title-wrap mb-3">
                                             <h3>Popular</h3>
                                             <p>
                                                 <span class="text-form">From</span>
-                                                <span class="text-value ms-2 me-1">$<span id="total_price">{{ $hotel->price_per_night }}</span></span>
+                                                <span class="text-value ms-2 me-1">৳<span
+                                                        id="total_price">{{ $hotel->price_per_night }}</span></span>
                                                 <span class="text-form">Per night</span>
                                             </p>
                                         </div>
@@ -653,13 +690,17 @@
                                             <div class="input-box">
                                                 <label class="label-text">Check In</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
+                                                    <input type="date" id="check_in_date" class="form-control"
+                                                        name="check_in_date" value=""
+                                                        min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
                                             <div class="input-box">
                                                 <label class="label-text">Check Out</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}">
+                                                    <input type="date" id="check_out_date" class="form-control"
+                                                        name="check_out_date" value=""
+                                                        min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
 
@@ -667,11 +708,14 @@
                                                 <label class="label-text">Room Types</label>
                                                 <div class="form-group select2-container-wrapper">
                                                     <div class="select-contain w-auto">
-                                                        <select class="select-contain-select" id="room_id" name="room_id">
+                                                        <select class="select-contain-select" id="room_id"
+                                                            name="room_id" required>
                                                             <option value="">- SELECT ROOM TYPE -</option>
                                                             @foreach ($rooms as $room_type)
                                                                 <option value="{{ $room_type->id }}">
-                                                                    {{ ucwords($room_type->room_type) }} (Capacity: {{ $room_type->capacity }}, Price: ${{ $room_type->price_per_night }})
+                                                                    {{ ucwords($room_type->room_type) }} (Capacity:
+                                                                    {{ $room_type->capacity }}, Price:
+                                                                    ৳{{ $room_type->price_per_night }})
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -683,34 +727,40 @@
                                                 <label class="font-size-16">Adults <span>Age 18+</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
                                                     <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="adults" value="0" />
+                                                    <input type="text" name="adults" value="" id="adults"
+                                                        required />
                                                     <div class="qtyInc"><i class="la la-plus"></i></div>
                                                 </div>
                                             </div>
+
                                             <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
                                                 <label class="font-size-16">Children <span>2-12 years old</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
                                                     <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="children" value="0" />
+                                                    <input type="text" name="children" value="0" required />
                                                     <div class="qtyInc"><i class="la la-plus"></i></div>
                                                 </div>
                                             </div>
+
                                             <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
                                                 <label class="font-size-16">Infants <span>0-2 years old</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
                                                     <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="infants" value="0" />
+                                                    <input type="text" name="infants" value="0" required />
                                                     <div class="qtyInc"><i class="la la-plus"></i></div>
                                                 </div>
                                             </div>
+
                                             <div class="btn-box pt-2">
-                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i class="la la-shopping-cart me-2 font-size-18"></i>
+                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i
+                                                        class="la la-shopping-cart me-2 font-size-18"></i>
                                                     Book Now
                                                 </button>
                                             </div>
                                         </div>
                                     </div>
                                 </form>
+
 
                             </div>
 
@@ -745,10 +795,12 @@
                                 <div class="sidebar-list pt-3">
                                     <ul class="list-items">
                                         <li>
-                                            <i class="la la-phone icon-element me-2"></i><a href="#">+ 61 23 8093 3400</a>
+                                            <i class="la la-phone icon-element me-2"></i><a href="#">+ 61 23 8093
+                                                3400</a>
                                         </li>
                                         <li>
-                                            <i class="la la-envelope icon-element me-2"></i><a href="mailto:info@trizen.com">info@trizen.com</a>
+                                            <i class="la la-envelope icon-element me-2"></i><a
+                                                href="mailto:info@trizen.com">info@trizen.com</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -773,7 +825,8 @@
 
                 // Ensure both dates are valid
                 if (check_in_date && check_out_date) {
-                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 *
+                        24));
                     return days >= 0 ? days : 0; // Return 0 if the difference is negative
                 }
                 return 0;
@@ -786,6 +839,7 @@
                 if (totalDays == 0) {
                     totalDays = 1;
                 }
+                let duration = $('#duration').val(totalDays);
 
                 // Ensure valid room ID and total days before making AJAX call
                 if (room_id && totalDays > 0) {
@@ -797,13 +851,19 @@
                             _token: '{{ csrf_token() }}'
                         },
                         success: function(response) {
+                            // console.log(response);
+                            console.log(response.capacity);
                             if (response && response.price_per_night) {
                                 let totalPrice = response.price_per_night * totalDays;
                                 $("#total_price").text(totalPrice);
+                                $(".total_price").val(totalPrice);
+                                $("#adults").val(response.capacity);
                                 console.log(`Total Price: ${totalPrice}`);
                             } else {
                                 console.error('Invalid response data');
                                 $("#total_price").text('');
+                                $(".total_price").val('');
+                                $("#adults").val(response.capacity);
                             }
                         },
                         error: function(xhr, status, error) {
@@ -812,6 +872,7 @@
                     });
                 } else {
                     $("#total_price").text('');
+                    $(".total_price").val('');
                 }
             }
 
