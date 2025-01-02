@@ -108,7 +108,7 @@ class UserController extends Controller
                     'alert-type' => 'success',
                 ];
 
-                return redirect()->route('user.profile')->with($notification);
+                return redirect()->back()->with($notification);
             } else {
                 $notification = [
                     'message' => 'Email or Password is not valid',
@@ -140,7 +140,7 @@ class UserController extends Controller
             'alert-type' => 'success',
         ];
 
-        return redirect('/')->with($notification);
+        return redirect()->back()->with($notification);
     } // End Method
 
     public function UserProfileUpdate(Request $request)

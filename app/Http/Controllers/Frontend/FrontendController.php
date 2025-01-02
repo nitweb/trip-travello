@@ -174,6 +174,7 @@ class FrontendController extends Controller
         $check_in_date = $request->check_in_date;
         $check_out_date = $request->check_out_date;
         $duration = $request->duration;
+        $room_id = $request->room_id;
 
         $hotel = Hotel::where('status', 'active')->findOrFail($id);
 
@@ -182,9 +183,9 @@ class FrontendController extends Controller
         $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)
             ->where('user_id', Auth::user()->id)
             ->first();
-        
 
-        return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration'));
+
+        return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration', 'room_id'));
     } // End Method
 
     public function ExploreBangladesh()
@@ -201,4 +202,24 @@ class FrontendController extends Controller
     {
         return view('frontend.details.flight_details');
     } // End Method
+
+    public function FrontendHotelBookingStore(Request $request)
+    {
+        // dd($request->all());
+
+        $data = new HotelBooking();
+        $data->user_id = $request->user_id;
+        $data->hotel_id = $request->hotel_id;
+        $data->room_id = $request->room_id;
+        $data->check_in_date = $request->check_in_date;
+        $data->check_out_date = $request->check_out_date;
+        $data->adults = $request->adults;
+        $data->children = $request->children;
+        $data->infants = $request->infants;
+        $data->total_price = $request->total_price;
+        $data->save();
+
+        // return redirect()->back()->with('success', 'Hotel Booking created successfully.');
+        return view('frontend.pages.hotel_confirmation_note');
+    }
 }

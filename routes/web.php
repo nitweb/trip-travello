@@ -417,11 +417,16 @@ Route::middleware('auth')->group(function () {
         Route::post('/user/password/update', 'UserPasswordUpdate')->name('user.password.update');
         Route::post('/user/logout', 'UserLogout')->name('user.logout');
     });
+
+    // Frontend Hotel Booking All Routes
+    Route::controller(FrontendController::class)->group(function () {
+        Route::post('/frontend/hotel-booking/store', 'FrontendHotelBookingStore')->name('frontend.hotel-booking.store');
+    });
 });
 
 Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::class, 'showTotalPrice'])
     ->name('admin.hotel-booking.show-total-price');
-    // ->middleware('auth');
+// ->middleware('auth');
 
 Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');
 

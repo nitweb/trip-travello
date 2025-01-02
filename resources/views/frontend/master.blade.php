@@ -12,7 +12,8 @@
     <link rel="icon" href="{{ asset('/favicon.svg') }}" />
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap"
+        rel="stylesheet" />
 
     <!-- Template CSS Files -->
     <link rel="stylesheet" href="{{ asset('/frontend/css/bootstrap.min.css') }}" />
@@ -85,7 +86,8 @@
                                     <label class="label-text">Full Name</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="name" placeholder="Type your full name" required />
+                                        <input class="form-control" type="text" name="name"
+                                            placeholder="Type your full name" required />
                                     </div>
                                 </div>
 
@@ -93,7 +95,8 @@
                                     <label class="label-text">Email Address</label>
                                     <div class="form-group">
                                         <span class="la la-envelope form-icon"></span>
-                                        <input class="form-control" type="email" name="email" placeholder="Type your email" required />
+                                        <input class="form-control" type="email" name="email"
+                                            placeholder="Type your email" required />
                                     </div>
                                 </div>
 
@@ -101,7 +104,8 @@
                                     <label class="label-text">Phone Number</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required />
+                                        <input class="form-control" type="text" name="phone"
+                                            placeholder="Type your phone number" required />
                                     </div>
                                 </div>
 
@@ -109,7 +113,8 @@
                                     <label class="label-text">Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password" placeholder="Type password" required />
+                                        <input class="form-control" type="password" name="password"
+                                            placeholder="Type password" required />
                                     </div>
                                 </div>
 
@@ -117,7 +122,8 @@
                                     <label class="label-text">Repeat Password</label>
                                     <div class="form-group">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password_confirmation" placeholder="Type password again" required />
+                                        <input class="form-control" type="password" name="password_confirmation"
+                                            placeholder="Type password again" required />
                                     </div>
                                 </div>
 
@@ -125,7 +131,8 @@
                                     <label class="label-text">Address</label>
                                     <div class="form-group">
                                         <span class="la la-map-marked form-icon"></span>
-                                        <input class="form-control" type="text" name="address" placeholder="Type your address" required />
+                                        <input class="form-control" type="text" name="address"
+                                            placeholder="Type your address" required />
                                     </div>
                                 </div>
 
@@ -169,7 +176,8 @@
                                     <label class="label-text">Email</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="email" placeholder="Type your email" required />
+                                        <input class="form-control" type="text" name="email"
+                                            placeholder="Type your email" required />
                                     </div>
                                 </div>
                                 <!-- end input-box -->
@@ -177,7 +185,8 @@
                                     <label class="label-text">Password</label>
                                     <div class="form-group mb-2">
                                         <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password" placeholder="Type your password" required />
+                                        <input class="form-control" type="password" name="password"
+                                            placeholder="Type your password" required />
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between">
                                         <div class="custom-checkbox mb-0">

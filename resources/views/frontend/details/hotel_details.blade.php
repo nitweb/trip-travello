@@ -666,12 +666,10 @@
                                     @csrf
 
                                     <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
-                                    <input type="hidden" name="total_price" class="total_price" value="{{ $hotel->price_per_night }}">
-
-                                    <input type="hidden" name="duration" id="duration" value="{{ $hotel->duration }}">
-
-                                    
-                                    
+                                    <input type="hidden" name="total_price" class="total_price"
+                                        value="{{ $hotel->price_per_night }}">
+                                    <input type="hidden" name="duration" id="duration"
+                                        value="{{ $hotel->duration }}">
 
                                     <div class="sidebar-widget-item">
                                         <div class="sidebar-book-title-wrap mb-3">
@@ -759,8 +757,8 @@
                                             </div>
                                         </div>
                                     </div>
-                                </form>
 
+                                </form>
 
                             </div>
 
