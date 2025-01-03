@@ -424,8 +424,7 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::class, 'showTotalPrice'])
-    ->name('admin.hotel-booking.show-total-price');
+Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::class, 'showTotalPrice'])->name('admin.hotel-booking.show-total-price');
 // ->middleware('auth');
 
 Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');

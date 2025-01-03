@@ -19,4 +19,13 @@ class Settings
             'inactive' => 'Inactive',
         ];
     }
+
+    public static function getHotelBookingStatus()
+    {
+        return [
+            'Pending' => 'Pending',
+            'Confirmed' => 'Confirmed',
+            'Cancelled' => 'Cancelled',
+        ];
+    }
 }

@@ -121,4 +121,87 @@ class HotelBookingController extends Controller
             return redirect()->back()->with('error', 'Something went wrong!')->withInput();
         }
     }
+
+    public function HotelBookingEdit($id)
+    {
+        $title = 'Hotel Booking Edit';
+        $hotel_booking = HotelBooking::findOrFail($id);
+        $users = User::latest()->get();
+        $hotel_names = Hotel::latest()->get();
+        $rooms = HotelRoom::latest()->get();
+
+        return view('backend.hotels.hotel_booking.edit', compact('title', 'hotel_booking', 'users', 'hotel_names', 'rooms'));
+    } // End Method
+
+    public function HotelBookingUpdate(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                // 'name' => 'required|max:100',
+            ],
+            [
+                'name.required' => 'Name is required',
+                'name.max' => 'Name is too long',
+            ],
+        );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        DB::beginTransaction();
+
+        try {
+
+            $id = $request->id;
+            $total_person = $request->adults + $request->children + $request->infants;
+            $room = HotelRoom::findOrFail($request->room_id);
+            if ($total_person > $room->capacity) {
+                DB::commit();
+                return redirect()->back()->with('error', 'Room capacity is not enough.')->withInput();
+            } else {
+                if ($request->user_id === 'new_user') {
+                    $new_user = new User();
+                    $new_user->name = $request->name;
+                    $new_user->email = $request->email;
+                    $new_user->phone = $request->phone;
+                    $new_user->password = Hash::make('password');
+                    $new_user->save();
+                    $user_id = $new_user->id;
+                } else {
+                    $user_id = $request->user_id;
+                }
+
+                $data = HotelBooking::findOrFail($id);
+                $data->user_id = $user_id;
+                $data->hotel_id = $request->hotel_id;
+                $data->room_id = $request->room_id;
+                $data->check_in_date = $request->check_in_date;
+                $data->check_out_date = $request->check_out_date;
+                $data->adults = $request->adults;
+                $data->children = $request->children;
+                $data->infants = $request->infants;
+                $data->total_price = $request->total_price;
+                $data->status = $request->status;
+                $data->save();
+
+                DB::commit();
+
+                return redirect()->route('admin.hotel-booking.list')->with('success', 'Hotel Booking updated successfully.');
+            }
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error occurred while updating hotel booking: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong!')->withInput();
+        }
+    } // End Method
+
+    public function HotelBookingDelete($id)
+    {
+        $data = HotelBooking::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('admin.hotel-booking.list')->with('success', 'Hotel Booking deleted successfully.');
+    } // End Method
 }

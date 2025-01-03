@@ -19,7 +19,8 @@
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ $title }}</h4>
                                 <h4>
-                                    <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i class="fas fa-arrow-left"></i> Back</a>
+                                    <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i
+                                            class="fas fa-arrow-left"></i> Back</a>
                                 </h4>
                             </div>
 
@@ -28,7 +29,8 @@
                                 @include('widgets.errors')
                                 @include('widgets.success')
 
-                                <form id="form" action="{{ route('admin.hotel-booking.store') }}" method="post" data-parsley-validate>
+                                <form id="form" action="{{ route('admin.hotel-booking.store') }}" method="post"
+                                    data-parsley-validate>
 
                                     @csrf
 
@@ -42,7 +44,9 @@
                                                     <option value="">- SELECT USER -</option>
                                                     <option value="new_user">- NEW USER -</option>
                                                     @foreach ($users as $user)
-                                                        <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                                                        <option value="{{ $user->id }}"
+                                                            {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                                                            {{ $user->name }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -51,15 +55,24 @@
                                                 <div class="form-group row mt-3">
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Name</label>
-                                                        <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" data-parsley-required-message="User Name is required*">
+                                                        <input type="text"
+                                                            class="form-control @error('name') is-invalid @enderror"
+                                                            name="name" value="{{ old('name') }}"
+                                                            data-parsley-required-message="User Name is required*">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Email</label>
-                                                        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" data-parsley-required-message="User Email is required*">
+                                                        <input type="email"
+                                                            class="form-control @error('email') is-invalid @enderror"
+                                                            name="email" value="{{ old('email') }}"
+                                                            data-parsley-required-message="User Email is required*">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Phone</label>
-                                                        <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone" value="{{ old('phone') }}" data-parsley-required-message="User Phone is required*">
+                                                        <input type="text"
+                                                            class="form-control @error('phone') is-invalid @enderror"
+                                                            name="phone" value="{{ old('phone') }}"
+                                                            data-parsley-required-message="User Phone is required*">
                                                     </div>
                                                 </div>
                                             </div>
@@ -88,32 +101,52 @@
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check In Date</label>
-                                            <input type="date" id="check_in_date" class="form-control @error('check_in_date') is-invalid @enderror" name="check_in_date" value="{{ old('check_in_date') }}" data-parsley-required-message="Check In Date is required*" required min="{{ date('Y-m-d') }}">
+                                            <input type="date" id="check_in_date"
+                                                class="form-control @error('check_in_date') is-invalid @enderror"
+                                                name="check_in_date" value="{{ old('check_in_date') }}"
+                                                data-parsley-required-message="Check In Date is required*" required
+                                                min="{{ date('Y-m-d') }}">
                                         </div>
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check Out Date</label>
-                                            <input type="date" id="check_out_date" class="form-control @error('check_out_date') is-invalid @enderror" name="check_out_date" value="{{ old('check_out_date') }}" data-parsley-required-message="Check Out Date is required*" required min="{{ date('Y-m-d') }}">
+                                            <input type="date" id="check_out_date"
+                                                class="form-control @error('check_out_date') is-invalid @enderror"
+                                                name="check_out_date" value="{{ old('check_out_date') }}"
+                                                data-parsley-required-message="Check Out Date is required*" required
+                                                min="{{ date('Y-m-d') }}">
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Adults</label>
-                                            <input type="number" min="0" class="form-control @error('adults') is-invalid @enderror" name="adults" value="{{ old('adults') }}" data-parsley-required-message="Adults is required*" required>
+                                            <input type="number" min="0"
+                                                class="form-control @error('adults') is-invalid @enderror" name="adults"
+                                                value="{{ old('adults') }}"
+                                                data-parsley-required-message="Adults is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Children</label>
-                                            <input type="number" min="0" class="form-control @error('children') is-invalid @enderror" name="children" value="{{ old('children') }}" data-parsley-required-message="Children is required*" required>
+                                            <input type="number" min="0"
+                                                class="form-control @error('children') is-invalid @enderror" name="children"
+                                                value="{{ old('children') }}"
+                                                data-parsley-required-message="Children is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Infants</label>
-                                            <input type="number" min="0" class="form-control @error('infants') is-invalid @enderror" name="infants" value="{{ old('infants') }}" data-parsley-required-message="Infants is required*" required>
+                                            <input type="number" min="0"
+                                                class="form-control @error('infants') is-invalid @enderror" name="infants"
+                                                value="{{ old('infants') }}"
+                                                data-parsley-required-message="Infants is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Total Price</label>
-                                            <input id="total_price" type="text" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ old('total_price') }}" data-parsley-required-message="Total Price is required*" readonly>
+                                            <input id="total_price" type="text"
+                                                class="form-control @error('total_price') is-invalid @enderror"
+                                                name="total_price" value="{{ old('total_price') }}"
+                                                data-parsley-required-message="Total Price is required*" readonly>
                                         </div>
 
                                         <div class="col-md-12  mb-4">
@@ -160,10 +193,12 @@
                         let html = `<option value="">- SELECT ROOM TYPE -</option>`;
                         if (response.length > 0) {
                             $.each(response, function(index, room) {
-                                html += `<option value="${room.id}">${room.room_type.toUpperCase()} (Capacity: ${room.capacity}, Price: $${room.price_per_night})</option>`;
+                                html +=
+                                    `<option value="${room.id}">${room.room_type.toUpperCase()} (Capacity: ${room.capacity}, Price: ৳${room.price_per_night})</option>`;
                             });
                         } else {
-                            html += `<option value="">No room type available in this hotel</option>`;
+                            html +=
+                                `<option value="">No room type available in this hotel</option>`;
                         }
 
                         $("#room_id").html(html);
@@ -184,7 +219,8 @@
 
                 // Ensure both dates are valid
                 if (check_in_date && check_out_date) {
-                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 * 24));
+                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 *
+                        24));
                     return days >= 0 ? days : 0; // Return 0 if the difference is negative
                 }
                 return 0;
