@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\WhoWeAreController;
 use App\Http\Controllers\Frontend\FrontendController;
+use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
@@ -431,5 +432,7 @@ Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.log
 
 Route::get('/frontend/user/login', [UserController::class, 'FrontendUserLogin'])->name('frontend.user.login');
 Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegister'])->name('frontend.user.register');
+
+Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
 
 require __DIR__ . '/auth.php';

@@ -32,32 +32,39 @@
                     <div class="section-tab text-center ps-4">
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center active" id="flight-tab" data-bs-toggle="tab" href="#flight" role="tab" aria-controls="flight" aria-selected="true">
+                                <a class="nav-link d-flex align-items-center active" id="flight-tab"
+                                    data-bs-toggle="tab" href="#flight" role="tab" aria-controls="flight"
+                                    aria-selected="true">
                                     <i class="la la-plane me-1"></i>Flights
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="hotel-tab" data-bs-toggle="tab" href="#hotel" role="tab" aria-controls="hotel" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="hotel-tab" data-bs-toggle="tab"
+                                    href="#hotel" role="tab" aria-controls="hotel" aria-selected="false">
                                     <i class="la la-hotel me-1"></i>Hotels
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="package-tab" data-bs-toggle="tab" href="#package" role="tab" aria-controls="package" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="package-tab" data-bs-toggle="tab"
+                                    href="#package" role="tab" aria-controls="package" aria-selected="false">
                                     <i class="la la-globe me-1"></i>Tourist Visa
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="car-tab" data-bs-toggle="tab" href="#car" role="tab" aria-controls="car" aria-selected="true">
+                                <a class="nav-link d-flex align-items-center" id="car-tab" data-bs-toggle="tab"
+                                    href="#car" role="tab" aria-controls="car" aria-selected="true">
                                     <i class="la la-globe me-1"></i>Student Visa
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="cruise-tab" data-bs-toggle="tab" href="#cruise" role="tab" aria-controls="cruise" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="cruise-tab" data-bs-toggle="tab"
+                                    href="#cruise" role="tab" aria-controls="cruise" aria-selected="false">
                                     <i class="la la-globe me-1"></i>Work Permit Visa
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="tour-tab" data-bs-toggle="tab" href="#tour" role="tab" aria-controls="tour" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="tour-tab" data-bs-toggle="tab"
+                                    href="#tour" role="tab" aria-controls="tour" aria-selected="false">
                                     <i class="la la-globe me-1"></i>Medical Visa
                                 </a>
                             </li>
@@ -66,28 +73,34 @@
                     <!-- end section-tab -->
                     <div class="tab-content search-fields-container" id="myTabContent">
 
-                        <div class="tab-pane fade show active" id="flight" role="tabpanel" aria-labelledby="flight-tab">
+                        <div class="tab-pane fade show active" id="flight" role="tabpanel"
+                            aria-labelledby="flight-tab">
                             <div class="section-tab section-tab-2 pb-3">
                                 <ul class="nav nav-tabs" id="myTab3" role="tablist">
                                     <li class="nav-item">
-                                        <a class="nav-link active" id="one-way-tab" data-bs-toggle="tab" href="#one-way" role="tab" aria-controls="one-way" aria-selected="true">
+                                        <a class="nav-link active" id="one-way-tab" data-bs-toggle="tab" href="#one-way"
+                                            role="tab" aria-controls="one-way" aria-selected="true">
                                             One way
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="round-trip-tab" data-bs-toggle="tab" href="#round-trip" role="tab" aria-controls="round-trip" aria-selected="false">
+                                        <a class="nav-link" id="round-trip-tab" data-bs-toggle="tab" href="#round-trip"
+                                            role="tab" aria-controls="round-trip" aria-selected="false">
                                             Round-trip
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="multi-city-tab" data-bs-toggle="tab" href="#multi-city" role="tab" aria-controls="multi-city" aria-selected="false">
+                                        <a class="nav-link" id="multi-city-tab" data-bs-toggle="tab"
+                                            href="#multi-city" role="tab" aria-controls="multi-city"
+                                            aria-selected="false">
                                             Multi-city
                                         </a>
                                     </li>
                                 </ul>
                             </div>
                             <div class="tab-content" id="myTabContent3">
-                                <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
+                                <div class="tab-pane fade show active" id="one-way" role="tabpanel"
+                                    aria-labelledby="one-way-tab">
                                     <div class="contact-form-action">
                                         <form action="#" class="row align-items-center">
                                             <div class="col-lg-6 pe-0">
@@ -95,7 +108,8 @@
                                                     <label class="label-text">Flying from</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -104,7 +118,8 @@
                                                     <label class="label-text">Flying to</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -113,7 +128,8 @@
                                                     <label class="label-text">Departing</label>
                                                     <div class="form-group">
                                                         <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange-single" />
+                                                        <input class="date-range form-control" type="text"
+                                                            name="daterange-single" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -122,20 +138,26 @@
                                                     <label class="label-text">Passengers</label>
                                                     <div class="form-group">
                                                         <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                            <a class="dropdown-toggle dropdown-btn" href="#"
+                                                                role="button" data-bs-toggle="dropdown"
+                                                                aria-expanded="false" data-bs-auto-close="outside">
+                                                                <span class="adult" data-text="Adult"
+                                                                    data-text-multi="Adults">0 Adult</span>
                                                                 -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                                <span class="children" data-text="Child"
+                                                                    data-text-multi="Children">0 Child</span>
                                                             </a>
                                                             <div class="dropdown-menu dropdown-menu-wrap">
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Adults</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="adult_number" value="0" />
+                                                                            <input type="text" name="adult_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -143,13 +165,15 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Children</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="child_number" value="0" />
+                                                                            <input type="text" name="child_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -157,13 +181,16 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Infants</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="infants_number" value="0" />
+                                                                            <input type="text"
+                                                                                name="infants_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -180,7 +207,8 @@
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Coach</label>
-                                                    <div class="form-group select-contain select2-container-wrapper w-auto">
+                                                    <div
+                                                        class="form-group select-contain select2-container-wrapper w-auto">
                                                         <select class="select-contain-select">
                                                             <option value="1" selected>Economy</option>
                                                             <option value="2">Business</option>
@@ -191,14 +219,16 @@
                                             </div>
                                             <!-- end col-lg-3 -->
                                             <div class="col-lg-3">
-                                                <a href="flight-search-result.html" class="theme-btn w-100 text-center margin-top-20px">Search
+                                                <a href="flight-search-result.html"
+                                                    class="theme-btn w-100 text-center margin-top-20px">Search
                                                     Now</a>
                                             </div>
                                         </form>
                                     </div>
                                 </div>
                                 <!-- end tab-pane -->
-                                <div class="tab-pane fade" id="round-trip" role="tabpanel" aria-labelledby="round-trip-tab">
+                                <div class="tab-pane fade" id="round-trip" role="tabpanel"
+                                    aria-labelledby="round-trip-tab">
                                     <div class="contact-form-action">
                                         <form action="#" class="row align-items-center">
                                             <div class="col-lg-6 pe-0">
@@ -206,7 +236,8 @@
                                                     <label class="label-text">Flying from</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -216,7 +247,8 @@
                                                     <label class="label-text">Flying to</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -226,7 +258,8 @@
                                                     <label class="label-text">Departing - Returning</label>
                                                     <div class="form-group">
                                                         <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
+                                                        <input class="date-range form-control" type="text"
+                                                            name="daterange" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -236,20 +269,26 @@
                                                     <label class="label-text">Passengers</label>
                                                     <div class="form-group">
                                                         <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                            <a class="dropdown-toggle dropdown-btn" href="#"
+                                                                role="button" data-bs-toggle="dropdown"
+                                                                aria-expanded="false" data-bs-auto-close="outside">
+                                                                <span class="adult" data-text="Adult"
+                                                                    data-text-multi="Adults">0 Adult</span>
                                                                 -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                                <span class="children" data-text="Child"
+                                                                    data-text-multi="Children">0 Child</span>
                                                             </a>
                                                             <div class="dropdown-menu dropdown-menu-wrap">
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Adults</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="adult_number" value="0" />
+                                                                            <input type="text" name="adult_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -257,13 +296,15 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Children</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="child_number" value="0" />
+                                                                            <input type="text" name="child_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -271,13 +312,16 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                    <div
+                                                                        class="qty-box d-flex align-items-center justify-content-between">
                                                                         <label>Infants</label>
                                                                         <div class="qtyBtn d-flex align-items-center">
                                                                             <div class="qtyDec">
                                                                                 <i class="la la-minus"></i>
                                                                             </div>
-                                                                            <input type="text" name="infants_number" value="0" />
+                                                                            <input type="text"
+                                                                                name="infants_number"
+                                                                                value="0" />
                                                                             <div class="qtyInc">
                                                                                 <i class="la la-plus"></i>
                                                                             </div>
@@ -307,14 +351,16 @@
                                             </div>
                                             <!-- end col-lg-3 -->
                                             <div class="col-lg-3">
-                                                <a href="flight-search-result.html" class="theme-btn w-100 text-center margin-top-20px">Search
+                                                <a href="flight-search-result.html"
+                                                    class="theme-btn w-100 text-center margin-top-20px">Search
                                                     Now</a>
                                             </div>
                                         </form>
                                     </div>
                                 </div>
                                 <!-- end tab-pane -->
-                                <div class="tab-pane fade multi-flight-wrap" id="multi-city" role="tabpanel" aria-labelledby="multi-city-tab">
+                                <div class="tab-pane fade multi-flight-wrap" id="multi-city" role="tabpanel"
+                                    aria-labelledby="multi-city-tab">
                                     <div class="contact-form-action multi-flight-field d-flex align-items-center">
                                         <form action="#" class="row flex-grow-1 align-items-center">
                                             <div class="col-lg-4 pe-0">
@@ -322,7 +368,8 @@
                                                     <label class="label-text">Flying from</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -332,7 +379,8 @@
                                                     <label class="label-text">Flying to</label>
                                                     <div class="form-group">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control" type="text"
+                                                            placeholder="City or airport" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -342,7 +390,8 @@
                                                     <label class="label-text">Departing</label>
                                                     <div class="form-group">
                                                         <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control date-multi-picker" id="date" type="text" name="daterange-single" />
+                                                        <input class="date-range form-control date-multi-picker"
+                                                            id="date" type="text" name="daterange-single" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -357,7 +406,8 @@
                                     <div class="row align-items-center">
                                         <div class="col-lg-3 pe-0">
                                             <div class="form-group">
-                                                <button class="theme-btn add-flight-btn margin-top-40px w-100" type="button">
+                                                <button class="theme-btn add-flight-btn margin-top-40px w-100"
+                                                    type="button">
                                                     <i class="la la-plus me-1"></i>Add another flight
                                                 </button>
                                             </div>
@@ -367,20 +417,26 @@
                                                 <label class="label-text">Passengers</label>
                                                 <div class="form-group">
                                                     <div class="dropdown dropdown-contain gty-container">
-                                                        <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                            <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                        <a class="dropdown-toggle dropdown-btn" href="#"
+                                                            role="button" data-bs-toggle="dropdown"
+                                                            aria-expanded="false" data-bs-auto-close="outside">
+                                                            <span class="adult" data-text="Adult"
+                                                                data-text-multi="Adults">0 Adult</span>
                                                             -
-                                                            <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                            <span class="children" data-text="Child"
+                                                                data-text-multi="Children">0 Child</span>
                                                         </a>
                                                         <div class="dropdown-menu dropdown-menu-wrap">
                                                             <div class="dropdown-item">
-                                                                <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <div
+                                                                    class="qty-box d-flex align-items-center justify-content-between">
                                                                     <label>Adults</label>
                                                                     <div class="qtyBtn d-flex align-items-center">
                                                                         <div class="qtyDec">
                                                                             <i class="la la-minus"></i>
                                                                         </div>
-                                                                        <input type="text" name="adult_number" value="0" />
+                                                                        <input type="text" name="adult_number"
+                                                                            value="0" />
                                                                         <div class="qtyInc">
                                                                             <i class="la la-plus"></i>
                                                                         </div>
@@ -388,13 +444,15 @@
                                                                 </div>
                                                             </div>
                                                             <div class="dropdown-item">
-                                                                <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <div
+                                                                    class="qty-box d-flex align-items-center justify-content-between">
                                                                     <label>Children</label>
                                                                     <div class="qtyBtn d-flex align-items-center">
                                                                         <div class="qtyDec">
                                                                             <i class="la la-minus"></i>
                                                                         </div>
-                                                                        <input type="text" name="child_number" value="0" />
+                                                                        <input type="text" name="child_number"
+                                                                            value="0" />
                                                                         <div class="qtyInc">
                                                                             <i class="la la-plus"></i>
                                                                         </div>
@@ -402,13 +460,15 @@
                                                                 </div>
                                                             </div>
                                                             <div class="dropdown-item">
-                                                                <div class="qty-box d-flex align-items-center justify-content-between">
+                                                                <div
+                                                                    class="qty-box d-flex align-items-center justify-content-between">
                                                                     <label>Infants</label>
                                                                     <div class="qtyBtn d-flex align-items-center">
                                                                         <div class="qtyDec">
                                                                             <i class="la la-minus"></i>
                                                                         </div>
-                                                                        <input type="text" name="infants_number" value="0" />
+                                                                        <input type="text" name="infants_number"
+                                                                            value="0" />
                                                                         <div class="qtyInc">
                                                                             <i class="la la-plus"></i>
                                                                         </div>
@@ -438,7 +498,8 @@
                                         </div>
                                         <!-- end col-lg-3 -->
                                         <div class="col-lg-3">
-                                            <a href="flight-search-result.html" class="theme-btn w-100 text-center margin-top-20px">Search
+                                            <a href="flight-search-result.html"
+                                                class="theme-btn w-100 text-center margin-top-20px">Search
                                                 Now</a>
                                         </div>
                                     </div>
@@ -446,107 +507,79 @@
                                 <!-- end tab-pane -->
                             </div>
                         </div>
-                       
+
                         <div class="tab-pane fade" id="hotel" role="tabpanel" aria-labelledby="hotel-tab">
                             <div class="contact-form-action">
-                                <form action="#" class="row align-items-center">
-                                    <div class="col-lg-3 pe-0">
+                                <form action="{{ route('frontend.hotel.search') }}" method="GET" class="row">
+
+                                    <div class="col-lg-3 col-sm-6 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">Destination / Hotel name</label>
                                             <div class="form-group">
                                                 <span class="la la-map-marker form-icon"></span>
-                                                <input class="form-control" type="text" placeholder="Enter city or property" />
+                                                <input class="form-control" type="text" placeholder="Destination"
+                                                    name="city" value="{{ request('city') }}" />
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
-                                    <div class="col-lg-3 pe-0">
+
+                                    <div class="col-lg-3 col-sm-6 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">Check in</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="date"
+                                                    name="check_in_date" min="{{ date('Y-m-d') }}"
+                                                    value="{{ request('check_in_date') }}">
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
-                                    <div class="col-lg-3 pe-0">
+
+                                    <div class="col-lg-3 col-sm-6 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">Check out</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="date"
+                                                    name="check_out_date" min="{{ date('Y-m-d') }}"
+                                                    value="{{ request('check_out_date') }}">
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
-                                    <div class="col-lg-3">
+
+                                    <div class="col-lg-3 col-sm-6 pe-0">
                                         <div class="input-box">
-                                            <label class="label-text">Guests and Rooms</label>
-                                            <div class="form-group">
-                                                <div class="dropdown dropdown-contain gty-container">
-                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                        -
-                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                    </a>
-                                                    <div class="dropdown-menu dropdown-menu-wrap">
-                                                        <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                <label>Rooms</label>
-                                                                <div class="qtyBtn d-flex align-items-center">
-                                                                    <div class="qtyDec">
-                                                                        <i class="la la-minus"></i>
-                                                                    </div>
-                                                                    <input type="text" name="room_number" value="0" class="qty-input" />
-                                                                    <div class="qtyInc">
-                                                                        <i class="la la-plus"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                <label>Adults</label>
-                                                                <div class="qtyBtn d-flex align-items-center">
-                                                                    <div class="qtyDec">
-                                                                        <i class="la la-minus"></i>
-                                                                    </div>
-                                                                    <input type="text" name="adult_number" value="0" />
-                                                                    <div class="qtyInc">
-                                                                        <i class="la la-plus"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                <label>Children</label>
-                                                                <div class="qtyBtn d-flex align-items-center">
-                                                                    <div class="qtyDec">
-                                                                        <i class="la la-minus"></i>
-                                                                    </div>
-                                                                    <input type="text" name="child_number" value="0" />
-                                                                    <div class="qtyInc">
-                                                                        <i class="la la-plus"></i>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                            <label class="label-text">Room Type</label>
+                                            <div class="form-group select2-container-wrapper">
+                                                <div class="select-contain select-contain-shadow w-auto">
+                                                    <select class="select-contain-select" name="room_type">
+                                                        <option value="">Select Type</option>
+                                                        <option value="single"
+                                                            {{ request('room_type') == 'single' ? 'selected' : '' }}>
+                                                            Single</option>
+                                                        <option value="double"
+                                                            {{ request('room_type') == 'double' ? 'selected' : '' }}>
+                                                            Double</option>
+                                                        <option value="triple"
+                                                            {{ request('room_type') == 'triple' ? 'selected' : '' }}>
+                                                            Triple</option>
+                                                        <option value="quad"
+                                                            {{ request('room_type') == 'quad' ? 'selected' : '' }}>Quad
+                                                        </option>
+                                                    </select>
                                                 </div>
-                                                <!-- end dropdown -->
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- end col-lg-3 -->
+
+                                    <div class="btn-box pt-3">
+                                        <button type="submit" class="theme-btn">Search Now</button>
+                                    </div>
+
                                 </form>
                             </div>
-                            <div class="btn-box">
-                                <a href="hotel-search-result.html" class="theme-btn">Search Now</a>
-                            </div>
                         </div>
-                 
+
                         <div class="tab-pane fade" id="package" role="tabpanel" aria-labelledby="package-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
@@ -620,7 +653,8 @@
                                             <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -629,7 +663,8 @@
                                             <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -638,20 +673,26 @@
                                             <label class="label-text">Travelers</label>
                                             <div class="form-group">
                                                 <div class="dropdown dropdown-contain gty-container">
-                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                    <a class="dropdown-toggle dropdown-btn" href="#"
+                                                        role="button" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult"
+                                                            data-text-multi="Adults">0 Adult</span>
                                                         -
-                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                        <span class="children" data-text="Child"
+                                                            data-text-multi="Children">0 Child</span>
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-wrap">
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Adults</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <input type="text" name="adult_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -659,13 +700,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Children</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <input type="text" name="child_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -673,13 +716,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Infants</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <input type="text" name="infants_number"
+                                                                        value="0" class="qty-input" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -698,7 +743,7 @@
                                 <a href="car-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-             
+
                         <div class="tab-pane fade" id="car" role="tabpanel" aria-labelledby="car-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
@@ -772,7 +817,8 @@
                                             <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -781,7 +827,8 @@
                                             <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -790,20 +837,26 @@
                                             <label class="label-text">Travelers</label>
                                             <div class="form-group">
                                                 <div class="dropdown dropdown-contain gty-container">
-                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                    <a class="dropdown-toggle dropdown-btn" href="#"
+                                                        role="button" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult"
+                                                            data-text-multi="Adults">0 Adult</span>
                                                         -
-                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                        <span class="children" data-text="Child"
+                                                            data-text-multi="Children">0 Child</span>
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-wrap">
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Adults</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <input type="text" name="adult_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -811,13 +864,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Children</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <input type="text" name="child_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -825,13 +880,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Infants</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <input type="text" name="infants_number"
+                                                                        value="0" class="qty-input" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -850,7 +907,7 @@
                                 <a href="car-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                     
+
                         <div class="tab-pane fade" id="cruise" role="tabpanel" aria-labelledby="cruise-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
@@ -924,7 +981,8 @@
                                             <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -933,7 +991,8 @@
                                             <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -942,20 +1001,26 @@
                                             <label class="label-text">Travelers</label>
                                             <div class="form-group">
                                                 <div class="dropdown dropdown-contain gty-container">
-                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                    <a class="dropdown-toggle dropdown-btn" href="#"
+                                                        role="button" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult"
+                                                            data-text-multi="Adults">0 Adult</span>
                                                         -
-                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                        <span class="children" data-text="Child"
+                                                            data-text-multi="Children">0 Child</span>
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-wrap">
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Adults</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <input type="text" name="adult_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -963,13 +1028,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Children</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <input type="text" name="child_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -977,13 +1044,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Infants</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <input type="text" name="infants_number"
+                                                                        value="0" class="qty-input" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -1002,7 +1071,7 @@
                                 <a href="cruise-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-      
+
                         <div class="tab-pane fade" id="tour" role="tabpanel" aria-labelledby="tour-tab">
                             <div class="contact-form-action">
                                 <form action="#" class="row align-items-center">
@@ -1076,7 +1145,8 @@
                                             <label class="label-text">Departs as early as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -1085,7 +1155,8 @@
                                             <label class="label-text">Departs as late as</label>
                                             <div class="form-group">
                                                 <span class="la la-calendar form-icon"></span>
-                                                <input class="date-range form-control" type="text" name="daterange-single" />
+                                                <input class="date-range form-control" type="text"
+                                                    name="daterange-single" />
                                             </div>
                                         </div>
                                     </div>
@@ -1094,20 +1165,26 @@
                                             <label class="label-text">Travelers</label>
                                             <div class="form-group">
                                                 <div class="dropdown dropdown-contain gty-container">
-                                                    <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                        <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
+                                                    <a class="dropdown-toggle dropdown-btn" href="#"
+                                                        role="button" data-bs-toggle="dropdown"
+                                                        aria-expanded="false" data-bs-auto-close="outside">
+                                                        <span class="adult" data-text="Adult"
+                                                            data-text-multi="Adults">0 Adult</span>
                                                         -
-                                                        <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
+                                                        <span class="children" data-text="Child"
+                                                            data-text-multi="Children">0 Child</span>
                                                     </a>
                                                     <div class="dropdown-menu dropdown-menu-wrap">
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Adults</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="adult_number" value="0" />
+                                                                    <input type="text" name="adult_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -1115,13 +1192,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Children</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="child_number" value="0" />
+                                                                    <input type="text" name="child_number"
+                                                                        value="0" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -1129,13 +1208,15 @@
                                                             </div>
                                                         </div>
                                                         <div class="dropdown-item">
-                                                            <div class="qty-box d-flex align-items-center justify-content-between">
+                                                            <div
+                                                                class="qty-box d-flex align-items-center justify-content-between">
                                                                 <label>Infants</label>
                                                                 <div class="qtyBtn d-flex align-items-center">
                                                                     <div class="qtyDec">
                                                                         <i class="la la-minus"></i>
                                                                     </div>
-                                                                    <input type="text" name="infants_number" value="0" class="qty-input" />
+                                                                    <input type="text" name="infants_number"
+                                                                        value="0" class="qty-input" />
                                                                     <div class="qtyInc">
                                                                         <i class="la la-plus"></i>
                                                                     </div>
@@ -1153,7 +1234,7 @@
                                 <a href="tour-search-result.html" class="theme-btn">Search Now</a>
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
                 <!-- end col-lg-12 -->
