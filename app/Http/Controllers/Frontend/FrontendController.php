@@ -222,4 +222,9 @@ class FrontendController extends Controller
         // return redirect()->back()->with('success', 'Hotel Booking created successfully.');
         return view('frontend.pages.hotel_confirmation_note');
     }
+
+    public function VisaDetails()
+    {
+        return view('frontend.details.visa_details');
+    }
 }

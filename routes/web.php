@@ -67,6 +67,8 @@ Route::group(
                 Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
                 Route::get('/airline', 'Airline')->name('airline');
                 Route::get('/flight/details', 'FlightDetails')->name('flight.details');
+                //Visa
+                Route::get('/visa/details', 'VisaDetails')->name('visa.details');
             },
         );
 
