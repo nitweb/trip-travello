@@ -16,7 +16,7 @@
                         </p>
                     </div>
                     <div class="contact-form-action card border mt-4 p-4" style="background-color: #f9f9f9">
-                        <form method="post" action="{{ route('user.login') }}" data-parsley-validate>
+                        <form method="post" action="{{ route('hotel.booking.login') }}" data-parsley-validate>
                             @csrf
                             <div class="input-box">
                                 <label class="label-text">Email</label>

@@ -429,6 +429,7 @@ Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::cl
 // ->middleware('auth');
 
 Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');
+Route::post('/hotel/booking/login', [UserController::class, 'HotelBookingLogin'])->name('hotel.booking.login');
 
 Route::get('/frontend/user/login', [UserController::class, 'FrontendUserLogin'])->name('frontend.user.login');
 Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegister'])->name('frontend.user.register');

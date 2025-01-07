@@ -250,6 +250,59 @@ class UserController extends Controller
         return view('frontend.pages_auth.login');
     } // End Method
 
+    public function HotelBookingLogin(Request $request)
+    {
+        $validator = Validator::make(
+            $request->only(['email', 'password']),
+            [
+                'email' => ['required', 'email'],
+                'password' => ['required'],
+            ],
+            [
+                'email.required' => 'Email is required',
+                'email.email' => 'Email is not valid',
+                'password.required' => 'Password is required',
+            ],
+        );
+
+        try {
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $credentials = [
+                'email' => $request->email,
+                'password' => $request->password,
+            ];
+
+            if (Auth::attempt($credentials)) {
+                $notification = [
+                    'message' => 'User Login Successfully',
+                    'alert-type' => 'success',
+                ];
+
+                return redirect()->back()->with($notification);
+            } else {
+                $notification = [
+                    'message' => 'Email or Password is not valid',
+                    'alert-type' => 'error',
+                ];
+
+                // return redirect()->back()->with($notification);
+                return redirect('frontend.pages.confirm_hotel_booking')->with($notification);
+            }
+        } catch (\Exception $e) {
+            Log::error('Error occurred while login user: ' . $e->getMessage());
+
+            $notification = [
+                'message' => 'Something Went Wrong!',
+                'alert-type' => 'error',
+            ];
+
+            return redirect()->back()->with($notification);
+        }
+    } // End Method
+
     public function FrontendUserRegister()
     {
         return view('frontend.pages_auth.register');
