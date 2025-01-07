@@ -16,6 +16,7 @@ use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServiceSubCategoryController;
 use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
+use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
@@ -407,6 +408,23 @@ Route::group(
         //         Route::post('/update', 'WhoWeAreUpdate')->name('update');
         //     },
         // );
+
+         // Visa All Routes
+         Route::group(
+            [
+                'prefix' => 'visa',
+                'controller' => VisaController::class,
+                'as' => 'visa.',
+            ],
+            function () {
+                Route::get('/list', 'VisaList')->name('list');
+                Route::get('/add', 'VisaAdd')->name('add');
+                Route::post('/store', 'VisaStore')->name('store');
+                Route::get('/edit/{id}', 'VisaEdit')->name('edit');
+                Route::post('/update', 'VisaUpdate')->name('update');
+                Route::get('/delete/{id}', 'VisaDelete')->name('delete');
+            },
+        );
     },
 );
 
