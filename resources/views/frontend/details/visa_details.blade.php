@@ -5,7 +5,7 @@
 @section('frontend_content')
 
     <section class="breadcrumb-area bread-bg-7 py-0"
-        style="background-image:  url({{ asset('frontend/images/visa_cover.jpg') }});">
+        style="background-image:  url({{ asset($visa != null ? $visa->cover_image : '') }});">
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row">
@@ -24,25 +24,6 @@
 
     <section class="car-detail-area padding-bottom-90px">
 
-        {{-- <div class="single-content-navbar-wrap menu section-bg" id="single-content-navbar">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="single-content-nav" id="single-content-nav">
-                            <ul>
-                                <li>
-                                    <a data-scroll="description" href="#description" class="scroll-link active">Visa Details</a>
-                                </li>
-                                <li>
-                                    <a data-scroll="faq" href="#faq" class="scroll-link">Faqs</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
-
         <div class="single-content-box">
 
             <div class="container">
@@ -57,7 +38,7 @@
 
                                 <div class="single-content-item pb-4">
                                     <h3 class="title font-size-26">
-                                        Required Documents for Singapore Visa
+                                        Required Documents for {{ $visa != null ? $visa->country_name : '' }} Visa
                                     </h3>
                                 </div>
 
@@ -72,20 +53,23 @@
                                                 <h3 class="title font-size-16">
                                                     Country Name
                                                 </h3>
-                                                <span class="font-size-13">Singapore</span>
+                                                <span
+                                                    class="font-size-13">{{ $visa != null ? $visa->country_name : '' }}</span>
                                             </div>
                                             <div class="section-block"></div>
                                             <div class="single-feature-titles my-3">
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Visa Type
                                                 </h3>
-                                                <span class="font-size-13">Tourist</span>
+                                                <span
+                                                    class="font-size-13">{{ $visa != null ? ucfirst($visa->visa_type) : '' }}</span>
                                             </div>
                                             <div class="single-feature-titles mb-3">
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Maximum Stay
                                                 </h3>
-                                                <span class="font-size-13">30 days</span>
+                                                <span
+                                                    class="font-size-13">{{ $visa != null ? $visa->maximum_stay : '' }}</span>
                                             </div>
                                         </div>
 
@@ -95,20 +79,23 @@
                                                 <h3 class="title font-size-16">
                                                     Processing Time
                                                 </h3>
-                                                <span class="font-size-13">3 days</span>
+                                                <span
+                                                    class="font-size-13">{{ $visa != null ? $visa->processing_time : '' }}</span>
                                             </div>
                                             <div class="section-block"></div>
                                             <div class="single-feature-titles my-3">
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Processing Fee (without airport transfer)
                                                 </h3>
-                                                <span class="font-size-13">৳100</span>
+                                                <span
+                                                    class="font-size-13">৳{{ $visa != null ? $visa->processing_fee_without_transfer : '' }}</span>
                                             </div>
                                             <div class="single-feature-titles mb-3">
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Processing Fee (with airport transfer)
                                                 </h3>
-                                                <span class="font-size-13">৳200</span>
+                                                <span
+                                                    class="font-size-13">৳{{ $visa != null ? $visa->processing_fee_with_transfer : '' }}</span>
                                             </div>
                                         </div>
 
@@ -122,152 +109,13 @@
                                 <div class="single-content-item padding-top-40px padding-bottom-40px">
                                     <h3 class="title font-size-20">Visa Information</h3>
                                     <p class="py-3">
-                                        Per consequat adolescens ex, cu nibh commune temporibus
-                                        vim, ad sumo viris eloquentiam sed. Mea appareat
-                                        omittantur eloquentiam ad, nam ei quas oportere
-                                        democritum. Prima causae admodum id est, ei timeam
-                                        inimicus sed. Sit an meis aliquam, cetero inermis vel ut.
-                                        An sit illum euismod facilisis, tamquam vulputate
-                                        pertinacia eum at.
-                                    </p>
-                                    <p>
-                                        Cum et probo menandri. Officiis consulatu pro et, ne sea
-                                        sale invidunt, sed ut sint blandit efficiendi. Atomorum
-                                        explicari eu qui, est enim quaerendum te. Quo harum viris
-                                        id. Per ne quando dolore evertitur, pro ad cibo commune.
+                                        {!! $visa != null ? $visa->visa_information : '' !!}
                                     </p>
                                 </div>
 
                                 <div class="section-block"></div>
 
                             </div>
-
-                            {{-- <div id="faq" class="page-scroll">
-                                <div class="single-content-item padding-top-40px padding-bottom-40px">
-                                    <h3 class="title font-size-20">Faqs</h3>
-                                    <div class="accordion accordion-item padding-top-30px" id="accordionExample2">
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingFour">
-                                                <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseFour" aria-expanded="true"
-                                                        aria-controls="faqCollapseFour">
-                                                        <span class="ms-3">What do I need to hire a car?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseFour" class="collapse show" aria-labelledby="faqHeadingFour"
-                                                data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingFive">
-                                                <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseFive" aria-expanded="false"
-                                                        aria-controls="faqCollapseFive">
-                                                        <span class="ms-3">How old do I have to be to rent a car?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive"
-                                                data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingSix">
-                                                <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseSix" aria-expanded="false"
-                                                        aria-controls="faqCollapseSix">
-                                                        <span class="ms-3">Can I book a hire car for someone else?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix"
-                                                data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingSeven">
-                                                <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseSeven" aria-expanded="false"
-                                                        aria-controls="faqCollapseSeven">
-                                                        <span class="ms-3">How do I find the cheapest car hire
-                                                            deal?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven"
-                                                data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div> --}}
 
                         </div>
 

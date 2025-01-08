@@ -33,27 +33,31 @@
                             </h2>
                         </div>
                     </div>
-                   
+
                     <div class="section-tab text-center ps-4 d-flex justify-content-center">
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center active" id="flight-tab" data-bs-toggle="tab" href="#flight" role="tab" aria-controls="flight" aria-selected="true">
+                                <a class="nav-link d-flex align-items-center active" id="flight-tab"
+                                    data-bs-toggle="tab" href="#flight" role="tab" aria-controls="flight"
+                                    aria-selected="true">
                                     <i class="la la-plane me-1"></i>Flights
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="hotel-tab" data-bs-toggle="tab" href="#hotel" role="tab" aria-controls="hotel" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="hotel-tab" data-bs-toggle="tab"
+                                    href="#hotel" role="tab" aria-controls="hotel" aria-selected="false">
                                     <i class="la la-hotel me-1"></i>Hotels
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link d-flex align-items-center" id="visa-tab" data-bs-toggle="tab" href="#visa" role="tab" aria-controls="visa" aria-selected="false">
+                                <a class="nav-link d-flex align-items-center" id="visa-tab" data-bs-toggle="tab"
+                                    href="#visa" role="tab" aria-controls="visa" aria-selected="false">
                                     <i class="la la-globe me-1"></i>Visa
                                 </a>
                             </li>
                         </ul>
                     </div>
-                   
+
                     <div class="tab-content search-fields-container" id="myTabContent">
 
                         <div class="tab-pane fade show active" id="flight" role="tabpanel"
@@ -73,9 +77,8 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" id="multi-city-tab" data-bs-toggle="tab"
-                                            href="#multi-city" role="tab" aria-controls="multi-city"
-                                            aria-selected="false">
+                                        <a class="nav-link" id="multi-city-tab" data-bs-toggle="tab" href="#multi-city"
+                                            role="tab" aria-controls="multi-city" aria-selected="false">
                                             Multi-city
                                         </a>
                                     </li>
@@ -565,23 +568,20 @@
 
                         <div class="tab-pane fade" id="visa" role="tabpanel" aria-labelledby="visa-tab">
                             <div class="contact-form-action">
-                                <form action="#" class="row align-items-center">
+                                <form id="visa-search-form" class="row align-items-center"
+                                    onsubmit="return redirectToVisaDetails()">
                                     <div class="col-lg-6 pe-0">
                                         <div class="input-box">
                                             <label class="label-text">COUNTRY</label>
                                             <div class="form-group select2-container-wrapper">
                                                 <div class="select-contain w-auto">
-                                                    <select class="select-contain-select" name="country">
+                                                    <select class="select-contain-select" name="country"
+                                                        id="country-select">
                                                         <option value="" selected>Select destination</option>
-                                                        <option value="caribbean">Caribbean</option>
-                                                        <option value="bahamas">Bahamas</option>
-                                                        <option value="mexico">Mexico</option>
-                                                        <option value="alaska">Alaska</option>
-                                                        <option value="europe">Europe</option>
-                                                        <option value="bermuda">Bermuda</option>
-                                                        <option value="hawaii">Hawaii</option>
-                                                        <option value="nepal">Nepal</option>
-                                                        <option value="italy">Italy</option>
+                                                        @foreach ($visa_country_name as $country)
+                                                            <option value="{{ $country }}">{{ $country }}
+                                                            </option>
+                                                        @endforeach
                                                     </select>
                                                 </div>
                                             </div>
@@ -591,31 +591,33 @@
                                         <div class="input-box">
                                             <label class="label-text">VISA TYPE</label>
                                             <div class="form-group select-contain select2-container-wrapper w-auto">
-                                                <select class="select-contain-select">
+                                                <select class="select-contain-select" name="visa_type"
+                                                    id="visa-type-select">
                                                     <option value="" selected>Select type</option>
-                                                    <option value="1">Tourist</option>
-                                                    <option value="2">Student</option>
-                                                    <option value="3">Work Permit</option>
-                                                    <option value="4">Medical</option>
+                                                    @foreach ($visa_type as $type)
+                                                        <option value="{{ $type }}">{{ ucfirst($type) }}
+                                                        </option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="btn-box pt-3">
-                                        <a href="car-search-result.html" class="theme-btn">Search Now</a>
+                                        <button type="submit" class="theme-btn">Search Now</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
 
+
                     </div>
 
                 </div>
-               
+
             </div>
-           
+
         </div>
-        
+
         <svg class="hero-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
             <path d="M0 10 0 0 A 90 59, 0, 0, 0, 100 0 L 100 10 Z"></path>
         </svg>
@@ -623,3 +625,34 @@
     </div>
 
 </section>
+
+
+<script>
+    function redirectToVisaDetails() {
+        const country = document.getElementById('country-select').value.trim();
+        const visaType = document.getElementById('visa-type-select').value.trim();
+
+        if (!country || !visaType) {
+            alert('Please select both country and visa type.');
+            return false; // Prevent form submission
+        }
+
+        const countrySlug = country.toLowerCase().replace(/\s+/g, '-');
+        const visaTypeSlug = visaType.toLowerCase().replace(/\s+/g, '-');
+
+        const url = `/visa/${countrySlug}-${visaTypeSlug}`;
+        fetch(url, {
+                method: 'HEAD'
+            })
+            .then(response => {
+                if (response.ok) {
+                    window.location.href = url;
+                } else {
+                    alert(`Visa not available in ${visaType} type for ${country}. Please choose a different type.`);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+
+        return false; // Prevent form submission
+    }
+</script>

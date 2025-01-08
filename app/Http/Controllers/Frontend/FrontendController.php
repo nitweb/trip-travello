@@ -14,6 +14,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\Visa;
 use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -36,7 +37,11 @@ class FrontendController extends Controller
 
         $hotel = Hotel::where('status', 'active')->latest()->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel'));
+        $visa_country_name = Visa::where('status', 'active')->latest()->pluck('country_name')->toArray();
+
+        $visa_type = Visa::where('status', 'active')->latest()->pluck('visa_type')->toArray();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type'));
     } // End Method
 
     public function ServiceList()
@@ -223,8 +228,13 @@ class FrontendController extends Controller
         return view('frontend.pages.hotel_confirmation_note');
     }
 
-    public function VisaDetails()
+    public function VisaDetails($country_name, $visa_type)
     {
-        return view('frontend.details.visa_details');
+        $slug = strtolower(str_replace(' ', '-', $country_name . '-' . $visa_type));
+        $visa = Visa::where('slug', $slug)->where('status', 'active')->first();
+        if (!$visa) {
+            abort(404);
+        }
+        return view('frontend.details.visa_details', compact('visa'));
     }
 }

@@ -16,11 +16,13 @@ return new class extends Migration
             $table->string('cover_image')->nullable();
             $table->string('country_name');
             $table->string('visa_type');
+            $table->string('slug')->nullable()->unique();
             $table->string('maximum_stay')->nullable();
             $table->string('processing_time')->nullable();
             $table->decimal('processing_fee_without_transfer', 10, 2)->nullable();
             $table->decimal('processing_fee_with_transfer', 10, 2)->nullable();
             $table->text('visa_information')->nullable();
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

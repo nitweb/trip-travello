@@ -21,6 +21,7 @@ use App\Http\Controllers\Backend\WhoWeAreController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
+use App\Http\Controllers\Frontend\VisaSearchController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -69,7 +70,7 @@ Route::group(
                 Route::get('/airline', 'Airline')->name('airline');
                 Route::get('/flight/details', 'FlightDetails')->name('flight.details');
                 //Visa
-                Route::get('/visa/details', 'VisaDetails')->name('visa.details');
+                Route::get('/visa/{country_name}-{visa_type}', 'VisaDetails')->name('visa.details');
             },
         );
 
@@ -409,8 +410,8 @@ Route::group(
         //     },
         // );
 
-         // Visa All Routes
-         Route::group(
+        // Visa All Routes
+        Route::group(
             [
                 'prefix' => 'visa',
                 'controller' => VisaController::class,
@@ -455,5 +456,7 @@ Route::get('/frontend/user/login', [UserController::class, 'FrontendUserLogin'])
 Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegister'])->name('frontend.user.register');
 
 Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
+
+Route::get('/visa/search', [VisaSearchController::class, 'search'])->name('frontend.visa.search');
 
 require __DIR__ . '/auth.php';
