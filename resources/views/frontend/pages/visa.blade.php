@@ -91,9 +91,9 @@
 
     {{-- ############### Card Area ############### --}}
     <section class="card-area section--padding">
-        
+
         <div class="container">
-            
+
             <div class="row">
 
                 <div class="col-lg-4 responsive-column">
@@ -107,7 +107,9 @@
                             <h3 class="card-title">
                                 <a>Tourist Visa</a>
                             </h3>
-                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for tourism purposes, we offer a range of tourist visas that are designed to facilitate the travel of individuals and families to various destinations around the world.</p>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for tourism
+                                purposes, we offer a range of tourist visas that are designed to facilitate the travel of
+                                individuals and families to various destinations around the world.</p>
                         </div>
                     </div>
                 </div>
@@ -123,7 +125,9 @@
                             <h3 class="card-title">
                                 <a>Student Visa</a>
                             </h3>
-                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for education purposes, we offer a range of student visas that are designed to facilitate the travel of students to various educational institutions in different countries.</p>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for education
+                                purposes, we offer a range of student visas that are designed to facilitate the travel of
+                                students to various educational institutions in different countries.</p>
                         </div>
                     </div>
                 </div>
@@ -139,7 +143,9 @@
                             <h3 class="card-title">
                                 <a>Work Permit Visa</a>
                             </h3>
-                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for work purposes, we offer a range of work permit visas that are designed to facilitate the travel of individuals and businesses to various countries around the world.</p>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for work
+                                purposes, we offer a range of work permit visas that are designed to facilitate the travel
+                                of individuals and businesses to various countries around the world.</p>
                         </div>
                     </div>
                 </div>
@@ -155,7 +161,9 @@
                             <h3 class="card-title">
                                 <a>Medical Visa</a>
                             </h3>
-                            <p class="card-meta mt-2" style="text-align: justify">For those seeking medical treatment abroad, we offer a range of medical visas that are designed to facilitate the travel of individuals and businesses to various countries around the world.</p>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking medical treatment
+                                abroad, we offer a range of medical visas that are designed to facilitate the travel of
+                                individuals and businesses to various countries around the world.</p>
                         </div>
                     </div>
                 </div>
@@ -171,10 +179,10 @@
         function redirectToVisaDetails() {
             const country = document.getElementById('country-select').value.trim();
             const visaType = document.getElementById('visa-type-select').value.trim();
-    
+
             const countrySlug = country.toLowerCase().replace(/\s+/g, '-');
             const visaTypeSlug = visaType.toLowerCase().replace(/\s+/g, '-');
-    
+
             const url = `/visa/${countrySlug}-${visaTypeSlug}`;
             fetch(url, {
                     method: 'HEAD'
@@ -183,14 +191,14 @@
                     if (response.ok) {
                         window.location.href = url;
                     } else {
-                        document.getElementById('error-message').innerHTML = `Visa not available in ${visaType} type for ${country}. Please choose a different type.`;
+                        document.getElementById('error-message').innerHTML =
+                            `Visa not available in ${visaType} type for ${country}. Please choose a different type.`;
                     }
                 })
                 .catch(error => console.error('Error:', error));
-    
+
             return false; // Prevent form submission
         }
     </script>
 
-<h1>hello</h1>
 @endsection
