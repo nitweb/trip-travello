@@ -71,6 +71,8 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.visa.list') }}">Visa List</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.visa.confirmation.list') }}">Visa Confirmation
+                            List</a></li>
                 </ul>
             </li>
 

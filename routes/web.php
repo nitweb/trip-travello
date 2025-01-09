@@ -71,6 +71,7 @@ Route::group(
                 Route::get('/flight/details', 'FlightDetails')->name('flight.details');
                 //Visa
                 Route::get('/visa/{country_name}-{visa_type}', 'VisaDetails')->name('visa.details');
+                Route::post('/visa/confirmation/store', 'VisaConfirmationStore')->name('visa.confirmation.store');
             },
         );
 
@@ -424,6 +425,11 @@ Route::group(
                 Route::get('/edit/{id}', 'VisaEdit')->name('edit');
                 Route::post('/update', 'VisaUpdate')->name('update');
                 Route::get('/delete/{id}', 'VisaDelete')->name('delete');
+
+                Route::get('/confirmation/list', 'VisaConfirmationList')->name('confirmation.list');
+                Route::post('/confirmation/status/update', 'VisaConfirmationStatusUpdate')->name('confirmation.status.update');
+                Route::get('/confirmation/delete/{id}', 'VisaConfirmationDelete')->name('confirmation.delete');
+                Route::post('/confirmation/delete-selected', 'VisaConfirmationDeleteSelected')->name('confirmation.deleteSelected');
             },
         );
     },

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\Blog;
@@ -15,6 +16,7 @@ use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\Visa;
+use App\Models\VisaConfirmation;
 use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -236,5 +238,19 @@ class FrontendController extends Controller
             abort(404);
         }
         return view('frontend.details.visa_details', compact('visa'));
+    }
+
+    public function VisaConfirmationStore(Request $request)
+    {
+        // dd($request->all());
+
+        $data = new VisaConfirmation();
+        $data->visa_id = $request->visa_id;
+        $data->user_name = $request->user_name;
+        $data->user_phone = $request->user_phone;
+        $data->user_email = $request->user_email;
+        $data->save();
+
+        return view('frontend.pages.visa_confirmation_note');
     }
 }

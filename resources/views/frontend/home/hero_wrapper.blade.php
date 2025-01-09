@@ -575,8 +575,7 @@
                                             <label class="label-text">COUNTRY</label>
                                             <div class="form-group select2-container-wrapper">
                                                 <div class="select-contain w-auto">
-                                                    <select class="select-contain-select" name="country"
-                                                        id="country-select">
+                                                    <select class="select-contain-select" name="country" id="country-select" required>
                                                         <option value="" selected>Select destination</option>
                                                         @foreach ($visa_country_name as $country)
                                                             <option value="{{ $country }}">{{ $country }}
@@ -591,8 +590,7 @@
                                         <div class="input-box">
                                             <label class="label-text">VISA TYPE</label>
                                             <div class="form-group select-contain select2-container-wrapper w-auto">
-                                                <select class="select-contain-select" name="visa_type"
-                                                    id="visa-type-select">
+                                                <select class="select-contain-select" name="visa_type" id="visa-type-select" required>
                                                     <option value="" selected>Select type</option>
                                                     @foreach ($visa_type as $type)
                                                         <option value="{{ $type }}">{{ ucfirst($type) }}
@@ -605,10 +603,12 @@
                                     <div class="btn-box pt-3">
                                         <button type="submit" class="theme-btn">Search Now</button>
                                     </div>
+                                    <div class="col-lg-12 text-center">
+                                        <div class="error-message mt-2 text-danger" id="error-message"></div>
+                                    </div>
                                 </form>
                             </div>
                         </div>
-
 
                     </div>
 
@@ -626,16 +626,10 @@
 
 </section>
 
-
 <script>
     function redirectToVisaDetails() {
         const country = document.getElementById('country-select').value.trim();
         const visaType = document.getElementById('visa-type-select').value.trim();
-
-        if (!country || !visaType) {
-            alert('Please select both country and visa type.');
-            return false; // Prevent form submission
-        }
 
         const countrySlug = country.toLowerCase().replace(/\s+/g, '-');
         const visaTypeSlug = visaType.toLowerCase().replace(/\s+/g, '-');
@@ -648,7 +642,7 @@
                 if (response.ok) {
                     window.location.href = url;
                 } else {
-                    alert(`Visa not available in ${visaType} type for ${country}. Please choose a different type.`);
+                    document.getElementById('error-message').innerHTML = `Visa not available in ${visaType} type for ${country}. Please choose a different type.`;
                 }
             })
             .catch(error => console.error('Error:', error));

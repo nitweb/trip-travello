@@ -134,37 +134,49 @@
                                     <div class="form-box">
                                         <div class="form-content">
                                             <div class="contact-form-action">
-                                                <form method="post">
+
+                                                <form method="post"
+                                                    action="{{ route('frontend.visa.confirmation.store') }}">
+
+                                                    @csrf
+
+                                                    <input type="hidden" name="visa_id" value="{{ $visa->id }}">
+
                                                     <div class="input-box">
                                                         <label class="label-text">Name</label>
                                                         <div class="form-group">
                                                             <span class="la la-user form-icon"></span>
-                                                            <input class="form-control" type="text" name="text"
+                                                            <input class="form-control" type="text" name="user_name"
                                                                 placeholder="Enter your name" />
                                                         </div>
                                                     </div>
+
                                                     <div class="input-box">
                                                         <label class="label-text">Phone Number</label>
                                                         <div class="form-group">
                                                             <span class="la la-phone form-icon"></span>
-                                                            <input class="form-control" type="text" name="text"
+                                                            <input class="form-control" type="text" name="user_phone"
                                                                 placeholder="Enter your phone number" />
                                                         </div>
                                                     </div>
+
                                                     <div class="input-box">
                                                         <label class="label-text">Email</label>
                                                         <div class="form-group">
                                                             <span class="la la-envelope-o form-icon"></span>
-                                                            <input class="form-control" type="email" name="email"
+                                                            <input class="form-control" type="email" name="user_email"
                                                                 placeholder="Enter your email" />
                                                         </div>
                                                     </div>
+
                                                     <div class="btn-box">
-                                                        <button type="button" class="theme-btn w-100 text-center">
+                                                        <button type="submit" class="theme-btn w-100 text-center">
                                                             Submit
                                                         </button>
                                                     </div>
+
                                                 </form>
+
                                             </div>
                                         </div>
                                     </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Visa;
+use App\Models\VisaConfirmation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -222,4 +223,80 @@ class VisaController extends Controller
         }
     } // End Method
 
+
+
+    public function VisaConfirmationList()
+    {
+        $title = 'Visa Confirmation List';
+
+        $visa_confirmations = VisaConfirmation::latest()->get();
+
+        return view('backend.visa.visa_confirmation', compact('title', 'visa_confirmations'));
+    } // End Method
+
+    public function VisaConfirmationStatusUpdate(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'id' => 'required', // Ensure the id exists in the visas table
+                'status' => 'required|in:Pending,Confirmed,Cancelled',
+            ],
+            [
+                'id.required' => 'ID is required.',
+                'status.required' => 'Status is required.',
+                'status.in' => 'Invalid status value.',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $data = VisaConfirmation::findOrFail($request->id);
+            $data->status = $request->status;
+            $data->save();
+
+            DB::commit();
+
+            return redirect()->route('admin.visa.confirmation.list')->with('success', 'Visa Confirmation Status Updated Successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error occurred while updating visa confirmation status: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong!');
+        }
+    }
+
+    public function VisaConfirmationDelete($id)
+    {
+        DB::beginTransaction();
+
+        try {
+            $contact = VisaConfirmation::findOrFail($id);
+            $contact->delete();
+
+            DB::commit();
+
+            return redirect()->route('admin.visa.confirmation.list')->with('success', 'Visa Confirmation Deleted Successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Error occurred while deleting visa confirmation: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Something Went Wrong!');
+        }
+    } // End Method
+
+    public function VisaConfirmationDeleteSelected(Request $request)
+    {
+        $ids = $request->ids;
+        if (!empty($ids)) {
+            VisaConfirmation::whereIn('id', $ids)->delete();
+            return redirect()->back()->with('success', 'Selected visa confirmations have been deleted successfully');
+        }
+        return redirect()->back()->with('error', 'No visa confirmations selected for deletion');
+    }
 }
