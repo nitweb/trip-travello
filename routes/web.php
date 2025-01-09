@@ -60,10 +60,11 @@ Route::group(
                 Route::get('/flight', 'Flight')->name('flight');
                 Route::get('/hotel', 'Hotel')->name('hotel');
                 Route::get('/hotel/{slug}', 'HotelDetails')->name('hotel.details');
-                Route::get('/visa/tourist', 'VisaTourist')->name('visa.tourist');
-                Route::get('/visa/student', 'VisaStudent')->name('visa.student');
-                Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
-                Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
+                Route::get('/visa', 'Visa')->name('visa');
+                // Route::get('/visa/tourist', 'VisaTourist')->name('visa.tourist');
+                // Route::get('/visa/student', 'VisaStudent')->name('visa.student');
+                // Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
+                // Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
 
                 Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');

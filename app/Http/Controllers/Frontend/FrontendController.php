@@ -146,25 +146,34 @@ class FrontendController extends Controller
         return view('frontend.details.hotel_details', compact('hotel', 'rooms'));
     } // End Method
 
-    public function VisaTourist()
+    public function Visa()
     {
-        return view('frontend.pages.visa_tourist');
+        $visa_country_name = Visa::where('status', 'active')->latest()->pluck('country_name')->toArray();
+
+        $visa_type = Visa::where('status', 'active')->latest()->pluck('visa_type')->toArray();
+
+        return view('frontend.pages.visa', compact('visa_country_name', 'visa_type'));
     }
 
-    public function VisaStudent()
-    {
-        return view('frontend.pages.visa_student');
-    }
+    // public function VisaTourist()
+    // {
+    //     return view('frontend.pages.visa_tourist');
+    // }
 
-    public function VisaWorkPermit()
-    {
-        return view('frontend.pages.visa_work_permit');
-    }
+    // public function VisaStudent()
+    // {
+    //     return view('frontend.pages.visa_student');
+    // }
 
-    public function VisaMedical()
-    {
-        return view('frontend.pages.visa_medical');
-    }
+    // public function VisaWorkPermit()
+    // {
+    //     return view('frontend.pages.visa_work_permit');
+    // }
+
+    // public function VisaMedical()
+    // {
+    //     return view('frontend.pages.visa_medical');
+    // }
 
     public function ConfirmHotelBooking($id, Request $request)
     {

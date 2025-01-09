@@ -1,0 +1,195 @@
+@extends('frontend.master')
+
+@section('frontend_title', 'Visa | Trip Travello')
+
+@section('frontend_content')
+
+    {{-- ############### Breadcrumb Area ############### --}}
+    <section class="breadcrumb-area bread-bg">
+
+        <div class="breadcrumb-wrap">
+
+            <div class="container">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-12">
+
+                        <div class="search-result-content">
+
+                            <div class="section-heading">
+                                <h2 class="sec__title text-white">Visa Search Result</h2>
+                            </div>
+                            <div class="search-fields-container margin-top-30px">
+
+                                <div class="contact-form-action">
+
+                                    <form id="visa-search-form" class="row align-items-center"
+                                        onsubmit="return redirectToVisaDetails()">
+                                        <div class="col-lg-6 pe-0">
+                                            <div class="input-box">
+                                                <label class="label-text">COUNTRY</label>
+                                                <div class="form-group select2-container-wrapper">
+                                                    <div class="select-contain w-auto">
+                                                        <select class="select-contain-select" name="country"
+                                                            id="country-select" required>
+                                                            <option value="" selected>Select destination</option>
+                                                            @foreach ($visa_country_name as $country)
+                                                                <option value="{{ $country }}">{{ $country }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6 pe-0">
+                                            <div class="input-box">
+                                                <label class="label-text">VISA TYPE</label>
+                                                <div class="form-group select-contain select2-container-wrapper w-auto">
+                                                    <select class="select-contain-select" name="visa_type"
+                                                        id="visa-type-select" required>
+                                                        <option value="" selected>Select type</option>
+                                                        @foreach ($visa_type as $type)
+                                                            <option value="{{ $type }}">{{ ucfirst($type) }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="btn-box pt-3">
+                                            <button type="submit" class="theme-btn">Search Now</button>
+                                        </div>
+                                        <div class="col-lg-12 text-center">
+                                            <div class="error-message mt-2 text-danger" id="error-message"></div>
+                                        </div>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bread-svg-box">
+            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
+            </svg>
+        </div>
+
+    </section>
+
+
+    {{-- ############### Card Area ############### --}}
+    <section class="card-area section--padding">
+        
+        <div class="container">
+            
+            <div class="row">
+
+                <div class="col-lg-4 responsive-column">
+                    <div class="card-item">
+                        <div class="card-img">
+                            <a class="d-block">
+                                <img src="{{ asset('/frontend/images/visa_tourist.jpg') }}" alt="Destination-img" />
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                <a>Tourist Visa</a>
+                            </h3>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for tourism purposes, we offer a range of tourist visas that are designed to facilitate the travel of individuals and families to various destinations around the world.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 responsive-column">
+                    <div class="card-item">
+                        <div class="card-img">
+                            <a class="d-block">
+                                <img src="{{ asset('/frontend/images/visa_student.jpeg') }}" alt="Destination-img" />
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                <a>Student Visa</a>
+                            </h3>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for education purposes, we offer a range of student visas that are designed to facilitate the travel of students to various educational institutions in different countries.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 responsive-column">
+                    <div class="card-item">
+                        <div class="card-img">
+                            <a class="d-block">
+                                <img src="{{ asset('/frontend/images/visa_work.jpg') }}" alt="Destination-img" />
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                <a>Work Permit Visa</a>
+                            </h3>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for work purposes, we offer a range of work permit visas that are designed to facilitate the travel of individuals and businesses to various countries around the world.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 responsive-column">
+                    <div class="card-item">
+                        <div class="card-img">
+                            <a class="d-block">
+                                <img src="{{ asset('/frontend/images/visa_medical.jpg') }}" alt="Destination-img" />
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">
+                                <a>Medical Visa</a>
+                            </h3>
+                            <p class="card-meta mt-2" style="text-align: justify">For those seeking medical treatment abroad, we offer a range of medical visas that are designed to facilitate the travel of individuals and businesses to various countries around the world.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+        function redirectToVisaDetails() {
+            const country = document.getElementById('country-select').value.trim();
+            const visaType = document.getElementById('visa-type-select').value.trim();
+    
+            const countrySlug = country.toLowerCase().replace(/\s+/g, '-');
+            const visaTypeSlug = visaType.toLowerCase().replace(/\s+/g, '-');
+    
+            const url = `/visa/${countrySlug}-${visaTypeSlug}`;
+            fetch(url, {
+                    method: 'HEAD'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = url;
+                    } else {
+                        document.getElementById('error-message').innerHTML = `Visa not available in ${visaType} type for ${country}. Please choose a different type.`;
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+    
+            return false; // Prevent form submission
+        }
+    </script>
+
+@endsection

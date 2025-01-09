@@ -52,7 +52,7 @@
     {{-- @include('frontend.home.testimonial_area') --}}
 
     {{-- ############### CTA Area ############### --}}
-    @include('frontend.home.cta_area')
+    {{-- @include('frontend.home.cta_area') --}}
 
     {{-- ############### Blog Area ############### --}}
     {{-- @include('frontend.home.blog_area') --}}
@@ -61,6 +61,6 @@
     {{-- @include('frontend.home.mobile_area') --}}
 
     {{-- ############### Client Logo ############### --}}
-    @include('frontend.home.client_logo')
+    {{-- @include('frontend.home.client_logo') --}}
 
 @endsection
