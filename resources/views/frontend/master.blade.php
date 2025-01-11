@@ -12,8 +12,7 @@
     <link rel="icon" href="{{ asset('/favicon.svg') }}" />
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet" />
 
     <!-- Template CSS Files -->
     <link rel="stylesheet" href="{{ asset('/frontend/css/bootstrap.min.css') }}" />
@@ -28,7 +27,9 @@
     <link rel="stylesheet" href="{{ asset('/frontend/css/jquery-ui.css') }}" />
     <link rel="stylesheet" href="{{ asset('/frontend/css/flag-icon.min.css') }}" />
     <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <link href=" https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.min.css " rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('/frontend/css/style.css') }}" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     <!-- Parsley CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/parsleyjs/src/parsley.css">
@@ -78,73 +79,82 @@
                     </div>
                     <div class="modal-body">
                         <div class="contact-form-action">
-                            <form method="post" action="{{ route('user.registration.store') }}">
+
+                            <form method="post" action="{{ route('user.registration.store') }}" class="row g-3 userRegistrationForm">
 
                                 @csrf
 
-                                <div class="input-box">
-                                    <label class="label-text">Full Name</label>
-                                    <div class="form-group">
-                                        <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="name"
-                                            placeholder="Type your full name" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Full Name</label>
+                                        <div class="form-group">
+                                            <span class="la la-user form-icon"></span>
+                                            <input class="form-control" type="text" name="name" placeholder="Type your full name" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="input-box">
-                                    <label class="label-text">Email Address</label>
-                                    <div class="form-group">
-                                        <span class="la la-envelope form-icon"></span>
-                                        <input class="form-control" type="email" name="email"
-                                            placeholder="Type your email" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Email Address</label>
+                                        <div class="form-group">
+                                            <span class="la la-envelope form-icon"></span>
+                                            <input class="form-control" type="email" name="email" placeholder="Type your email" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="input-box">
-                                    <label class="label-text">Phone Number</label>
-                                    <div class="form-group">
-                                        <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="phone"
-                                            placeholder="Type your phone number" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Phone Number</label>
+                                        <div class="form-group">
+                                            <span class="la la-user form-icon"></span>
+                                            <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="input-box">
-                                    <label class="label-text">Password</label>
-                                    <div class="form-group">
-                                        <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password"
-                                            placeholder="Type password" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Address</label>
+                                        <div class="form-group">
+                                            <span class="la la-map-marked form-icon"></span>
+                                            <input class="form-control" type="text" name="address" placeholder="Type your address" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="input-box">
-                                    <label class="label-text">Repeat Password</label>
-                                    <div class="form-group">
-                                        <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password_confirmation"
-                                            placeholder="Type password again" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Password</label>
+                                        <div class="form-group">
+                                            <span class="la la-lock form-icon"></span>
+                                            <input class="form-control" type="password" name="password" placeholder="Type password" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="input-box">
-                                    <label class="label-text">Address</label>
-                                    <div class="form-group">
-                                        <span class="la la-map-marked form-icon"></span>
-                                        <input class="form-control" type="text" name="address"
-                                            placeholder="Type your address" required />
+                                <div class="col-md-6">
+                                    <div class="input-box">
+                                        <label class="label-text">Repeat Password</label>
+                                        <div class="form-group">
+                                            <span class="la la-lock form-icon"></span>
+                                            <input class="form-control" type="password" name="password_confirmation" placeholder="Type password again" required />
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="btn-box pt-3 pb-4">
-                                    <button type="submit" class="theme-btn w-100">
-                                        Register Account
-                                    </button>
+                                <div class="col-md-12">
+                                    <div class="btn-box pt-3 pb-4">
+                                        <button type="submit" class="theme-btn w-100">
+                                            Register Account
+                                        </button>
+                                    </div>
                                 </div>
 
                             </form>
+
                         </div>
-                        <!-- end contact-form-action -->
                     </div>
                 </div>
             </div>
@@ -170,43 +180,50 @@
                     </div>
                     <div class="modal-body">
                         <div class="contact-form-action">
-                            <form method="post" action="{{ route('user.login') }}" data-parsley-validate>
+
+                            <form method="post" action="{{ route('user.login') }}" class="row g-3 userLoginForm" data-parsley-validate>
                                 @csrf
-                                <div class="input-box">
-                                    <label class="label-text">Email</label>
-                                    <div class="form-group">
-                                        <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="email"
-                                            placeholder="Type your email" required />
-                                    </div>
-                                </div>
-                                <!-- end input-box -->
-                                <div class="input-box">
-                                    <label class="label-text">Password</label>
-                                    <div class="form-group mb-2">
-                                        <span class="la la-lock form-icon"></span>
-                                        <input class="form-control" type="password" name="password"
-                                            placeholder="Type your password" required />
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between">
-                                        <div class="custom-checkbox mb-0">
-                                            <input type="checkbox" class="form-check-input" id="rememberchb" />
-                                            <label for="rememberchb">Remember me</label>
+
+                                <div class="col-md-12">
+                                    <div class="input-box">
+                                        <label class="label-text">Email</label>
+                                        <div class="form-group">
+                                            <span class="la la-user form-icon"></span>
+                                            <input class="form-control" type="text" name="email" placeholder="Type your email" required />
                                         </div>
-                                        <p class="forgot-password">
-                                            <a href="recover.html">Forgot Password?</a>
-                                        </p>
                                     </div>
                                 </div>
-                                <!-- end input-box -->
-                                <div class="btn-box pt-3 pb-4">
-                                    <button type="submit" class="theme-btn w-100">
-                                        Login Account
-                                    </button>
+
+                                <div class="col-md-12">
+                                    <div class="input-box">
+                                        <label class="label-text">Password</label>
+                                        <div class="form-group mb-2">
+                                            <span class="la la-lock form-icon"></span>
+                                            <input class="form-control" type="password" name="password" placeholder="Type your password" required />
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="custom-checkbox mb-0">
+                                                <input type="checkbox" class="form-check-input" id="rememberchb" />
+                                                <label for="rememberchb">Remember me</label>
+                                            </div>
+                                            <p class="forgot-password">
+                                                <a href="recover.html">Forgot Password?</a>
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <div class="col-md-12">
+                                    <div class="btn-box pt-3 pb-4">
+                                        <button type="submit" class="theme-btn w-100">
+                                            Login Account
+                                        </button>
+                                    </div>
+                                </div>
+
                             </form>
+
                         </div>
-                        <!-- end contact-form-action -->
                     </div>
                 </div>
             </div>
@@ -218,7 +235,6 @@
     <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="{{ asset('/frontend/js/jquery-ui.js') }}"></script>
-
     <script src="{{ asset('/frontend/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('/frontend/js/select2.min.js') }}"></script>
     <script src="{{ asset('/frontend/js/moment.min.js') }}"></script>
@@ -230,7 +246,11 @@
     <script src="{{ asset('/frontend/js/jquery.ripples-min.js') }}"></script>
     <script src="{{ asset('/frontend/js/quantity-input.js') }}"></script>
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src=" https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.all.min.js "></script>
     <script src="{{ asset('/frontend/js/main.js') }}"></script>
+
+    <script src="{{ asset('/frontend/js/customs/custom_sweet_alert.js') }}"></script>
+
 </body>
 
 </html>

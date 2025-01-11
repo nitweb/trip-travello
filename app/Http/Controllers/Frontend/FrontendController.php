@@ -200,7 +200,6 @@ class FrontendController extends Controller
             ->where('user_id', Auth::user()->id)
             ->first();
 
-
         return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration', 'room_id'));
     } // End Method
 
@@ -261,5 +260,23 @@ class FrontendController extends Controller
         $data->save();
 
         return view('frontend.pages.visa_confirmation_note');
+    }
+
+    public function GetSearchHotel(Request $request)
+    {
+        // dd($request->all());
+
+        $request->validate([
+            'search' => 'required',
+        ]);
+
+        $item = $request->search;
+
+        $Hotels = Hotel::where('name', 'LIKE', "%$item%")
+            ->orWhere('city', 'LIKE', "%$item%")
+            ->select('name', 'city')
+            ->get();
+
+        return response()->json($Hotels);
     }
 }

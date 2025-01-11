@@ -16,21 +16,16 @@
                     <div class="col-lg-12">
                         <div class="breadcrumb-btn">
                             <div class="btn-box">
-                                <a class="theme-btn" data-fancybox="video"
-                                    data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
+                                <a class="theme-btn" data-fancybox="video" data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
                                     <i class="la la-video-camera me-2"></i>Video
                                 </a>
-                                <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}"
-                                    data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
+                                <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}" data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
                                     <i class="la la-photo me-2"></i>More Photos
                                 </a>
                             </div>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}"
-                                data-caption="Showing image - 02" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}"
-                                data-caption="Showing image - 03" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img4.jpg') }}"
-                                data-caption="Showing image - 04" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}" data-caption="Showing image - 02" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}" data-caption="Showing image - 03" data-speed="700"></a>
+                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img4.jpg') }}" data-caption="Showing image - 04" data-speed="700"></a>
                         </div>
                     </div>
                 </div>
@@ -531,11 +526,7 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingFour">
                                                 <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseFour" aria-expanded="true"
-                                                        aria-controls="faqCollapseFour">
+                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="true" aria-controls="faqCollapseFour">
                                                         <span class="ms-3">How do I know a reservation is accepted or
                                                             confirmed?</span>
                                                         <i class="la la-minus"></i>
@@ -543,8 +534,7 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseFour" class="collapse show"
-                                                aria-labelledby="faqHeadingFour" data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseFour" class="collapse show" aria-labelledby="faqHeadingFour" data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -561,11 +551,7 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingFive">
                                                 <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseFive" aria-expanded="false"
-                                                        aria-controls="faqCollapseFive">
+                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
                                                         <span class="ms-3">Am I allowed to decline reservation
                                                             requests?</span>
                                                         <i class="la la-minus"></i>
@@ -573,8 +559,7 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive"
-                                                data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive" data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -591,11 +576,7 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingSix">
                                                 <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseSix" aria-expanded="false"
-                                                        aria-controls="faqCollapseSix">
+                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
                                                         <span class="ms-3">What happens if I let a reservation request
                                                             expire?</span>
                                                         <i class="la la-minus"></i>
@@ -603,8 +584,7 @@
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix"
-                                                data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix" data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -621,19 +601,14 @@
                                         <div class="card">
                                             <div class="card-header" id="faqHeadingSeven">
                                                 <h2 class="mb-0">
-                                                    <button
-                                                        class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16"
-                                                        type="button" data-bs-toggle="collapse"
-                                                        data-bs-target="#faqCollapseSeven" aria-expanded="false"
-                                                        aria-controls="faqCollapseSeven">
+                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSeven" aria-expanded="false" aria-controls="faqCollapseSeven">
                                                         <span class="ms-3">How do I set reservation requirements?</span>
                                                         <i class="la la-minus"></i>
                                                         <i class="la la-plus"></i>
                                                     </button>
                                                 </h2>
                                             </div>
-                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven"
-                                                data-bs-parent="#accordionExample2">
+                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven" data-bs-parent="#accordionExample2">
                                                 <div class="card-body d-flex">
                                                     <p>
                                                         Mea appareat omittantur eloquentiam ad, nam ei
@@ -666,18 +641,15 @@
                                     @csrf
 
                                     <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
-                                    <input type="hidden" name="total_price" class="total_price"
-                                        value="{{ $hotel->price_per_night }}">
-                                    <input type="hidden" name="duration" id="duration"
-                                        value="{{ $hotel->duration }}">
+                                    <input type="hidden" name="total_price" class="total_price" value="{{ $hotel->price_per_night }}">
+                                    <input type="hidden" name="duration" id="duration" value="{{ $hotel->duration }}">
 
                                     <div class="sidebar-widget-item">
                                         <div class="sidebar-book-title-wrap mb-3">
                                             <h3>Popular</h3>
                                             <p>
                                                 <span class="text-form">From</span>
-                                                <span class="text-value ms-2 me-1">৳<span
-                                                        id="total_price">{{ $hotel->price_per_night }}</span></span>
+                                                <span class="text-value ms-2 me-1">৳<span id="total_price">{{ $hotel->price_per_night }}</span></span>
                                                 <span class="text-form">Per night</span>
                                             </p>
                                         </div>
@@ -688,17 +660,13 @@
                                             <div class="input-box">
                                                 <label class="label-text">Check In</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_in_date" class="form-control"
-                                                        name="check_in_date" value=""
-                                                        min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
+                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
                                             <div class="input-box">
                                                 <label class="label-text">Check Out</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_out_date" class="form-control"
-                                                        name="check_out_date" value=""
-                                                        min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
+                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
 
@@ -706,8 +674,7 @@
                                                 <label class="label-text">Room Types</label>
                                                 <div class="form-group select2-container-wrapper">
                                                     <div class="select-contain w-auto">
-                                                        <select class="select-contain-select" id="room_id"
-                                                            name="room_id" required>
+                                                        <select class="select-contain-select" id="room_id" name="room_id" required>
                                                             <option value="">- SELECT ROOM TYPE -</option>
                                                             @foreach ($rooms as $room_type)
                                                                 <option value="{{ $room_type->id }}">
@@ -725,8 +692,7 @@
                                                 <label class="font-size-16">Adults <span>Age 18+</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
                                                     <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="adults" value="" id="adults"
-                                                        required />
+                                                    <input type="text" name="adults" value="" id="adults" required />
                                                     <div class="qtyInc"><i class="la la-plus"></i></div>
                                                 </div>
                                             </div>
@@ -750,8 +716,7 @@
                                             </div>
 
                                             <div class="btn-box pt-2">
-                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i
-                                                        class="la la-shopping-cart me-2 font-size-18"></i>
+                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i class="la la-shopping-cart me-2 font-size-18"></i>
                                                     Book Now
                                                 </button>
                                             </div>
@@ -797,8 +762,7 @@
                                                 3400</a>
                                         </li>
                                         <li>
-                                            <i class="la la-envelope icon-element me-2"></i><a
-                                                href="mailto:info@trizen.com">info@trizen.com</a>
+                                            <i class="la la-envelope icon-element me-2"></i><a href="mailto:info@trizen.com">info@trizen.com</a>
                                         </li>
                                     </ul>
                                 </div>

@@ -3,7 +3,26 @@
 @section('frontend_title', 'Hotel | Trip Travello')
 
 @section('frontend_content')
+    <style>
+        #searchHotels {
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px 0;
+        }
 
+        #searchHotels li {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        #searchHotels li:hover {
+            background: #f7f7f7;
+        }
+    </style>
     {{-- ############### Breadcrumb Area ############### --}}
     <section class="breadcrumb-area bread-bg-7">
 
@@ -30,22 +49,21 @@
                                         <div class="col-lg-3 col-sm-6 pe-0">
                                             <div class="input-box">
                                                 <label class="label-text">Destination / Hotel name</label>
-                                                <div class="form-group">
+                                                <div class="form-group position-relative">
                                                     <span class="la la-map-marker form-icon"></span>
-                                                    <input class="form-control" type="text" placeholder="Destination"
-                                                        name="city" value="{{ request('city') }}" />
+                                                    <input id="search_hotel" class="form-control" type="text" placeholder="Destination / Hotel name" name="city" value="{{ request('hotel_city') }}" autocomplete="off" />
+                                                    <ul id="searchHotels" class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
                                                 </div>
                                             </div>
                                         </div>
+
 
                                         <div class="col-lg-3 col-sm-6 pe-0">
                                             <div class="input-box">
                                                 <label class="label-text">Check in</label>
                                                 <div class="form-group">
                                                     <span class="la la-calendar form-icon"></span>
-                                                    <input class="date-range form-control" type="date"
-                                                        name="check_in_date" min="{{ date('Y-m-d') }}"
-                                                        value="{{ request('check_in_date') }}">
+                                                    <input class="date-range form-control" type="date" name="check_in_date" min="{{ date('Y-m-d') }}" value="{{ request('check_in_date') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -55,9 +73,7 @@
                                                 <label class="label-text">Check out</label>
                                                 <div class="form-group">
                                                     <span class="la la-calendar form-icon"></span>
-                                                    <input class="date-range form-control" type="date"
-                                                        name="check_out_date" min="{{ date('Y-m-d') }}"
-                                                        value="{{ request('check_out_date') }}">
+                                                    <input class="date-range form-control" type="date" name="check_out_date" min="{{ date('Y-m-d') }}" value="{{ request('check_out_date') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -69,17 +85,13 @@
                                                     <div class="select-contain select-contain-shadow w-auto">
                                                         <select class="select-contain-select" name="room_type">
                                                             <option value="">Select Type</option>
-                                                            <option value="single"
-                                                                {{ request('room_type') == 'single' ? 'selected' : '' }}>
+                                                            <option value="single" {{ request('room_type') == 'single' ? 'selected' : '' }}>
                                                                 Single</option>
-                                                            <option value="double"
-                                                                {{ request('room_type') == 'double' ? 'selected' : '' }}>
+                                                            <option value="double" {{ request('room_type') == 'double' ? 'selected' : '' }}>
                                                                 Double</option>
-                                                            <option value="triple"
-                                                                {{ request('room_type') == 'triple' ? 'selected' : '' }}>
+                                                            <option value="triple" {{ request('room_type') == 'triple' ? 'selected' : '' }}>
                                                                 Triple</option>
-                                                            <option value="quad"
-                                                                {{ request('room_type') == 'quad' ? 'selected' : '' }}>Quad
+                                                            <option value="quad" {{ request('room_type') == 'quad' ? 'selected' : '' }}>Quad
                                                             </option>
                                                         </select>
                                                     </div>
@@ -136,8 +148,7 @@
                                 </div>
                                 <div class="card-body">
                                     <h3 class="card-title">
-                                        <a
-                                            href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
                                     </h3>
                                     <p class="card-meta">{{ $item->address }}</p>
                                     <div class="card-rating">
@@ -169,6 +180,63 @@
 
     </section>
 
+    <script>
+        $(document).ready(function() {
+            // Trigger search on keyup
+            $('#search_hotel').on('keyup', function() {
+                let text = $(this).val().trim();
 
+                if (text.length > 0) {
+                    $.ajax({
+                        url: "{{ url('/get-search-hotel/') }}",
+                        type: "POST",
+                        data: {
+                            search: text,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(result) {
+                            renderHotelList(result);
+                        },
+                        error: function() {
+                            console.error("Error fetching hotel suggestions");
+                        }
+                    });
+                } else {
+                    $('#searchHotels').hide().empty();
+                }
+            });
+
+            // Function to render the hotel list
+            function renderHotelList(data) {
+                let $dropdown = $('#searchHotels');
+                $dropdown.empty().show();
+
+                if (data.length === 0) {
+                    $dropdown.append('<li class="text-muted">No results found</li>');
+                    return;
+                }
+
+                $.each(data, function(index, item) {
+                    let displayText = item.name || item.city || 'Unknown';
+                    let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
+
+                    // Set the input value on click
+                    listItem.on('click', function() {
+                        $('#search_hotel').val(displayText);
+                        $dropdown.hide();
+                    });
+
+                    $dropdown.append(listItem);
+                });
+            }
+
+            // Hide the dropdown when clicking outside
+            $(document).on('click', function(e) {
+                if (!$(e.target).closest('.form-group').length) {
+                    $('#searchHotels').hide();
+                }
+            });
+        });
+    </script>
 
 @endsection

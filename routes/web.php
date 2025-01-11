@@ -73,6 +73,8 @@ Route::group(
                 //Visa
                 Route::get('/visa/{country_name}-{visa_type}', 'VisaDetails')->name('visa.details');
                 Route::post('/visa/confirmation/store', 'VisaConfirmationStore')->name('visa.confirmation.store');
+
+                Route::post('/get-search-hotel', 'GetSearchHotel')->name('get.search.hotel');
             },
         );
 

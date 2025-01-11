@@ -49,7 +49,7 @@
                                     <ul class="dropdown-menu dropdown-menu-end">
                                         <li><a class="dropdown-item" href="{{ route('user.profile') }}">Profile Dashboard</a></li>
                                         <li>
-                                            <form action="{{ route('user.logout') }}" method="POST">
+                                            <form action="{{ route('user.logout') }}" method="POST" class="userLogout">
                                                 @csrf
                                                 <button type="submit" class="dropdown-item">Logout</button>
                                             </form>

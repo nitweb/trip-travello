@@ -32,25 +32,40 @@ class UserController extends Controller
             $request->all(),
             [
                 'name' => 'required|max:100',
-                'designation' => 'required|max:100',
-                'type' => 'required',
-                'status' => 'required',
-                'team_image' => 'required|image|max:1024',
+                'email' => 'required|email|unique:users|max:100',
+                'phone' => 'required|max:20',
+                'password' => 'required|confirmed|min:8|max:20',
+                'address' => 'required|max:255',
             ],
             [
                 'name.required' => 'Name is required',
                 'name.max' => 'Name is too long',
-                'designation.required' => 'Designation is required',
-                'designation.max' => 'Designation is too long',
-                'type.required' => 'Type is required',
-                'status.required' => 'Status is required',
-                'team_image.required' => 'Image is required',
-                'team_image.image' => 'Image must be an image',
-                'team_image.max' => 'Image must be less than 1MB',
+                'email.required' => 'Email is required',
+                'email.email' => 'Email is not valid',
+                'email.unique' => 'Email already exists',
+                'email.max' => 'Email is too long',
+                'phone.required' => 'Phone is required',
+                'phone.max' => 'Phone is too long',
+                'password.required' => 'Password is required',
+                'password.confirmed' => 'Password does not match with confirm password',
+                'password.min' => 'Password must be at least 8 characters',
+                'password.max' => 'Password must be less than 20 characters',
+                'address.required' => 'Address is required',
+                'address.max' => 'Address is too long',
             ],
         );
 
         try {
+            if ($validator->fails()) {
+                return response()->json(
+                    [
+                        'status' => 'error',
+                        'message' => $validator->errors()->first(),
+                    ],
+                    422,
+                );
+            }
+
             $data = new User();
             $data->name = $request->name;
             $data->email = $request->email;
@@ -58,22 +73,29 @@ class UserController extends Controller
             $data->password = Hash::make($request->password);
             $data->address = $request->address;
             $data->thumbnail = 'user_profile.jpg';
-
             $data->save();
 
             DB::commit();
 
-            return redirect()->back()->with('success', 'New User Created Successfully');
+            return response()->json(
+                [
+                    'status' => 'success',
+                    'message' => 'New User Created Successfully. Please Login.',
+                ],
+                200,
+            );
         } catch (\Exception $e) {
             DB::rollBack();
 
             Log::error('Error occurred while creating new user: ' . $e->getMessage());
 
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            } else {
-                return redirect()->back()->with('error', 'Something Went Wrong!');
-            }
+            return response()->json(
+                [
+                    'status' => 'error',
+                    'message' => 'Error occurred while creating new user!',
+                ],
+                500,
+            );
         }
     } // End Method
 
@@ -94,7 +116,13 @@ class UserController extends Controller
 
         try {
             if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
+                return response()->json(
+                    [
+                        'status' => 'error',
+                        'message' => $validator->errors()->first(),
+                    ],
+                    422,
+                );
             }
 
             $credentials = [
@@ -103,44 +131,61 @@ class UserController extends Controller
             ];
 
             if (Auth::attempt($credentials)) {
-                $notification = [
-                    'message' => 'User Login Successfully',
-                    'alert-type' => 'success',
-                ];
-
-                return redirect()->back()->with($notification);
+                return response()->json(
+                    [
+                        'status' => 'success',
+                        'message' => 'User Login Successfully',
+                    ],
+                    200,
+                );
             } else {
-                $notification = [
-                    'message' => 'Email or Password is not valid',
-                    'alert-type' => 'error',
-                ];
-
-                return redirect()->back()->with($notification);
+                return response()->json(
+                    [
+                        'status' => 'error',
+                        'message' => 'Email or Password is not valid!',
+                    ],
+                    401,
+                );
             }
         } catch (\Exception $e) {
-            Log::error('Error occurred while login user: ' . $e->getMessage());
+            Log::error('Error occurred while logging in user: ' . $e->getMessage());
 
-            $notification = [
-                'message' => 'Something Went Wrong!',
-                'alert-type' => 'error',
-            ];
-
-            return redirect()->back()->with($notification);
+            return response()->json(
+                [
+                    'status' => 'error',
+                    'message' => 'Something went wrong!',
+                ],
+                500,
+            );
         }
     } // End Method
 
     public function UserLogout(Request $request)
     {
-        Auth::guard('web')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        try {
+            // Perform logout
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-        $notification = [
-            'message' => 'User Logout Successfully',
-            'alert-type' => 'success',
-        ];
+            return response()->json(
+                [
+                    'status' => 'success',
+                    'message' => 'User Logout Successfully',
+                ],
+                200,
+            );
+        } catch (\Exception $e) {
+            Log::error('Error occurred during logout: ' . $e->getMessage());
 
-        return redirect()->back()->with($notification);
+            return response()->json(
+                [
+                    'status' => 'error',
+                    'message' => 'Something went wrong during logout!',
+                ],
+                500,
+            );
+        }
     } // End Method
 
     public function UserProfileUpdate(Request $request)
