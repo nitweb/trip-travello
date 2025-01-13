@@ -75,6 +75,7 @@ Route::group(
                 Route::post('/visa/confirmation/store', 'VisaConfirmationStore')->name('visa.confirmation.store');
 
                 Route::post('/get-search-hotel', 'GetSearchHotel')->name('get.search.hotel');
+                Route::get('/hotels/available/{city}', 'HotelsAvailable')->name('hotels.available');
             },
         );
 

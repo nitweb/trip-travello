@@ -28,12 +28,12 @@
                         Company
                     </h4>
                     <ul class="list-items list--items">
-                        <li><a href="about.html">About us</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="#">Jobs</a></li>
-                        <li><a href="blog-grid.html">News</a></li>
-                        <li><a href="contact.html">Support</a></li>
-                        <li><a href="#">Advertising</a></li>
+                        <li><a href="#!">About us</a></li>
+                        <li><a href="#!">Services</a></li>
+                        <li><a href="#!">Jobs</a></li>
+                        <li><a href="#!">News</a></li>
+                        <li><a href="#!">Support</a></li>
+                        <li><a href="#!">Advertising</a></li>
                     </ul>
                 </div>
             </div>
@@ -44,12 +44,12 @@
                         Other Links
                     </h4>
                     <ul class="list-items list--items">
-                        <li><a href="#">USA Vacation Packages</a></li>
-                        <li><a href="#">USA Flights</a></li>
-                        <li><a href="#">USA Hotels</a></li>
-                        <li><a href="#">USA Car Hire</a></li>
-                        <li><a href="#">Create an Account</a></li>
-                        <li><a href="#">Trizen Reviews</a></li>
+                        <li><a href="#!">USA Vacation Packages</a></li>
+                        <li><a href="#!">USA Flights</a></li>
+                        <li><a href="#!">USA Hotels</a></li>
+                        <li><a href="#!">USA Car Hire</a></li>
+                        <li><a href="#!">Create an Account</a></li>
+                        <li><a href="#!">Trizen Reviews</a></li>
                     </ul>
                 </div>
             </div>
@@ -99,16 +99,16 @@
                 <div class="footer-social-box text-end">
                     <ul class="social-profile">
                         <li>
-                            <a href="#"><i class="lab la-facebook-f"></i></a>
+                            <a href="#!"><i class="lab la-facebook-f"></i></a>
                         </li>
                         <li>
-                            <a href="#"><i class="lab la-twitter"></i></a>
+                            <a href="#!"><i class="lab la-twitter"></i></a>
                         </li>
                         <li>
-                            <a href="#"><i class="lab la-instagram"></i></a>
+                            <a href="#!"><i class="lab la-instagram"></i></a>
                         </li>
                         <li>
-                            <a href="#"><i class="lab la-linkedin-in"></i></a>
+                            <a href="#!"><i class="lab la-linkedin-in"></i></a>
                         </li>
                     </ul>
                 </div>

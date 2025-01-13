@@ -15,5 +15,4 @@ class ServiceSubCategory extends Model
     {
         return $this->belongsTo(ServiceCategory::class, 'category_id', 'id');
     }
-
 }

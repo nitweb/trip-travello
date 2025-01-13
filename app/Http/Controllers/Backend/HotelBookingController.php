@@ -153,7 +153,6 @@ class HotelBookingController extends Controller
         DB::beginTransaction();
 
         try {
-
             $id = $request->id;
             $total_person = $request->adults + $request->children + $request->infants;
             $room = HotelRoom::findOrFail($request->room_id);

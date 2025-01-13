@@ -1074,7 +1074,7 @@
         <!-- end container -->
     </section>
 
-    <section class="deal padding-top-60px padding-bottom-80px">
+    {{-- <section class="deal padding-top-60px padding-bottom-80px">
 
         <div class="container">
 
@@ -1152,7 +1152,7 @@
 
         </div>
 
-    </section>
+    </section> --}}
 
     <section class="about-section padding-top-60px padding-bottom-80px">
 

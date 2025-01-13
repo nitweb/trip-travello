@@ -63,9 +63,7 @@
                                                 <label class="label-text">First Name</label>
                                                 <div class="form-group">
                                                     <span class="la la-user form-icon"></span>
-                                                    <input class="form-control" type="text" name="name"
-                                                        value="{{ Auth::user()->name }}" placeholder="First name"
-                                                        readonly />
+                                                    <input class="form-control" type="text" name="name" value="{{ Auth::user()->name }}" placeholder="First name" readonly />
                                                 </div>
                                             </div>
                                         </div>
@@ -75,9 +73,7 @@
                                                 <label class="label-text">Your Email</label>
                                                 <div class="form-group">
                                                     <span class="la la-envelope-o form-icon"></span>
-                                                    <input class="form-control" type="email" name="email"
-                                                        value="{{ Auth::user()->email }}" placeholder="Email address"
-                                                        readonly />
+                                                    <input class="form-control" type="email" name="email" value="{{ Auth::user()->email }}" placeholder="Email address" readonly />
                                                 </div>
                                             </div>
                                         </div>
@@ -87,9 +83,7 @@
                                                 <label class="label-text">Phone Number</label>
                                                 <div class="form-group">
                                                     <span class="la la-phone form-icon"></span>
-                                                    <input class="form-control" type="text" name="phone"
-                                                        value="{{ Auth::user()->phone }}" placeholder="Phone Number"
-                                                        readonly />
+                                                    <input class="form-control" type="text" name="phone" value="{{ Auth::user()->phone }}" placeholder="Phone Number" readonly />
                                                 </div>
                                             </div>
                                         </div>
@@ -99,9 +93,7 @@
                                                 <label class="label-text">Address Line</label>
                                                 <div class="form-group">
                                                     <span class="la la-map-marked form-icon"></span>
-                                                    <input class="form-control" type="text" name="address"
-                                                        value="{{ Auth::user()->address }}" placeholder="Address line"
-                                                        readonly />
+                                                    <input class="form-control" type="text" name="address" value="{{ Auth::user()->address }}" placeholder="Address line" readonly />
                                                 </div>
                                             </div>
                                         </div>
@@ -149,23 +141,19 @@
                                         <div class="section-block"></div>
                                         <ul class="list-items list-items-2 list-items-flush py-2">
                                             <li class="font-size-15">
-                                                <span class="w-auto d-block mb-n1"><i
-                                                        class="la la-calendar me-1 text-black font-size-17"></i>Check
+                                                <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check
                                                     in</span>{{ $check_in_date }}
                                             </li>
                                             <li class="font-size-15">
-                                                <span class="w-auto d-block mb-n1"><i
-                                                        class="la la-calendar me-1 text-black font-size-17"></i>Check
+                                                <span class="w-auto d-block mb-n1"><i class="la la-calendar me-1 text-black font-size-17"></i>Check
                                                     out</span>{{ $check_out_date }}
                                             </li>
                                             <li class="font-size-15">
-                                                <span class="w-auto d-block mb-n1"><i
-                                                        class="la la-clock-o me-1 text-black font-size-17"></i>Duration</span>{{ $duration }}
+                                                <span class="w-auto d-block mb-n1"><i class="la la-clock-o me-1 text-black font-size-17"></i>Duration</span>{{ $duration }}
                                                 days
                                             </li>
                                             <li class="font-size-15">
-                                                <span class="w-auto d-block mb-n1"><i
-                                                        class="la la-map-marker me-1 text-black font-size-17"></i>Location</span>{{ $hotel->address }}
+                                                <span class="w-auto d-block mb-n1"><i class="la la-map-marker me-1 text-black font-size-17"></i>Location</span>{{ $hotel->address }}
                                             </li>
                                         </ul>
                                         <h3 class="card-title pb-3">Order Details</h3>

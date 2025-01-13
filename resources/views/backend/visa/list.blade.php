@@ -19,10 +19,8 @@
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ $title }}</h4>
                                 <h4>
-                                    <a href="{{ route('admin.visa.add') }}" class="btn btn-outline-primary"><i
-                                            class="fas fa-plus"></i> Add</a>
-                                    <a href="{{ URL::previous() }}" class="btn btn-outline-dark"><i
-                                            class="fas fa-arrow-left"></i> Back</a>
+                                    <a href="{{ route('admin.visa.add') }}" class="btn btn-outline-primary"><i class="fas fa-plus"></i> Add</a>
+                                    <a href="{{ URL::previous() }}" class="btn btn-outline-dark"><i class="fas fa-arrow-left"></i> Back</a>
                                 </h4>
                             </div>
 
@@ -55,8 +53,7 @@
                                                 <tr>
                                                     <td>{{ $visas->count() - $key }}</td>
                                                     <td>
-                                                        <div class="table_slider_list_image"
-                                                            style="background-image: url({{ asset($item->cover_image) }});">
+                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->cover_image) }});">
                                                         </div>
                                                     </td>
                                                     <td>{{ $item->country_name }}</td>
@@ -76,15 +73,8 @@
                                                     </td>
                                                     <td>
                                                         <div class="table_actions d-flex gap-2">
-                                                            <a href="{{ route('admin.visa.edit', $item->id) }}"
-                                                                class="btn btn-outline-primary" alt="Edit"
-                                                                title="Edit"><i class="far fa-edit"></i></a>
-                                                            <a href="#!" class="btn btn-outline-danger"
-                                                                data-del="{{ route('admin.visa.delete', $item->id) }}"
-                                                                data-bs-toggle="modal" data-bs-target="#visa_delete_modal"
-                                                                data-id="{{ $item->id }}"
-                                                                data-name="{{ $item->country_name }}" alt="Delete"
-                                                                title="Delete"><i class="far fa-trash-alt"></i></a>
+                                                            <a href="{{ route('admin.visa.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
+                                                            <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.visa.delete', $item->id) }}" data-bs-toggle="modal" data-bs-target="#visa_delete_modal" data-id="{{ $item->id }}" data-name="{{ $item->country_name }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>

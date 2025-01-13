@@ -223,8 +223,6 @@ class VisaController extends Controller
         }
     } // End Method
 
-
-
     public function VisaConfirmationList()
     {
         $title = 'Visa Confirmation List';
@@ -246,7 +244,7 @@ class VisaController extends Controller
                 'id.required' => 'ID is required.',
                 'status.required' => 'Status is required.',
                 'status.in' => 'Invalid status value.',
-            ]
+            ],
         );
 
         if ($validator->fails()) {

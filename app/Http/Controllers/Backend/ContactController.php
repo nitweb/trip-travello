@@ -38,15 +38,15 @@ class ContactController extends Controller
                 'email.max' => 'Email is too long',
                 'phone.max' => 'Phone is too long',
                 'subject.max' => 'Subject is too long',
-            ]
+            ],
         );
-    
+
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
-    
+
         DB::beginTransaction();
-    
+
         try {
             // Save the contact form data
             $contact = new Contact();
@@ -56,7 +56,7 @@ class ContactController extends Controller
             $contact->subject = $request->subject;
             $contact->message = $request->message;
             $contact->save();
-    
+
             // Prepare email data
             $emailData = [
                 'name' => $request->name,
@@ -65,18 +65,18 @@ class ContactController extends Controller
                 'subject' => $request->subject,
                 'message' => $request->message,
             ];
-    
+
             // Send the email
             Mail::to('ceo@mazamanca.com')->send(new ContactFormMail($emailData));
-    
+
             DB::commit();
-    
+
             return redirect()->back()->with('success', 'Contact Message Sent Successfully');
         } catch (\Exception $e) {
             DB::rollBack();
-    
+
             Log::error('Error occurred while creating contact message: ' . $e->getMessage());
-    
+
             return redirect()->back()->with('error', 'Something Went Wrong!');
         }
     }

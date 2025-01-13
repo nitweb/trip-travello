@@ -22,8 +22,7 @@
                                 <label class="label-text">Email</label>
                                 <div class="form-group">
                                     <span class="la la-user form-icon"></span>
-                                    <input class="form-control" type="text" name="email" placeholder="Type your email"
-                                        required />
+                                    <input class="form-control" type="text" name="email" placeholder="Type your email" required />
                                 </div>
                             </div>
                             <!-- end input-box -->
@@ -31,8 +30,7 @@
                                 <label class="label-text">Password</label>
                                 <div class="form-group mb-2">
                                     <span class="la la-lock form-icon"></span>
-                                    <input class="form-control" type="password" name="password"
-                                        placeholder="Type your password" required />
+                                    <input class="form-control" type="password" name="password" placeholder="Type your password" required />
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="custom-checkbox mb-0">
@@ -51,8 +49,7 @@
                                 </button>
                             </div>
                             <div class="d-flex align-items-center justify-content-center">
-                                <p class="font-size-14">Don't have an account? <a
-                                        href="{{ route('frontend.user.register') }}">Sign Up</a></p>
+                                <p class="font-size-14">Don't have an account? <a href="{{ route('frontend.user.register') }}">Sign Up</a></p>
                             </div>
                         </form>
                     </div>

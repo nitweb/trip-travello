@@ -24,15 +24,13 @@
 
                                 <div class="contact-form-action">
 
-                                    <form id="visa-search-form" class="row align-items-center"
-                                        onsubmit="return redirectToVisaDetails()">
+                                    <form id="visa-search-form" class="row align-items-center" onsubmit="return redirectToVisaDetails()">
                                         <div class="col-lg-6 pe-0">
                                             <div class="input-box">
                                                 <label class="label-text">COUNTRY</label>
                                                 <div class="form-group select2-container-wrapper">
                                                     <div class="select-contain w-auto">
-                                                        <select class="select-contain-select" name="country"
-                                                            id="country-select" required>
+                                                        <select class="select-contain-select" name="country" id="country-select" required>
                                                             <option value="" selected>Select destination</option>
                                                             @foreach ($visa_country_name as $country)
                                                                 <option value="{{ $country }}">{{ $country }}
@@ -47,8 +45,7 @@
                                             <div class="input-box">
                                                 <label class="label-text">VISA TYPE</label>
                                                 <div class="form-group select-contain select2-container-wrapper w-auto">
-                                                    <select class="select-contain-select" name="visa_type"
-                                                        id="visa-type-select" required>
+                                                    <select class="select-contain-select" name="visa_type" id="visa-type-select" required>
                                                         <option value="" selected>Select type</option>
                                                         @foreach ($visa_type as $type)
                                                             <option value="{{ $type }}">{{ ucfirst($type) }}

@@ -19,8 +19,7 @@
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ $title }}</h4>
                                 <h4>
-                                    <a href="{{ URL::previous() }}" class="btn btn-outline-dark"><i
-                                            class="fas fa-arrow-left"></i> Back</a>
+                                    <a href="{{ URL::previous() }}" class="btn btn-outline-dark"><i class="fas fa-arrow-left"></i> Back</a>
                                 </h4>
                             </div>
 
@@ -30,8 +29,7 @@
                                 @include('widgets.success')
 
                                 <div class="table-responsive">
-                                    <form id="deleteSelectedForm"
-                                        action="{{ route('admin.visa.confirmation.deleteSelected') }}" method="POST">
+                                    <form id="deleteSelectedForm" action="{{ route('admin.visa.confirmation.deleteSelected') }}" method="POST">
                                         @csrf
                                         <table class="table table-striped table-hover" id="tableExport" style="width:100%;">
                                             <thead>
@@ -53,8 +51,7 @@
                                                 @foreach ($visa_confirmations as $key => $item)
                                                     <tr>
                                                         <td>
-                                                            <input type="checkbox" class="selectItem" name="ids[]"
-                                                                value="{{ $item->id }}">
+                                                            <input type="checkbox" class="selectItem" name="ids[]" value="{{ $item->id }}">
                                                         </td>
                                                         <td>{{ $item->visa->country_name }}</td>
                                                         <td>{{ ucfirst($item->visa->visa_type) }}</td>
@@ -75,14 +72,11 @@
                                                         <td>
                                                             <div class="table_actions">
 
-                                                                <a href="#" class="btn btn-outline-primary statusBtn"
-                                                                    data-toggle="modal" data-target="#visaStatusModal"
-                                                                    data-id="{{ $item->id }}">
+                                                                <a href="#" class="btn btn-outline-primary statusBtn" data-toggle="modal" data-target="#visaStatusModal" data-id="{{ $item->id }}">
                                                                     <i class="fas fa-eye"></i> Status
                                                                 </a>
 
-                                                                <a href="{{ route('admin.contact.delete', $item->id) }}"
-                                                                    class="btn btn-outline-danger">
+                                                                <a href="{{ route('admin.contact.delete', $item->id) }}" class="btn btn-outline-danger">
                                                                     <i class="fas fa-trash"></i> Delete
                                                                 </a>
 
@@ -93,8 +87,7 @@
                                             </tbody>
                                         </table>
 
-                                        <button type="submit" class="btn btn-outline-danger" id="deleteSelectedButton"
-                                            disabled>Delete Selected</button>
+                                        <button type="submit" class="btn btn-outline-danger" id="deleteSelectedButton" disabled>Delete Selected</button>
                                     </form>
                                 </div>
 

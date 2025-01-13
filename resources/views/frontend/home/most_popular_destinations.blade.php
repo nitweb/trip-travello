@@ -18,62 +18,17 @@
         <div class="slider-container">
             <div class="swiper-container">
                 <div class="swiper-wrapper">
-                    <!-- Slide 1 -->
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_01.jpg') }}" alt="Dhaka">
-                            <div class="slide-info">
-                                <h3>Dhaka</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
-                    <!-- Slide 2 -->
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_02.jpg') }}" alt="Bangkok">
-                            <div class="slide-info">
-                                <h3>Chittagong</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_03.jpg') }}" alt="Bangkok">
-                            <div class="slide-info">
-                                <h3>Sylhet</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_04.jpg') }}" alt="Bangkok">
-                            <div class="slide-info">
-                                <h3>Gazipur</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_05.jpg') }}" alt="Bangkok">
-                            <div class="slide-info">
-                                <h3>Rajshahi</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="swiper-slide">
-                        <a href="{{ route('frontend.explore.bangladesh') }}">
-                            <img src="{{ asset('/frontend/images/most_popular_destinations_06.jpg') }}" alt="Bangkok">
-                            <div class="slide-info">
-                                <h3>Barisal</h3>
-                                <p>4,351 Hotels Available</p>
-                            </div>
-                        </a>
-                    </div>
+                    @foreach ($hotelsByCity as $city)
+                        <div class="swiper-slide">
+                            <a href="{{ route('frontend.hotels.available', ['city' => $city->city]) }}">
+                                <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/placeholder_city_image.jpg') }}" alt="{{ $city->city }}">
+                                <div class="slide-info">
+                                    <h3>{{ $city->city }}</h3>
+                                    <p>{{ $city->hotel_count }} Hotels Available</p>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
                 </div>
                 <div class="swiper-pagination"></div>
             </div>

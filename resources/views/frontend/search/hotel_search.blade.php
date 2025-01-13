@@ -32,8 +32,7 @@
                                                 <label class="label-text">Where would like to go?</label>
                                                 <div class="form-group">
                                                     <span class="la la-map-marker form-icon"></span>
-                                                    <input class="form-control" type="text" placeholder="Destination"
-                                                        name="city" value="{{ request('city') }}" />
+                                                    <input class="form-control" type="text" placeholder="Destination" name="city" value="{{ request('city') }}" />
                                                 </div>
                                             </div>
                                         </div>
@@ -43,9 +42,7 @@
                                                 <label class="label-text">Check in</label>
                                                 <div class="form-group">
                                                     <span class="la la-calendar form-icon"></span>
-                                                    <input class="date-range form-control" type="date"
-                                                        name="check_in_date" min="{{ date('Y-m-d') }}"
-                                                        value="{{ request('check_in_date') }}">
+                                                    <input class="date-range form-control" type="date" name="check_in_date" min="{{ date('Y-m-d') }}" value="{{ request('check_in_date') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -55,9 +52,7 @@
                                                 <label class="label-text">Check out</label>
                                                 <div class="form-group">
                                                     <span class="la la-calendar form-icon"></span>
-                                                    <input class="date-range form-control" type="date"
-                                                        name="check_out_date" min="{{ date('Y-m-d') }}"
-                                                        value="{{ request('check_out_date') }}">
+                                                    <input class="date-range form-control" type="date" name="check_out_date" min="{{ date('Y-m-d') }}" value="{{ request('check_out_date') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -69,17 +64,13 @@
                                                     <div class="select-contain select-contain-shadow w-auto">
                                                         <select class="select-contain-select" name="room_type">
                                                             <option value="">Select Type</option>
-                                                            <option value="single"
-                                                                {{ request('room_type') == 'single' ? 'selected' : '' }}>
+                                                            <option value="single" {{ request('room_type') == 'single' ? 'selected' : '' }}>
                                                                 Single</option>
-                                                            <option value="double"
-                                                                {{ request('room_type') == 'double' ? 'selected' : '' }}>
+                                                            <option value="double" {{ request('room_type') == 'double' ? 'selected' : '' }}>
                                                                 Double</option>
-                                                            <option value="triple"
-                                                                {{ request('room_type') == 'triple' ? 'selected' : '' }}>
+                                                            <option value="triple" {{ request('room_type') == 'triple' ? 'selected' : '' }}>
                                                                 Triple</option>
-                                                            <option value="quad"
-                                                                {{ request('room_type') == 'quad' ? 'selected' : '' }}>Quad
+                                                            <option value="quad" {{ request('room_type') == 'quad' ? 'selected' : '' }}>Quad
                                                             </option>
                                                         </select>
                                                     </div>
@@ -133,8 +124,7 @@
                                 </div>
                                 <div class="card-body">
                                     <h3 class="card-title">
-                                        <a
-                                            href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
                                     </h3>
                                     <p class="card-meta">{{ $item->address }}</p>
                                     <div class="card-rating">

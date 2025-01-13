@@ -153,7 +153,7 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="filter-wrap margin-bottom-30px">
-                        
+
                         <div class="filter-top d-flex align-items-center justify-content-between pb-4">
                             <div>
                                 <h3 class="title font-size-24">California: 22 Tours found</h3>

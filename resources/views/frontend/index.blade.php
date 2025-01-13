@@ -11,7 +11,7 @@
     @include('frontend.home.exclusive_offers')
 
     {{-- ############### Explore Bangladesh ############### --}}
-    @include('frontend.home.explore_bangladesh')
+    {{-- @include('frontend.home.explore_bangladesh') --}}
 
     {{-- ############### Search Top Airlines ############### --}}
     @include('frontend.home.search_top_airlines')

@@ -214,7 +214,7 @@ class BlogController extends Controller
 
             $imagePath = public_path($blogDetails->blog_image);
             if (is_file($imagePath) && file_exists($imagePath)) {
-                unlink($imagePath); 
+                unlink($imagePath);
             }
 
             $blog->delete();

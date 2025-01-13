@@ -92,7 +92,7 @@
 
                 <div class="col-lg-6">
                     <div class="section-heading margin-bottom-40px">
-                        <h2 class="sec__title">About Us</h2>
+                        <h2 class="sec__title mb-3">About Us</h2>
                         <p>{!! $about_us->description !!}</p>
                     </div>
                 </div>

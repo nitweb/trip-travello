@@ -20,6 +20,7 @@ use App\Models\VisaConfirmation;
 use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class FrontendController extends Controller
 {
@@ -43,7 +44,9 @@ class FrontendController extends Controller
 
         $visa_type = Visa::where('status', 'active')->latest()->pluck('visa_type')->toArray();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type'));
+        $hotelsByCity = Hotel::where('status', 'active')->select('city', DB::raw('COUNT(*) as hotel_count'), DB::raw('(SELECT image FROM hotels AS h WHERE h.city = hotels.city AND h.status = "active" ORDER BY h.created_at DESC LIMIT 1) as hotel_image'))->groupBy('city')->orderBy('city')->get();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity'));
     } // End Method
 
     public function ServiceList()
@@ -278,5 +281,12 @@ class FrontendController extends Controller
             ->get();
 
         return response()->json($Hotels);
+    }
+
+    public function HotelsAvailable($city)
+    {
+        $hotels = Hotel::where('status', 'active')->where('city', $city)->orderBy('created_at', 'desc')->get();
+
+        return view('frontend.pages.hotels_available', compact('hotels', 'city'));
     }
 }
