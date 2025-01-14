@@ -60,15 +60,15 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Price Per Night</label>
-                                            <input type="text" class="form-control @error('price_per_night') is-invalid @enderror" name="price_per_night" value="{{ $hotel_room->price_per_night }}" data-parsley-required-message="Price Per Night is required*" required>
+                                            <label class="col-form-label">Capacity</label>
+                                            <input type="number" min="1" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ $hotel_room->capacity }}" data-parsley-required-message="Capacity is required*" required>
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Capacity</label>
-                                            <input type="number" min="1" class="form-control @error('capacity') is-invalid @enderror" name="capacity" value="{{ $hotel_room->capacity }}" data-parsley-required-message="Capacity is required*" required>
+                                            <label class="col-form-label">Price Per Night</label>
+                                            <input type="text" class="form-control @error('price_per_night') is-invalid @enderror" name="price_per_night" value="{{ $hotel_room->price_per_night }}" data-parsley-required-message="Price Per Night is required*" required>
                                         </div>
                                     </div>
 

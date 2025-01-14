@@ -326,7 +326,7 @@ class UserController extends Controller
                     'alert-type' => 'success',
                 ];
 
-                return redirect()->back()->with($notification);
+                return redirect()->route('user.profile')->with($notification);
             } else {
                 $notification = [
                     'message' => 'Email or Password is not valid',
@@ -334,7 +334,7 @@ class UserController extends Controller
                 ];
 
                 // return redirect()->back()->with($notification);
-                return redirect('frontend.pages.confirm_hotel_booking')->with($notification);
+                return redirect()->back()->with($notification);
             }
         } catch (\Exception $e) {
             Log::error('Error occurred while login user: ' . $e->getMessage());

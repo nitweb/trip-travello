@@ -21,8 +21,8 @@
                     @foreach ($hotelsByCity as $city)
                         <div class="swiper-slide">
                             <a href="{{ route('frontend.hotels.available', ['city' => $city->city]) }}">
-                                <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/placeholder_city_image.jpg') }}" alt="{{ $city->city }}">
-                                <div class="slide-info">
+                                <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/placeholder_city_image.jpg') }}" alt="{{ $city->city }}" class="img-fluid">
+                                <div class="slide-info text-center">
                                     <h3>{{ $city->city }}</h3>
                                     <p>{{ $city->hotel_count }} Hotels Available</p>
                                 </div>
@@ -31,6 +31,8 @@
                     @endforeach
                 </div>
                 <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
             </div>
         </div>
 
@@ -46,11 +48,15 @@
                 el: '.swiper-pagination',
                 clickable: true,
             },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
             slidesPerView: 3,
-            spaceBetween: 30,
+            spaceBetween: 20,
             centeredSlides: true,
             autoplay: {
-                delay: 5000,
+                delay: 4000,
                 disableOnInteraction: false,
             },
             breakpoints: {
@@ -61,7 +67,7 @@
                     slidesPerView: 2
                 },
                 1024: {
-                    slidesPerView: 4
+                    slidesPerView: 3
                 },
             },
         });
