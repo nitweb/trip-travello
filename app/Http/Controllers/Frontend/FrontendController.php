@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\Blog;
 use App\Models\Career;
+use App\Models\FlightBooking;
 use App\Models\Hotel;
 use App\Models\HotelBooking;
 use App\Models\HotelRoom;
@@ -21,6 +22,7 @@ use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class FrontendController extends Controller
 {
@@ -288,5 +290,58 @@ class FrontendController extends Controller
         $hotels = Hotel::where('status', 'active')->where('city', $city)->orderBy('created_at', 'desc')->get();
 
         return view('frontend.pages.hotels_available', compact('hotels', 'city'));
+    }
+
+    public function FrontendFlightBookingStore(Request $request)
+    {
+        // $validator = Validator::make(
+        //     $request->all(),
+        //     [
+        //         'title' => 'required|max:100',
+        //         'career_image' => 'required|image|mimes:jpeg,png,jpg|max:1024',
+        //         'description' => 'required|string',
+        //     ],
+        //     [
+        //         'title.required' => 'Title is required',
+        //         'title.max' => 'Title is too long',
+        //         'career_image.required' => 'Image is required',
+        //         'career_image.image' => 'Image must be an image',
+        //         'career_image.mimes' => 'Image must be a file of type: jpeg, png, jpg, gif, svg',
+        //         'career_image.max' => 'Image must be less than 1MB',
+        //         'description.required' => 'Long description is required',
+        //     ],
+        // );
+
+        // if ($validator->fails()) {
+        //     return redirect()->back()->withErrors($validator)->withInput();
+        // }
+
+        DB::beginTransaction();
+
+        try {
+            $data = new FlightBooking();
+            $data->flying_from = $request->flying_from;
+            $data->flying_to = $request->flying_to;
+            $data->departing = $request->departing;
+            $data->returning = $request->returning;
+            $data->passengers = $request->passengers;
+            $data->coach = $request->coach;
+            $data->user_id = Auth::user()->id;
+            $data->save();
+
+            DB::commit();
+
+            return redirect()->route('frontend.flight.confirmation.note')->with('success', 'Flight booking created successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error occurred while flight booking: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong!')->withInput();
+        }
+    } // End Method
+
+
+    public function FlightConfirmationNote(Request $request)
+    {
+        return view('frontend.pages.flight_confirmation_note');
     }
 }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Blog\BlogCategoryController;
 use App\Http\Controllers\Backend\Blog\BlogController;
 use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
+use App\Http\Controllers\Backend\FlightBookingController;
 use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\HotelRoomController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
+use App\Http\Controllers\Frontend\FlightSearchController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
@@ -76,6 +78,8 @@ Route::group(
 
                 Route::post('/get-search-hotel', 'GetSearchHotel')->name('get.search.hotel');
                 Route::get('/hotels/available/{city}', 'HotelsAvailable')->name('hotels.available');
+
+                Route::get('/flight/confirmation/note', 'FlightConfirmationNote')->name('flight.confirmation.note');
             },
         );
 
@@ -436,6 +440,23 @@ Route::group(
                 Route::post('/confirmation/delete-selected', 'VisaConfirmationDeleteSelected')->name('confirmation.deleteSelected');
             },
         );
+
+        // Career All Routes
+        Route::group(
+            [
+                'prefix' => 'flight_booking',
+                'controller' => FlightBookingController::class,
+                'as' => 'flight_booking.',
+            ],
+            function () {
+                Route::get('/list', 'FlightBookingList')->name('list');
+                // Route::get('/add', 'CareerAdd')->name('add');
+                Route::post('/store', 'FlightBookingStore')->name('store');
+                // Route::get('/edit/{id}', 'CareerEdit')->name('edit');
+                // Route::post('/update', 'CareerUpdate')->name('update');
+                // Route::get('/delete/{id}', 'CareerDelete')->name('delete');
+            },
+        );
     },
 );
 
@@ -453,6 +474,7 @@ Route::middleware('auth')->group(function () {
     // Frontend Hotel Booking All Routes
     Route::controller(FrontendController::class)->group(function () {
         Route::post('/frontend/hotel-booking/store', 'FrontendHotelBookingStore')->name('frontend.hotel-booking.store');
+       
     });
 });
 
@@ -468,5 +490,9 @@ Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegis
 Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
 
 Route::get('/visa/search', [VisaSearchController::class, 'search'])->name('frontend.visa.search');
+
+Route::get('/flight/search', [FlightSearchController::class, 'search'])->name('frontend.flight.search');
+
+Route::post('/frontend/flight-booking/store', [FrontendController::class, 'FrontendFlightBookingStore'])->name('frontend.flight-booking.store');
 
 require __DIR__ . '/auth.php';

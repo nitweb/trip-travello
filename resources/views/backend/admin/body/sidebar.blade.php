@@ -43,6 +43,16 @@
                 </ul>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="globe"></i>
+                    <span>Flights</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.flight_booking.list') }}">Flight List</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.hotel.list') || request()->routeIs('admin.hotel-room.list') || request()->routeIs('admin.hotel-booking.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="home"></i>
