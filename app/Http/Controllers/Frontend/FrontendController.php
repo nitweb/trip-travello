@@ -21,9 +21,13 @@ use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class FrontendController extends Controller
 {
+
+    protected $apiBaseUrl = 'https://restcountries.com/v3.1';
+
     public function Index()
     {
         $services = Service::where('status', 'active')
@@ -46,7 +50,15 @@ class FrontendController extends Controller
 
         $hotelsByCity = Hotel::where('status', 'active')->select('city', DB::raw('COUNT(*) as hotel_count'), DB::raw('(SELECT image FROM hotels AS h WHERE h.city = hotels.city AND h.status = "active" ORDER BY h.created_at DESC LIMIT 1) as hotel_image'))->groupBy('city')->orderBy('city')->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity'));
+        // $response = Http::get("{$this->apiBaseUrl}/all");
+
+        // if ($response->successful()) {
+        //     return $response->json();
+        // } else {
+        //     abort(500, 'Error fetching data from API');
+        // }
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity' ));
     } // End Method
 
     public function ServiceList()

@@ -18,6 +18,7 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
+use App\Http\Controllers\Frontend\CountryController;
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
@@ -468,5 +469,9 @@ Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegis
 Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
 
 Route::get('/visa/search', [VisaSearchController::class, 'search'])->name('frontend.visa.search');
+
+Route::get('/countries', [CountryController::class, 'index']);
+
+Route::post('/countries/search', [CountryController::class, 'search'])->name('countries.search');
 
 require __DIR__ . '/auth.php';

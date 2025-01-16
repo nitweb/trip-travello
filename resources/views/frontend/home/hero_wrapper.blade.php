@@ -77,116 +77,55 @@
                                 </ul>
                             </div>
                             <div class="tab-content" id="myTabContent3">
+
+
+
+
+
+
                                 <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
                                     <div class="contact-form-action">
                                         <form action="#" class="row align-items-center">
+                                            <!-- Flying From -->
                                             <div class="col-lg-6 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying from</label>
-                                                    <div class="form-group">
+                                                    <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input id="flyingFrom" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
+                                                        <ul id="flyingFromDropdown" class="dropdown-menu"></ul>
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <!-- Flying To -->
                                             <div class="col-lg-6">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying to</label>
-                                                    <div class="form-group">
+                                                    <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input id="flyingTo" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
+                                                        <ul id="flyingToDropdown" class="dropdown-menu"></ul>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Departing</label>
-                                                    <div class="form-group">
-                                                        <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange-single" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Passengers</label>
-                                                    <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Infants</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="infants_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
-                                            <div class="col-lg-3 pe-0">
-                                                <div class="input-box">
-                                                    <label class="label-text">Coach</label>
-                                                    <div class="form-group select-contain select2-container-wrapper w-auto">
-                                                        <select class="select-contain-select">
-                                                            <option value="1" selected>Economy</option>
-                                                            <option value="2">Business</option>
-                                                            <option value="3">First class</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- end col-lg-3 -->
+
                                             <div class="col-lg-3">
-                                                <a href="flight-search-result.html" class="theme-btn w-100 text-center margin-top-20px">Search
-                                                    Now</a>
+                                                <button type="submit" class="theme-btn w-100 text-center margin-top-20px">
+                                                    Search Now
+                                                </button>
                                             </div>
                                         </form>
                                     </div>
                                 </div>
+
+
+
+
+
+
+
+
                                 <!-- end tab-pane -->
                                 <div class="tab-pane fade" id="round-trip" role="tabpanel" aria-labelledby="round-trip-tab">
                                     <div class="contact-form-action">
@@ -642,6 +581,140 @@
         $(document).on('click', function(e) {
             if (!$(e.target).closest('.form-group').length) {
                 $('#searchHotelsHome').hide();
+            }
+        });
+    });
+</script>
+
+
+<script>
+    $(document).ready(function() {
+        // Trigger search on keyup
+        $('#search_hotel_home').on('keyup', function() {
+            let text = $(this).val().trim();
+
+            if (text.length > 0) {
+                $.ajax({
+                    url: "{{ url('/get-search-hotel/') }}",
+                    type: "POST",
+                    data: {
+                        search: text,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(result) {
+                        renderHotelList(result);
+                    },
+                    error: function() {
+                        console.error("Error fetching hotel suggestions");
+                    }
+                });
+            } else {
+                $('#searchHotelsHome').hide().empty();
+            }
+        });
+
+        // Function to render the hotel list
+        function renderHotelList(data) {
+            let $dropdown = $('#searchHotelsHome');
+            $dropdown.empty().show();
+
+            if (data.length === 0) {
+                $dropdown.append('<li class="text-muted">No results found</li>');
+                return;
+            }
+
+            $.each(data, function(index, item) {
+                let displayText = item.name || item.city || 'Unknown';
+                let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
+
+                // Set the input value on click
+                listItem.on('click', function() {
+                    $('#search_hotel_home').val(displayText);
+                    $dropdown.hide();
+                });
+
+                $dropdown.append(listItem);
+            });
+        }
+
+        // Hide the dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.form-group').length) {
+                $('#searchHotelsHome').hide();
+            }
+        });
+    });
+</script>
+
+
+
+<script>
+    $(document).ready(function() {
+        // Function to fetch countries from the server
+        function fetchCountries(query, callback) {
+            if (query.length > 0) {
+                $.ajax({
+                    url: "{{ url('/countries/search') }}", // Endpoint for country search
+                    type: "POST",
+                    data: {
+                        search: query,
+                        _token: '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        callback(response);
+                    },
+                    error: function() {
+                        console.error("Error fetching country suggestions");
+                    },
+                });
+            } else {
+                callback([]); // Return empty results if no query
+            }
+        }
+
+        // Function to render country suggestions
+        function renderDropdown($dropdown, data, inputId) {
+            $dropdown.empty().show();
+
+            if (data.length === 0) {
+                $dropdown.append('<li class="dropdown-item text-muted">No results found</li>');
+                return;
+            }
+
+            $.each(data, function(index, country) {
+                let listItem = $('<li class="dropdown-item"></li>')
+                    .text(country.name.common)
+                    .on('click', function() {
+                        $(`#${inputId}`).val(country.name.common);
+                        $dropdown.hide();
+                    });
+                $dropdown.append(listItem);
+            });
+        }
+
+        // Event handlers for Flying From and Flying To
+        $('#flyingFrom').on('keyup', function() {
+            let query = $(this).val().trim();
+            let $dropdown = $('#flyingFromDropdown');
+
+            fetchCountries(query, function(data) {
+                renderDropdown($dropdown, data, 'flyingFrom');
+            });
+        });
+
+        $('#flyingTo').on('keyup', function() {
+            let query = $(this).val().trim();
+            let $dropdown = $('#flyingToDropdown');
+
+            fetchCountries(query, function(data) {
+                renderDropdown($dropdown, data, 'flyingTo');
+            });
+        });
+
+        // Hide dropdowns when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.form-group').length) {
+                $('.dropdown-menu').hide();
             }
         });
     });
