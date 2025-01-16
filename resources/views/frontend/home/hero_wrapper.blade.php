@@ -79,6 +79,7 @@
                             <div class="tab-content" id="myTabContent3">
 
 
+<<<<<<< HEAD
                                 {{-- Flight One Way --}}
                                 <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
                                     <div class="contact-form-action">
@@ -87,28 +88,53 @@
                                         <form class="row align-items-center" action="{{ route('frontend.flight-booking.store') }}" method="post" autocomplete="off">
                                             @csrf
 
+=======
+
+
+
+
+                                <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
+                                    <div class="contact-form-action">
+                                        <form action="#" class="row align-items-center">
+                                            <!-- Flying From -->
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             <div class="col-lg-6 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying from</label>
                                                     <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
+<<<<<<< HEAD
                                                         <input class="form-control" type="text" id="flying-from" name="flying_from" placeholder="City or airport" value="{{ Auth::user()->flying_from }}" />
                                                         <ul id="flyingFromDropdown" class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
+=======
+                                                        <input id="flyingFrom" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
+                                                        <ul id="flyingFromDropdown" class="dropdown-menu"></ul>
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                                     </div>
                                                 </div>
                                             </div>
 
+<<<<<<< HEAD
+=======
+                                            <!-- Flying To -->
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             <div class="col-lg-6">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying to</label>
                                                     <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
+<<<<<<< HEAD
                                                         <input class="form-control" type="text" id="flying-to" name="flying_to" placeholder="City or airport" value="{{ Auth::user()->flying_to }}" />
                                                         <ul id="flyingToDropdown" class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
+=======
+                                                        <input id="flyingTo" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
+                                                        <ul id="flyingToDropdown" class="dropdown-menu"></ul>
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                                     </div>
                                                 </div>
                                             </div>
 
+<<<<<<< HEAD
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Departing</label>
@@ -144,6 +170,12 @@
 
                                             <div class="col-lg-3">
                                                 <button type="submit" class="theme-btn w-100 text-center margin-top-20px">Submit Now</button>
+=======
+                                            <div class="col-lg-3">
+                                                <button type="submit" class="theme-btn w-100 text-center margin-top-20px">
+                                                    Search Now
+                                                </button>
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             </div>
                                         </form>
                                         @else
@@ -158,6 +190,11 @@
 
 
 
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                 <!-- end tab-pane -->
                                 <div class="tab-pane fade" id="round-trip" role="tabpanel" aria-labelledby="round-trip-tab">
                                     <div class="contact-form-action">
@@ -622,6 +659,7 @@
     });
 </script>
 
+<<<<<<< HEAD
 <script>
     $(document).ready(function() {
         // Trigger search on keyup
@@ -631,6 +669,19 @@
                 $.ajax({
                     url: "{{ route('frontend.flight.search') }}",
                     type: "get",
+=======
+
+<script>
+    $(document).ready(function() {
+        // Trigger search on keyup
+        $('#search_hotel_home').on('keyup', function() {
+            let text = $(this).val().trim();
+
+            if (text.length > 0) {
+                $.ajax({
+                    url: "{{ url('/get-search-hotel/') }}",
+                    type: "POST",
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                     data: {
                         search: text,
                         _token: '{{ csrf_token() }}'
@@ -643,12 +694,17 @@
                     }
                 });
             } else {
+<<<<<<< HEAD
                 $('#flyingFromDropdown').empty().hide();
+=======
+                $('#searchHotelsHome').hide().empty();
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
             }
         });
 
         // Function to render the hotel list
         function renderHotelList(data) {
+<<<<<<< HEAD
             let $dropdown = $('#flyingFromDropdown');
             $dropdown.empty().show();
 
@@ -733,6 +789,108 @@
         $(document).on('click', function(e) {
             if (!$(e.target).closest('.form-group').length) {
                 $('#flyingToDropdown').hide();
+=======
+            let $dropdown = $('#searchHotelsHome');
+            $dropdown.empty().show();
+
+            if (data.length === 0) {
+                $dropdown.append('<li class="text-muted">No results found</li>');
+                return;
+            }
+
+            $.each(data, function(index, item) {
+                let displayText = item.name || item.city || 'Unknown';
+                let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
+
+                // Set the input value on click
+                listItem.on('click', function() {
+                    $('#search_hotel_home').val(displayText);
+                    $dropdown.hide();
+                });
+
+                $dropdown.append(listItem);
+            });
+        }
+
+        // Hide the dropdown when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.form-group').length) {
+                $('#searchHotelsHome').hide();
+            }
+        });
+    });
+</script>
+
+
+
+<script>
+    $(document).ready(function() {
+        // Function to fetch countries from the server
+        function fetchCountries(query, callback) {
+            if (query.length > 0) {
+                $.ajax({
+                    url: "{{ url('/countries/search') }}", // Endpoint for country search
+                    type: "POST",
+                    data: {
+                        search: query,
+                        _token: '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        callback(response);
+                    },
+                    error: function() {
+                        console.error("Error fetching country suggestions");
+                    },
+                });
+            } else {
+                callback([]); // Return empty results if no query
+            }
+        }
+
+        // Function to render country suggestions
+        function renderDropdown($dropdown, data, inputId) {
+            $dropdown.empty().show();
+
+            if (data.length === 0) {
+                $dropdown.append('<li class="dropdown-item text-muted">No results found</li>');
+                return;
+            }
+
+            $.each(data, function(index, country) {
+                let listItem = $('<li class="dropdown-item"></li>')
+                    .text(country.name.common)
+                    .on('click', function() {
+                        $(`#${inputId}`).val(country.name.common);
+                        $dropdown.hide();
+                    });
+                $dropdown.append(listItem);
+            });
+        }
+
+        // Event handlers for Flying From and Flying To
+        $('#flyingFrom').on('keyup', function() {
+            let query = $(this).val().trim();
+            let $dropdown = $('#flyingFromDropdown');
+
+            fetchCountries(query, function(data) {
+                renderDropdown($dropdown, data, 'flyingFrom');
+            });
+        });
+
+        $('#flyingTo').on('keyup', function() {
+            let query = $(this).val().trim();
+            let $dropdown = $('#flyingToDropdown');
+
+            fetchCountries(query, function(data) {
+                renderDropdown($dropdown, data, 'flyingTo');
+            });
+        });
+
+        // Hide dropdowns when clicking outside
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.form-group').length) {
+                $('.dropdown-menu').hide();
+>>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
             }
         });
     });
