@@ -14,13 +14,13 @@
     {{-- @include('frontend.home.explore_bangladesh') --}}
 
     {{-- ############### Search Top Airlines ############### --}}
-    @include('frontend.home.search_top_airlines')
+    {{-- @include('frontend.home.search_top_airlines') --}}
 
     {{-- ############### Most Popular Destinations ############### --}}
     @include('frontend.home.most_popular_destinations')
 
     {{-- ############### Top Domestic & International Routes ############### --}}
-    @include('frontend.home.top_domestic_international_routes')
+    {{-- @include('frontend.home.top_domestic_international_routes') --}}
 
 
 
