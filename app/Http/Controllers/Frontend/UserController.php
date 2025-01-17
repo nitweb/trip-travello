@@ -352,4 +352,71 @@ class UserController extends Controller
     {
         return view('frontend.pages_auth.register');
     } // End Method
+
+    public function FrontendUserRegisterStore(Request $request)
+    {
+        DB::beginTransaction();
+
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'name' => 'required|max:100',
+                'email' => 'required|email|unique:users|max:100',
+                'phone' => 'required|max:20',
+                'password' => 'required|confirmed|min:8|max:20',
+                'address' => 'required|max:255',
+            ],
+            [
+                'name.required' => 'Name is required',
+                'name.max' => 'Name is too long',
+                'email.required' => 'Email is required',
+                'email.email' => 'Email is not valid',
+                'email.unique' => 'Email already exists',
+                'email.max' => 'Email is too long',
+                'phone.required' => 'Phone is required',
+                'phone.max' => 'Phone is too long',
+                'password.required' => 'Password is required',
+                'password.confirmed' => 'Password does not match with confirm password',
+                'password.min' => 'Password must be at least 8 characters',
+                'password.max' => 'Password must be less than 20 characters',
+                'address.required' => 'Address is required',
+                'address.max' => 'Address is too long',
+            ],
+        );
+
+        try {
+            if ($validator->fails()) {
+                return back()->withErrors($validator)->withInput();
+            }
+
+            $data = new User();
+            $data->name = $request->name;
+            $data->email = $request->email;
+            $data->phone = $request->phone;
+            $data->password = Hash::make($request->password);
+            $data->address = $request->address;
+            $data->thumbnail = 'user_profile.jpg';
+            $data->save();
+
+            DB::commit();
+
+            $notification = [
+                'message' => 'New User Created Successfully. Please Login.',
+                'alert-type' => 'success',
+            ];
+
+            return redirect()->route('frontend.user.login')->with($notification);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Error occurred while creating new user: ' . $e->getMessage());
+
+            $notification = [
+                'message' => 'Error occurred while creating new user!',
+                'alert-type' => 'error',
+            ];
+
+            return redirect()->back()->with($notification);
+        }
+    } // End Method
 }

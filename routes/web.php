@@ -489,6 +489,7 @@ Route::post('/hotel/booking/login', [UserController::class, 'HotelBookingLogin']
 
 Route::get('/frontend/user/login', [UserController::class, 'FrontendUserLogin'])->name('frontend.user.login');
 Route::get('/frontend/user/register', [UserController::class, 'FrontendUserRegister'])->name('frontend.user.register');
+Route::post('/frontend/user/registration/store', [UserController::class, 'FrontendUserRegisterStore'])->name('frontend.user.registration.store');
 
 Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
 

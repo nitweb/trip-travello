@@ -16,7 +16,7 @@
                         </p>
                     </div>
                     <div class="contact-form-action card border mt-4 p-4" style="background-color: #f9f9f9">
-                        <form method="post" action="{{ route('user.registration.store') }}">
+                        <form method="post" action="{{ route('frontend.user.registration.store') }}">
 
                             @csrf
 

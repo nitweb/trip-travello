@@ -144,37 +144,36 @@
                                         <i class="la la-map-marker icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Address</h5>
                                         <p class="map__desc">
-                                            Melbourne, Australia, 105 South Park Avenue
+                                            586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> Note: (মেট্রোরেলের ৩১৮ নং পিলারের পশ্চিম পাঁশে)
                                         </p>
                                     </li>
                                     <li>
                                         <i class="la la-phone icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Phone</h5>
-                                        <p class="map__desc">Telephone: 2800 256 508</p>
-                                        <p class="map__desc">Mobile: 666 777 888</p>
+                                        {{-- <p class="map__desc">Telephone: 2800 256 508</p> --}}
+                                        <p class="map__desc">Mobile: <a href="tel:+8801731955666">01731-955666</a></p>
                                     </li>
                                     <li>
                                         <i class="la la-envelope-o icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Email</h5>
-                                        <p class="map__desc">needhelp@trizen.com</p>
-                                        <p class="map__desc">inquiry@trizen.com</p>
+                                        <p class="map__desc"><a href="mailto:info@triptravello.com">info@triptravello.com</a></p>
                                     </li>
                                 </ul>
                                 <ul class="social-profile text-center">
                                     <li>
-                                        <a href="#"><i class="lab la-facebook-f"></i></a>
+                                        <a href="https://www.facebook.com/triptravello1" target="_blank"><i class="lab la-facebook-f"></i></a>
                                     </li>
                                     <li>
-                                        <a href="#"><i class="lab la-twitter"></i></a>
+                                        <a><i class="lab la-twitter"></i></a>
                                     </li>
                                     <li>
-                                        <a href="#"><i class="lab la-instagram"></i></a>
+                                        <a><i class="lab la-instagram"></i></a>
                                     </li>
                                     <li>
-                                        <a href="#"><i class="lab la-linkedin-in"></i></a>
+                                        <a><i class="lab la-linkedin-in"></i></a>
                                     </li>
                                     <li>
-                                        <a href="#"><i class="lab la-youtube"></i></a>
+                                        <a><i class="lab la-youtube"></i></a>
                                     </li>
                                 </ul>
                             </div>

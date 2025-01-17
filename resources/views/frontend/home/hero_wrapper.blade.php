@@ -17,7 +17,7 @@
 
                     <div class="hero-content pb-5">
                         <div class="section-heading">
-                            <h2 class="sec__title cd-headline zoom">
+                            <h3 class="sec__title cd-headline zoom">
                                 Amazing
                                 <span class="cd-words-wrapper">
                                     <b class="is-visible">Tours</b>
@@ -30,7 +30,7 @@
                                     <b>Medical Visa</b>
                                 </span>
                                 Waiting for You
-                            </h2>
+                            </h3>
                         </div>
                     </div>
 

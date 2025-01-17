@@ -5,19 +5,16 @@
 
             <div class="col-lg-3 responsive-column">
                 <div class="footer-item">
-                    <div class="footer-logo padding-bottom-30px">
+                    <div class="footer-logo">
                         <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset('/frontend/images/logo.png') }}" width="150" alt="logo" /></a>
                     </div>
-                    <p class="footer__desc">
+                    {{-- <p class="footer__desc">
                         Morbi convallis bibendum urna ut viverra. Maecenas consequat
-                    </p>
+                    </p> --}}
                     <ul class="list-items pt-3">
-                        <li>
-                            3015 Grand Ave, Coconut Grove,<br />
-                            Cerrick Way, FL 12345
-                        </li>
-                        <li>+123-456-789</li>
-                        <li><a href="#">trizen@yourwebsite.com</a></li>
+                        <li><span class="la la-map-marker-alt"></span> 586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> Note: (মেট্রোরেলের ৩১৮ নং পিলারের পশ্চিম পাঁশে)</li>
+                        <li><span class="la la-mobile"></span> <a href="tel:+8801731955666">01731-955666</a></li>
+                        <li><span class="la la-envelope"></span> <a href="mailto:info@triptravello.com">info@triptravello.com</a></li>
                     </ul>
                 </div>
             </div>
@@ -28,12 +25,12 @@
                         Company
                     </h4>
                     <ul class="list-items list--items">
-                        <li><a href="#!">About us</a></li>
-                        <li><a href="#!">Services</a></li>
-                        <li><a href="#!">Jobs</a></li>
-                        <li><a href="#!">News</a></li>
-                        <li><a href="#!">Support</a></li>
-                        <li><a href="#!">Advertising</a></li>
+                        <li><a href="{{ route('frontend.about.us') }}">About Us</a></li>
+                        <li><a href="{{ route('frontend.about.us') }}">Our Team</a></li>
+                        <li><a href="{{ route('frontend.flight') }}">Flight</a></li>
+                        <li><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
+                        <li><a href="{{ route('frontend.visa') }}">Visa</a></li>
+                        <li><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
@@ -44,12 +41,12 @@
                         Other Links
                     </h4>
                     <ul class="list-items list--items">
-                        <li><a href="#!">USA Vacation Packages</a></li>
-                        <li><a href="#!">USA Flights</a></li>
-                        <li><a href="#!">USA Hotels</a></li>
-                        <li><a href="#!">USA Car Hire</a></li>
-                        <li><a href="#!">Create an Account</a></li>
-                        <li><a href="#!">Trizen Reviews</a></li>
+                        <li><a href="{{ route('frontend.about.us') }}">Our Mission</a></li>
+                        <li><a href="{{ route('frontend.visa') }}">Tourist Visa</a></li>
+                        <li><a href="{{ route('frontend.visa') }}">Student Visa</a></li>
+                        <li><a href="{{ route('frontend.visa') }}">Work Permit Visa</a></li>
+                        <li><a href="{{ route('frontend.visa') }}">Medical Visa</a></li>
+                        <li><a href="{{ route('frontend.user.register') }}">Create an Account</a></li>
                     </ul>
                 </div>
             </div>
@@ -88,9 +85,9 @@
             <div class="col-lg-8">
                 <div class="term-box footer-item">
                     <ul class="list-items list--items d-flex align-items-center">
-                        <li><a href="#">Terms & Conditions</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Help Center</a></li>
+                        <li><a>Terms & Conditions</a></li>
+                        <li><a>Privacy Policy</a></li>
+                        <li><a>Help Center</a></li>
                     </ul>
                 </div>
             </div>
@@ -99,16 +96,16 @@
                 <div class="footer-social-box text-end">
                     <ul class="social-profile">
                         <li>
-                            <a href="#!"><i class="lab la-facebook-f"></i></a>
+                            <a href="https://www.facebook.com/triptravello1/" target="_blank"><i class="lab la-facebook-f"></i></a>
                         </li>
                         <li>
-                            <a href="#!"><i class="lab la-twitter"></i></a>
+                            <a><i class="lab la-twitter"></i></a>
                         </li>
                         <li>
-                            <a href="#!"><i class="lab la-instagram"></i></a>
+                            <a><i class="lab la-instagram"></i></a>
                         </li>
                         <li>
-                            <a href="#!"><i class="lab la-linkedin-in"></i></a>
+                            <a><i class="lab la-linkedin-in"></i></a>
                         </li>
                     </ul>
                 </div>
