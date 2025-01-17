@@ -4489,7 +4489,12 @@ body {
   padding-top: 22px;
   /* margin-left: auto; */
   padding-right: 28px;
-  margin: 0 200px;
+  margin: 0 auto;
+}
+
+.main-menu-content ul li.active a {
+  color: red;
+  /* font-weight: bold; */
 }
 
 @media only screen and (min-width: 768px) and (max-width: 991px) {

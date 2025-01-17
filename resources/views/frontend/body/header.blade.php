@@ -65,22 +65,12 @@
                         <div class="main-menu-content">
                             <nav>
                                 <ul>
-                                    <li><a href="{{ route('frontend.index') }}">Home</a></li>
-                                    <li><a href="{{ route('frontend.about.us') }}">About Us</a></li>
-                                    <li><a href="{{ route('frontend.flight') }}">Flight</a></li>
-                                    <li><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
-                                    <li><a href="{{ route('frontend.visa') }}">Visa</a></li>
-                                    {{-- <li>
-                                        <a href="#">Pages <i class="la la-angle-down"></i></a>
-                                        <ul class="dropdown-menu-item">
-                                            <li><a href="{{ route('frontend.visa.tourist') }}">Tourist Visa</a></li>
-                                            <li><a href="{{ route('frontend.visa.student') }}">Student Visa</a></li>
-                                            <li><a href="{{ route('frontend.visa.work.permit') }}">Work Permit Visa</a></li>
-                                            <li><a href="{{ route('frontend.visa.medical') }}">Medical Visa</a></li>
-                                        </ul>
-                                    </li> --}}
-                                    {{-- <li><a href="{{ route('frontend.blog') }}">News</a></li> --}}
-                                    <li><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
+                                    <li class="@if (request()->routeIs('frontend.index')) active @endif"><a href="{{ route('frontend.index') }}">Home</a></li>
+                                    <li class="@if (request()->routeIs('frontend.about.us')) active @endif"><a href="{{ route('frontend.about.us') }}">About Us</a></li>
+                                    <li class="@if (request()->routeIs('frontend.flight')) active @endif"><a href="{{ route('frontend.flight') }}">Flight</a></li>
+                                    <li class="@if (request()->routeIs('frontend.hotel')) active @endif"><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
+                                    <li class="@if (request()->routeIs('frontend.visa')) active @endif"><a href="{{ route('frontend.visa') }}">Visa</a></li>
+                                    <li class="@if (request()->routeIs('frontend.contact.us')) active @endif"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                                 </ul>
                             </nav>
                         </div>

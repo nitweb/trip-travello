@@ -32,9 +32,8 @@
                                                     <div class="select-contain w-auto">
                                                         <select class="select-contain-select" name="country" id="country-select" required>
                                                             <option value="" selected>Select destination</option>
-                                                            @foreach ($visa_country_name as $country)
-                                                                <option value="{{ $country }}">{{ $country }}
-                                                                </option>
+                                                            @foreach (array_unique($visa_country_name) as $country)
+                                                                <option value="{{ $country }}">{{ $country }}</option>
                                                             @endforeach
                                                         </select>
                                                     </div>
@@ -48,8 +47,7 @@
                                                     <select class="select-contain-select" name="visa_type" id="visa-type-select" required>
                                                         <option value="" selected>Select type</option>
                                                         @foreach ($visa_type as $type)
-                                                            <option value="{{ $type }}">{{ ucfirst($type) }}
-                                                            </option>
+                                                            <option value="{{ $type }}">{{ ucfirst($type) }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -84,7 +82,6 @@
         </div>
 
     </section>
-
 
     {{-- ############### Card Area ############### --}}
     <section class="card-area section--padding">
@@ -170,7 +167,6 @@
         </div>
 
     </section>
-
 
     <script>
         function redirectToVisaDetails() {
