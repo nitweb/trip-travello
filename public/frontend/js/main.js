@@ -1,9 +1,4 @@
 /*---------------------------------------------
-Template name:  Trizen - Travel, hotel Booking HTML5 Template
-Version:        3.0.0
-Author:         TechyDevs
-Author Email:   contact@tecydevs.com
-
 [Table of Content]
 
 01: Preloader

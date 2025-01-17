@@ -144,7 +144,7 @@
                                         <i class="la la-map-marker icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Address</h5>
                                         <p class="map__desc">
-                                            586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> Note: (মেট্রোরেলের ৩১৮ নং পিলারের পশ্চিম পাঁশে)
+                                            586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)
                                         </p>
                                     </li>
                                     <li>
