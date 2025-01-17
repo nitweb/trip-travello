@@ -22,17 +22,8 @@
     {{-- ############### Top Domestic & International Routes ############### --}}
     {{-- @include('frontend.home.top_domestic_international_routes') --}}
 
-
-
-
-
-
-
-
-
-
-
-
+    {{-- ############### Visa Area ############### --}}
+    @include('frontend.home.visa_area')
 
     <div class="section-block"></div>
 
