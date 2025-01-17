@@ -19,11 +19,11 @@ use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
-<<<<<<< HEAD
+
 use App\Http\Controllers\Frontend\FlightSearchController;
-=======
+
 use App\Http\Controllers\Frontend\CountryController;
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
+
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
@@ -457,8 +457,8 @@ Route::group(
                 // Route::get('/add', 'CareerAdd')->name('add');
                 Route::post('/store', 'FlightBookingStore')->name('store');
                 // Route::get('/edit/{id}', 'CareerEdit')->name('edit');
-                // Route::post('/update', 'CareerUpdate')->name('update');
-                // Route::get('/delete/{id}', 'CareerDelete')->name('delete');
+                Route::post('/update', 'FlightBookingUpdate')->name('update');
+                Route::get('/delete/{id}', 'FlightBookingDelete')->name('delete');
             },
         );
     },
@@ -478,7 +478,6 @@ Route::middleware('auth')->group(function () {
     // Frontend Hotel Booking All Routes
     Route::controller(FrontendController::class)->group(function () {
         Route::post('/frontend/hotel-booking/store', 'FrontendHotelBookingStore')->name('frontend.hotel-booking.store');
-       
     });
 });
 
@@ -495,14 +494,12 @@ Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('fr
 
 Route::get('/visa/search', [VisaSearchController::class, 'search'])->name('frontend.visa.search');
 
-<<<<<<< HEAD
 Route::get('/flight/search', [FlightSearchController::class, 'search'])->name('frontend.flight.search');
 
 Route::post('/frontend/flight-booking/store', [FrontendController::class, 'FrontendFlightBookingStore'])->name('frontend.flight-booking.store');
-=======
+
 Route::get('/countries', [CountryController::class, 'index']);
 
 Route::post('/countries/search', [CountryController::class, 'search'])->name('countries.search');
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
 
 require __DIR__ . '/auth.php';

@@ -34,6 +34,7 @@
                         </div>
                     </div>
 
+                    {{-- Tab Content --}}
                     <div class="section-tab text-center ps-4 d-flex justify-content-center">
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
                             <li class="nav-item">
@@ -56,7 +57,10 @@
 
                     <div class="tab-content search-fields-container" id="myTabContent">
 
+                        {{-- Flight Section --}}
                         <div class="tab-pane fade show active" id="flight" role="tabpanel" aria-labelledby="flight-tab">
+
+                            {{-- Flight Tab --}}
                             <div class="section-tab section-tab-2 pb-3">
                                 <ul class="nav nav-tabs" id="myTab3" role="tablist">
                                     <li class="nav-item">
@@ -69,78 +73,51 @@
                                             Round-trip
                                         </a>
                                     </li>
-                                    <li class="nav-item">
+                                    {{-- <li class="nav-item">
                                         <a class="nav-link" id="multi-city-tab" data-bs-toggle="tab" href="#multi-city" role="tab" aria-controls="multi-city" aria-selected="false">
                                             Multi-city
                                         </a>
-                                    </li>
+                                    </li> --}}
                                 </ul>
                             </div>
+
                             <div class="tab-content" id="myTabContent3">
 
-
-<<<<<<< HEAD
                                 {{-- Flight One Way --}}
                                 <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
                                     <div class="contact-form-action">
 
-                                        @if (Auth::check())
                                         <form class="row align-items-center" action="{{ route('frontend.flight-booking.store') }}" method="post" autocomplete="off">
                                             @csrf
 
-=======
-
-
-
-
-                                <div class="tab-pane fade show active" id="one-way" role="tabpanel" aria-labelledby="one-way-tab">
-                                    <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
-                                            <!-- Flying From -->
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             <div class="col-lg-6 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying from</label>
                                                     <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-<<<<<<< HEAD
-                                                        <input class="form-control" type="text" id="flying-from" name="flying_from" placeholder="City or airport" value="{{ Auth::user()->flying_from }}" />
-                                                        <ul id="flyingFromDropdown" class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
-=======
-                                                        <input id="flyingFrom" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
-                                                        <ul id="flyingFromDropdown" class="dropdown-menu"></ul>
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
+                                                        <input class="form-control flying-from" type="text" name="flying_from" placeholder="City or airport" value="{{ old('flying_from') }}" required />
+                                                        <ul class="dropdown-menu flyingFromDropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
                                                     </div>
                                                 </div>
                                             </div>
 
-<<<<<<< HEAD
-=======
-                                            <!-- Flying To -->
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             <div class="col-lg-6">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying to</label>
                                                     <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-<<<<<<< HEAD
-                                                        <input class="form-control" type="text" id="flying-to" name="flying_to" placeholder="City or airport" value="{{ Auth::user()->flying_to }}" />
-                                                        <ul id="flyingToDropdown" class="dropdown-menu" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
-=======
-                                                        <input id="flyingTo" class="form-control" type="text" placeholder="City or airport" autocomplete="off" />
-                                                        <ul id="flyingToDropdown" class="dropdown-menu"></ul>
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
+                                                        <input class="form-control flying-to" type="text" name="flying_to" placeholder="City or airport" value="{{ old('flying_to') }}" required />
+                                                        <ul class="dropdown-menu flyingToDropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
                                                     </div>
                                                 </div>
                                             </div>
 
-<<<<<<< HEAD
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Departing</label>
                                                     <div class="form-group">
                                                         <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="date" name="departing" value="{{ Auth::user()->departing }}" />
+                                                        <input class="date-range form-control" type="date" name="departing" value="{{ old('departing') }}" required />
                                                     </div>
                                                 </div>
                                             </div>
@@ -150,7 +127,7 @@
                                                     <label class="label-text">Passengers</label>
                                                     <div class="form-group">
                                                         <span class="la la-user form-icon"></span>
-                                                        <input class="form-control" type="number" min="1" name="passengers" value="{{ Auth::user()->passengers }}" />
+                                                        <input class="form-control" type="number" min="1" name="passengers" value="{{ old('passengers') }}" required />
                                                     </div>
                                                 </div>
                                             </div>
@@ -159,10 +136,11 @@
                                                 <div class="input-box">
                                                     <label class="label-text">Coach</label>
                                                     <div class="form-group select-contain select2-container-wrapper w-auto">
-                                                        <select class="select-contain-select" name="coach">
-                                                            <option value="economy" selected>Economy</option>
-                                                            <option value="business">Business</option>
-                                                            <option value="first_class">First class</option>
+                                                        <select class="select-contain-select" name="coach" required>
+                                                            <option value="">Select Coach</option>
+                                                            <option value="economy" {{ old('coach') == 'economy' ? 'selected' : '' }}>Economy</option>
+                                                            <option value="business" {{ old('coach') == 'business' ? 'selected' : '' }}>Business</option>
+                                                            <option value="first_class" {{ old('coach') == 'first_class' ? 'selected' : '' }}>First class</option>
                                                         </select>
                                                     </div>
                                                 </div>
@@ -170,149 +148,97 @@
 
                                             <div class="col-lg-3">
                                                 <button type="submit" class="theme-btn w-100 text-center margin-top-20px">Submit Now</button>
-=======
-                                            <div class="col-lg-3">
-                                                <button type="submit" class="theme-btn w-100 text-center margin-top-20px">
-                                                    Search Now
-                                                </button>
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
                                             </div>
+
                                         </form>
-                                        @else
-                                        <a href="{{ route('frontend.user-login') }}" class="theme-btn w-100 text-center margin-top-20px">Please Login</a>
-                                        @endif
 
                                     </div>
                                 </div>
 
-
-
-
-
-
-<<<<<<< HEAD
-=======
-
-
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
-                                <!-- end tab-pane -->
+                                {{-- Flight Round-trip --}}
                                 <div class="tab-pane fade" id="round-trip" role="tabpanel" aria-labelledby="round-trip-tab">
                                     <div class="contact-form-action">
-                                        <form action="#" class="row align-items-center">
+
+                                        <form class="row align-items-center" action="{{ route('frontend.flight-booking.store') }}" method="post" autocomplete="off">
+                                            @csrf
+
                                             <div class="col-lg-6 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying from</label>
-                                                    <div class="form-group">
+                                                    <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control flying-from" type="text" name="flying_from" placeholder="City or airport" value="{{ old('flying_from') }}" required />
+                                                        <ul class="dropdown-menu flyingFromDropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- end col-lg-3 -->
+
                                             <div class="col-lg-6">
                                                 <div class="input-box">
                                                     <label class="label-text">Flying to</label>
-                                                    <div class="form-group">
+                                                    <div class="form-group position-relative">
                                                         <span class="la la-map-marker form-icon"></span>
-                                                        <input class="form-control" type="text" placeholder="City or airport" />
+                                                        <input class="form-control flying-to" type="text" name="flying_to" placeholder="City or airport" value="{{ old('flying_to') }}" required />
+                                                        <ul class="dropdown-menu flyingToDropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%;"></ul>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- end col-lg-3 -->
+
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
-                                                    <label class="label-text">Departing - Returning</label>
+                                                    <label class="label-text">Departing</label>
                                                     <div class="form-group">
                                                         <span class="la la-calendar form-icon"></span>
-                                                        <input class="date-range form-control" type="text" name="daterange" />
+                                                        <input class="date-range form-control" type="date" name="departing" value="{{ old('departing') }}" required />
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- end col-lg-3 -->
+
+                                            <div class="col-lg-3 pe-0">
+                                                <div class="input-box">
+                                                    <label class="label-text">Returning</label>
+                                                    <div class="form-group">
+                                                        <span class="la la-calendar form-icon"></span>
+                                                        <input class="date-range form-control" type="date" name="returning" value="{{ old('returning') }}" required />
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Passengers</label>
                                                     <div class="form-group">
-                                                        <div class="dropdown dropdown-contain gty-container">
-                                                            <a class="dropdown-toggle dropdown-btn" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
-                                                                <span class="adult" data-text="Adult" data-text-multi="Adults">0 Adult</span>
-                                                                -
-                                                                <span class="children" data-text="Child" data-text-multi="Children">0 Child</span>
-                                                            </a>
-                                                            <div class="dropdown-menu dropdown-menu-wrap">
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Adults</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="adult_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Children</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="child_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="dropdown-item">
-                                                                    <div class="qty-box d-flex align-items-center justify-content-between">
-                                                                        <label>Infants</label>
-                                                                        <div class="qtyBtn d-flex align-items-center">
-                                                                            <div class="qtyDec">
-                                                                                <i class="la la-minus"></i>
-                                                                            </div>
-                                                                            <input type="text" name="infants_number" value="0" />
-                                                                            <div class="qtyInc">
-                                                                                <i class="la la-plus"></i>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <!-- end dropdown -->
+                                                        <span class="la la-user form-icon"></span>
+                                                        <input class="form-control" type="number" min="1" name="passengers" value="{{ old('passengers') }}" required />
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- end col-lg-3 -->
+
                                             <div class="col-lg-3 pe-0">
                                                 <div class="input-box">
                                                     <label class="label-text">Coach</label>
-                                                    <div class="form-group select2-container-wrapper">
-                                                        <div class="select-contain w-auto">
-                                                            <select class="select-contain-select">
-                                                                <option value="1" selected>Economy</option>
-                                                                <option value="2">Business</option>
-                                                                <option value="3">First class</option>
-                                                            </select>
-                                                        </div>
+                                                    <div class="form-group select-contain select2-container-wrapper w-auto">
+                                                        <select class="select-contain-select" name="coach" required>
+                                                            <option value="">Select Coach</option>
+                                                            <option value="economy" {{ old('coach') == 'economy' ? 'selected' : '' }}>Economy</option>
+                                                            <option value="business" {{ old('coach') == 'business' ? 'selected' : '' }}>Business</option>
+                                                            <option value="first_class" {{ old('coach') == 'first_class' ? 'selected' : '' }}>First class</option>
+                                                        </select>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- end col-lg-3 -->
+
                                             <div class="col-lg-3">
-                                                <a href="flight-search-result.html" class="theme-btn w-100 text-center margin-top-20px">Search
-                                                    Now</a>
+                                                <button type="submit" class="theme-btn w-100 text-center margin-top-20px">Submit Now</button>
                                             </div>
+
                                         </form>
+
                                     </div>
                                 </div>
-                                <!-- end tab-pane -->
-                                <div class="tab-pane fade multi-flight-wrap" id="multi-city" role="tabpanel" aria-labelledby="multi-city-tab">
+
+                                {{-- Flight Multi-city --}}
+                                {{-- <div class="tab-pane fade multi-flight-wrap" id="multi-city" role="tabpanel" aria-labelledby="multi-city-tab">
                                     <div class="contact-form-action multi-flight-field d-flex align-items-center">
                                         <form action="#" class="row flex-grow-1 align-items-center">
                                             <div class="col-lg-4 pe-0">
@@ -440,14 +366,13 @@
                                                 Now</a>
                                         </div>
                                     </div>
-                                </div>
-                                <!-- end tab-pane -->
+                                </div> --}}
+
                             </div>
+
                         </div>
 
-
-
-                        {{-- hotel --}}
+                        {{-- Hotel Section --}}
                         <div class="tab-pane fade" id="hotel" role="tabpanel" aria-labelledby="hotel-tab">
                             <div class="contact-form-action">
 
@@ -515,7 +440,7 @@
                             </div>
                         </div>
 
-                        {{-- Visa --}}
+                        {{-- Visa Section --}}
                         <div class="tab-pane fade" id="visa" role="tabpanel" aria-labelledby="visa-tab">
                             <div class="contact-form-action">
                                 <form id="visa-search-form" class="row align-items-center" onsubmit="return redirectToVisaDetails()">
@@ -659,87 +584,10 @@
     });
 </script>
 
-<<<<<<< HEAD
 <script>
     $(document).ready(function() {
         // Trigger search on keyup
-        $('#flying-from').on('keyup', function() {
-            let text = $(this).val().trim();
-            if (text.length > 0) {
-                $.ajax({
-                    url: "{{ route('frontend.flight.search') }}",
-                    type: "get",
-=======
-
-<script>
-    $(document).ready(function() {
-        // Trigger search on keyup
-        $('#search_hotel_home').on('keyup', function() {
-            let text = $(this).val().trim();
-
-            if (text.length > 0) {
-                $.ajax({
-                    url: "{{ url('/get-search-hotel/') }}",
-                    type: "POST",
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
-                    data: {
-                        search: text,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function(result) {
-                        renderHotelList(result);
-                    },
-                    error: function() {
-                        console.error("Error fetching hotel suggestions");
-                    }
-                });
-            } else {
-<<<<<<< HEAD
-                $('#flyingFromDropdown').empty().hide();
-=======
-                $('#searchHotelsHome').hide().empty();
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
-            }
-        });
-
-        // Function to render the hotel list
-        function renderHotelList(data) {
-<<<<<<< HEAD
-            let $dropdown = $('#flyingFromDropdown');
-            $dropdown.empty().show();
-
-            if (data.length === 0) {
-                $dropdown.hide();
-                return;
-            }
-
-            $.each(data, function(index, item) {
-                let displayText = item.name;
-                let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
-
-                // Set the input value on click
-                listItem.on('click', function() {
-                    $('#flying-from').val(displayText);
-                    $dropdown.hide();
-                });
-
-                $dropdown.append(listItem);
-            });
-        }
-
-        // Hide the dropdown when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.form-group').length) {
-                $('#flyingFromDropdown').hide();
-            }
-        });
-    });
-</script>
-
-<script>
-    $(document).ready(function() {
-        // Trigger search on keyup
-        $('#flying-to').on('keyup', function() {
+        $('.flying-from').on('keyup', function() {
             let text = $(this).val().trim();
             if (text.length > 0) {
                 $.ajax({
@@ -757,13 +605,13 @@
                     }
                 });
             } else {
-                $('#flyingToDropdown').empty().hide();
+                $('.flyingFromDropdown').empty().hide();
             }
         });
 
         // Function to render the hotel list
         function renderHotelList(data) {
-            let $dropdown = $('#flyingToDropdown');
+            let $dropdown = $('.flyingFromDropdown');
             $dropdown.empty().show();
 
             if (data.length === 0) {
@@ -777,7 +625,7 @@
 
                 // Set the input value on click
                 listItem.on('click', function() {
-                    $('#flying-to').val(displayText);
+                    $('.flying-from').val(displayText);
                     $dropdown.hide();
                 });
 
@@ -788,109 +636,65 @@
         // Hide the dropdown when clicking outside
         $(document).on('click', function(e) {
             if (!$(e.target).closest('.form-group').length) {
-                $('#flyingToDropdown').hide();
-=======
-            let $dropdown = $('#searchHotelsHome');
-            $dropdown.empty().show();
-
-            if (data.length === 0) {
-                $dropdown.append('<li class="text-muted">No results found</li>');
-                return;
-            }
-
-            $.each(data, function(index, item) {
-                let displayText = item.name || item.city || 'Unknown';
-                let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
-
-                // Set the input value on click
-                listItem.on('click', function() {
-                    $('#search_hotel_home').val(displayText);
-                    $dropdown.hide();
-                });
-
-                $dropdown.append(listItem);
-            });
-        }
-
-        // Hide the dropdown when clicking outside
-        $(document).on('click', function(e) {
-            if (!$(e.target).closest('.form-group').length) {
-                $('#searchHotelsHome').hide();
+                $('.flyingFromDropdown').hide();
             }
         });
     });
 </script>
 
-
-
 <script>
     $(document).ready(function() {
-        // Function to fetch countries from the server
-        function fetchCountries(query, callback) {
-            if (query.length > 0) {
+        // Trigger search on keyup
+        $('.flying-to').on('keyup', function() {
+            let text = $(this).val().trim();
+            if (text.length > 0) {
                 $.ajax({
-                    url: "{{ url('/countries/search') }}", // Endpoint for country search
-                    type: "POST",
+                    url: "{{ route('frontend.flight.search') }}",
+                    type: "get",
                     data: {
-                        search: query,
-                        _token: '{{ csrf_token() }}',
+                        search: text,
+                        _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
-                        callback(response);
+                    success: function(result) {
+                        renderHotelList(result);
                     },
                     error: function() {
-                        console.error("Error fetching country suggestions");
-                    },
+                        console.error("Error fetching hotel suggestions");
+                    }
                 });
             } else {
-                callback([]); // Return empty results if no query
+                $('.flyingToDropdown').empty().hide();
             }
-        }
+        });
 
-        // Function to render country suggestions
-        function renderDropdown($dropdown, data, inputId) {
+        // Function to render the hotel list
+        function renderHotelList(data) {
+            let $dropdown = $('.flyingToDropdown');
             $dropdown.empty().show();
 
             if (data.length === 0) {
-                $dropdown.append('<li class="dropdown-item text-muted">No results found</li>');
+                $dropdown.hide();
                 return;
             }
 
-            $.each(data, function(index, country) {
-                let listItem = $('<li class="dropdown-item"></li>')
-                    .text(country.name.common)
-                    .on('click', function() {
-                        $(`#${inputId}`).val(country.name.common);
-                        $dropdown.hide();
-                    });
+            $.each(data, function(index, item) {
+                let displayText = item.name;
+                let listItem = $('<li class="hotel_city dropdown-item"></li>').text(displayText);
+
+                // Set the input value on click
+                listItem.on('click', function() {
+                    $('.flying-to').val(displayText);
+                    $dropdown.hide();
+                });
+
                 $dropdown.append(listItem);
             });
         }
 
-        // Event handlers for Flying From and Flying To
-        $('#flyingFrom').on('keyup', function() {
-            let query = $(this).val().trim();
-            let $dropdown = $('#flyingFromDropdown');
-
-            fetchCountries(query, function(data) {
-                renderDropdown($dropdown, data, 'flyingFrom');
-            });
-        });
-
-        $('#flyingTo').on('keyup', function() {
-            let query = $(this).val().trim();
-            let $dropdown = $('#flyingToDropdown');
-
-            fetchCountries(query, function(data) {
-                renderDropdown($dropdown, data, 'flyingTo');
-            });
-        });
-
-        // Hide dropdowns when clicking outside
+        // Hide the dropdown when clicking outside
         $(document).on('click', function(e) {
             if (!$(e.target).closest('.form-group').length) {
-                $('.dropdown-menu').hide();
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
+                $('.flyingToDropdown').hide();
             }
         });
     });

@@ -22,15 +22,10 @@ use App\Models\WhoWeAre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-<<<<<<< HEAD
 use Illuminate\Support\Facades\Log;
-=======
-use Illuminate\Support\Facades\Http;
->>>>>>> d5bce735b0918b67e3487d82381730d4169ce9ff
 
 class FrontendController extends Controller
 {
-
     protected $apiBaseUrl = 'https://restcountries.com/v3.1';
 
     public function Index()
@@ -63,7 +58,7 @@ class FrontendController extends Controller
         //     abort(500, 'Error fetching data from API');
         // }
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity' ));
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity'));
     } // End Method
 
     public function ServiceList()
@@ -309,27 +304,9 @@ class FrontendController extends Controller
 
     public function FrontendFlightBookingStore(Request $request)
     {
-        // $validator = Validator::make(
-        //     $request->all(),
-        //     [
-        //         'title' => 'required|max:100',
-        //         'career_image' => 'required|image|mimes:jpeg,png,jpg|max:1024',
-        //         'description' => 'required|string',
-        //     ],
-        //     [
-        //         'title.required' => 'Title is required',
-        //         'title.max' => 'Title is too long',
-        //         'career_image.required' => 'Image is required',
-        //         'career_image.image' => 'Image must be an image',
-        //         'career_image.mimes' => 'Image must be a file of type: jpeg, png, jpg, gif, svg',
-        //         'career_image.max' => 'Image must be less than 1MB',
-        //         'description.required' => 'Long description is required',
-        //     ],
-        // );
-
-        // if ($validator->fails()) {
-        //     return redirect()->back()->withErrors($validator)->withInput();
-        // }
+        if (!Auth::check()) {
+            return redirect()->route('frontend.user.login')->with('error', 'Please login or register to confirm your booking');
+        }
 
         DB::beginTransaction();
 
@@ -353,7 +330,6 @@ class FrontendController extends Controller
             return redirect()->back()->with('error', 'Something went wrong!')->withInput();
         }
     } // End Method
-
 
     public function FlightConfirmationNote(Request $request)
     {
