@@ -366,6 +366,9 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+  font-family: "Murecho", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 
 ul {
@@ -396,7 +399,7 @@ p {
 body {
   font-size: 16px;
   line-height: 28px;
-  font-family: "Roboto", sans-serif;
+  font-family: "Murecho", serif;
   color: #5d646d;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -5804,14 +5807,14 @@ body {
 }
 
 .card-item .card-rating .badge {
-  background-color: #f9b851;
+  background-color: #d91213;
   font-size: 15px;
 }
 
 .card-item .card-rating .review__text {
   padding-left: 4px;
   padding-right: 4px;
-  color: #f9b851;
+  color: #d91213;
   font-size: 15px;
 }
 
@@ -12632,10 +12635,14 @@ label {
   font-weight: 475 !important;
   letter-spacing: 0.00938em !important;
   line-height: 24px !important;
-  font-size: 16px !important;
+  font-size: 14px !important;
   margin: 0px !important;
   padding: 0px !important;
   margin-top: 7px !important;
+}
+
+.custom_home_title_2 span b {
+  color: #d91213 !important;
 }
 
 .custom_hero_box_home {
@@ -12965,4 +12972,8 @@ a:hover {
   .hero-box {
     padding-top: 200px;
   }
+}
+
+a {
+  text-decoration: none !important;
 }

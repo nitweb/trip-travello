@@ -52,7 +52,7 @@
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
             },
-            slidesPerView: 3,
+            slidesPerView: 1,
             spaceBetween: 20,
             centeredSlides: true,
             autoplay: {

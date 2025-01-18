@@ -94,7 +94,7 @@
                                 </div>
                             @else
                                 <a href="#" class="theme-btn theme-btn-small theme-btn-transparent me-1" data-bs-toggle="modal" data-bs-target="#signupPopupForm">Sign Up</a>
-                                <a href="#" class="theme-btn theme-btn-small" data-bs-toggle="modal" data-bs-target="#loginPopupForm">Login</a>
+                                <a href="#" class="theme-btn theme-btn-small theme-btn-transparent" data-bs-toggle="modal" data-bs-target="#loginPopupForm">Login</a>
                             @endauth
                         </div>
 

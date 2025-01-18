@@ -47,7 +47,7 @@
                                             <span class="price__num">৳{{ $item->price_per_night }}</span>
                                             <span class="price__text">Per night</span>
                                         </p>
-                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="btn-text">See details<i class="la la-angle-right"></i></a>
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="theme-btn theme-btn-small theme-btn-transparent">See details<i class="la la-angle-right"></i></a>
                                     </div>
                                 </div>
                             </div>

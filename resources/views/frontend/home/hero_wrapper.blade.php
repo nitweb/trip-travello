@@ -38,7 +38,7 @@
     </div> --}}
 
     <div class="hero-box custom_hero_box_home">
-        <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+        <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
             <source src="{{ asset('/frontend/video/home_bg.mp4') }}" type="video/mp4">
         </video>
 
