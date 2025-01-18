@@ -1,6 +1,46 @@
 <section class="hero-wrapper">
 
-    <div class="hero-box hero-bg">
+    {{-- <style>
+    .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+        /* Send the video to the background */
+    }
+
+    .video-background iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        /* Full viewport width */
+        height: 100vh;
+        /* Full viewport height */
+        object-fit: cover;
+        /* Ensures video fills the area without distortion */
+        pointer-events: none;
+        /* Disable interaction with the iframe */
+    }
+</style> --}}
+
+    <!-- Video Background -->
+    {{-- <div class="video-background">
+        <iframe 
+            src="https://player.vimeo.com/video/1048076217?h=a977ceb945&amp;title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1&amp;background=1" 
+            frameborder="0" 
+            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" 
+            title="204565-924698132_medium">
+        </iframe>
+    </div> --}}
+
+    <div class="hero-box custom_hero_box_home">
+        <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+            <source src="{{ asset('/frontend/video/home_bg.mp4') }}" type="video/mp4">
+        </video>
 
         <span class="line-bg line-bg1"></span>
         <span class="line-bg line-bg2"></span>
@@ -17,7 +57,8 @@
 
                     <div class="hero-content pb-5">
                         <div class="section-heading">
-                            <h3 class="sec__title cd-headline zoom">
+                            <h2 class="sec__title custom_home_title_1">Welcome to <strong>Trip Travello!</strong></h2>
+                            <h6 class="sec__title cd-headline zoom custom_home_title_2">
                                 Amazing
                                 <span class="cd-words-wrapper">
                                     <b class="is-visible">Tours</b>
@@ -30,7 +71,7 @@
                                     <b>Medical Visa</b>
                                 </span>
                                 Waiting for You
-                            </h3>
+                            </h6>
                         </div>
                     </div>
 

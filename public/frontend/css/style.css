@@ -7471,9 +7471,11 @@ body {
 }
 
 /*===== hero-bg ======*/
-.hero-bg {
-  background-image: url("../images/hero-bg.jpg");
-}
+/* .hero-bg {
+  background-image: url("../video/home_bg.mp4");
+  background-size: cover;
+  background-position: center;
+} */
 
 .hero-bg-2 {
   background-image: url("../images/hero-bg2.jpg");
@@ -12614,6 +12616,36 @@ label {
 /*==== term-box =====*/
 .term-box {
   margin-bottom: 0;
+}
+
+.custom_home_title_1 {
+  color: #FFFFFF !important;
+  font-weight: 400 !important;
+  letter-spacing: -1px !important;
+  margin: 0 !important;
+  font-size: 40px !important;
+  line-height: 48px !important;
+}
+
+.custom_home_title_2 {
+  color: #FFFFFF !important;
+  font-weight: 475 !important;
+  letter-spacing: 0.00938em !important;
+  line-height: 24px !important;
+  font-size: 16px !important;
+  margin: 0px !important;
+  padding: 0px !important;
+}
+
+.custom_hero_box_home {
+  position: relative;
+  margin-top: -25px;
+  padding-bottom: 110px;
+}
+
+header {
+  z-index: 999999;
+  position: relative;
 }
 
 @media only screen and (min-width: 768px) and (max-width: 991px) {
