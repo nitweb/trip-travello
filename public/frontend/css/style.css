@@ -12635,12 +12635,13 @@ label {
   font-size: 16px !important;
   margin: 0px !important;
   padding: 0px !important;
+  margin-top: 7px !important;
 }
 
 .custom_hero_box_home {
   position: relative;
   margin-top: -25px;
-  padding-bottom: 110px;
+  padding-bottom: 100px;
 }
 
 header {
@@ -12953,5 +12954,15 @@ a:hover {
     -ms-flex-pack: center !important;
     justify-content: center !important;
     text-align: center !important;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .custom_hero_box_home {
+    margin-top: -150px;
+  }
+
+  .hero-box {
+    padding-top: 200px;
   }
 }
