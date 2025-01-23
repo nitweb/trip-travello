@@ -4,18 +4,12 @@
 
 @section('admin_content')
 
-    <div class="main-content">
-
+    <div class="main-content">';
         <section class="section">
-
             <div class="section-body">
-
                 <div class="row">
-
                     <div class="col-12">
-
                         <div class="card">
-
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ $title }}</h4>
                                 <h4>
@@ -25,12 +19,10 @@
                             </div>
 
                             <div class="card-body">
-
                                 @include('widgets.errors')
                                 @include('widgets.success')
 
                                 <div class="table-responsive">
-
                                     <table class="table table-striped table-hover" id="tableExport" style="width:100%;">
 
                                         <thead>
@@ -43,6 +35,7 @@
                                                 <th>Processing Time</th>
                                                 <th>Processing Fee (Without Airport Transfer)</th>
                                                 <th>Processing Fee (With Airport Transfer)</th>
+                                                <th>Document</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
@@ -62,6 +55,13 @@
                                                     <td>{{ $item->processing_time }}</td>
                                                     <td>BDT {{ $item->processing_fee_without_transfer }}</td>
                                                     <td>BDT {{ $item->processing_fee_with_transfer }}</td>
+                                                    <td>
+                                                        @if ($item->document_upload)
+                                                            <a href="{{ asset($item->document_upload) }}" target="_blank" class="btn btn-outline-primary">Download</a>
+                                                        @else
+                                                            <span class="badge badge-danger">No Document</span>
+                                                        @endif
+                                                    </td>
                                                     <td>
                                                         <div class="badges">
                                                             @if ($item->status == 'active')

@@ -6,10 +6,10 @@
                     <h2 class="sec__title line-height-55">
                         Most Popular Destinations
                     </h2>
-                    <p class="sec__desc pt-3">
+                    {{-- <p class="sec__desc pt-3">
                         Expand your travel horizons with new facets! Explore the world by choosing your ideal travel
                         destinations in Dhaka, Chittagong, Sylhet, and more with Trip Travello.
-                    </p>
+                    </p> --}}
                 </div>
             </div>
         </div>

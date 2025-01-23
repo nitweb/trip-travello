@@ -33,7 +33,7 @@ class UserController extends Controller
             [
                 'name' => 'required|max:100',
                 'email' => 'required|email|unique:users|max:100',
-                'phone' => 'required|max:20',
+                'phone' => 'required|unique:users|max:20',
                 'password' => 'required|confirmed|min:8|max:20',
                 'address' => 'required|max:255',
             ],
@@ -45,6 +45,7 @@ class UserController extends Controller
                 'email.unique' => 'Email already exists',
                 'email.max' => 'Email is too long',
                 'phone.required' => 'Phone is required',
+                'phone.unique' => 'Phone already exists',
                 'phone.max' => 'Phone is too long',
                 'password.required' => 'Password is required',
                 'password.confirmed' => 'Password does not match with confirm password',
@@ -188,6 +189,7 @@ class UserController extends Controller
                 'name' => 'required|max:100',
                 'email' => 'required|max:100',
                 'thumbnail' => 'image|max:1024',
+                'phone' => 'nullable|unique:users,phone,' . $request->id,
             ],
             [
                 'id.required' => 'ID is required',
@@ -197,6 +199,7 @@ class UserController extends Controller
                 'email.max' => 'Email is too long',
                 'thumbnail.image' => 'Thumbnail must be an image',
                 'thumbnail.max' => 'Thumbnail must be less than 1MB',
+                'phone.unique' => 'Phone already exists',
             ],
         );
 
@@ -207,8 +210,11 @@ class UserController extends Controller
             }
             $data->name = $request->name;
             $data->email = $request->email;
-            $data->phone = $request->phone;
             $data->address = $request->address;
+
+            if ($request->phone) {
+                $data->phone = $request->phone;
+            }
 
             if ($request->file('thumbnail')) {
                 if (file_exists(base_path('public/' . $data->thumbnail))) {
@@ -289,11 +295,12 @@ class UserController extends Controller
         $validator = Validator::make(
             $request->only(['phone', 'password']),
             [
-                'phone' => ['required'],
+                'phone' => ['required', 'unique:users,phone'],
                 'password' => ['required'],
             ],
             [
                 'phone.required' => 'Phone is required',
+                'phone.unique' => 'Phone already exists',
                 'password.required' => 'Password is required',
             ],
         );
@@ -349,7 +356,7 @@ class UserController extends Controller
             [
                 'name' => 'required|max:100',
                 'email' => 'required|email|unique:users|max:100',
-                'phone' => 'required|max:20',
+                'phone' => 'required|unique:users|max:20',
                 'password' => 'required|confirmed|min:8|max:20',
                 'address' => 'required|max:255',
             ],
@@ -361,6 +368,7 @@ class UserController extends Controller
                 'email.unique' => 'Email already exists',
                 'email.max' => 'Email is too long',
                 'phone.required' => 'Phone is required',
+                'phone.unique' => 'Phone already exists',
                 'phone.max' => 'Phone is too long',
                 'password.required' => 'Password is required',
                 'password.confirmed' => 'Password does not match with confirm password',

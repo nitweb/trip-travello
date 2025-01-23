@@ -46,6 +46,7 @@ class VisaController extends Controller
                 'processing_fee_with_transfer' => 'required',
                 'visa_information' => 'required',
                 'cover_image' => 'required|image|max:2048',
+                'document_upload' => 'nullable|mimes:pdf|max:2048',
             ],
             [
                 'country_name.required' => 'Country name is required',
@@ -63,6 +64,8 @@ class VisaController extends Controller
                 'cover_image.required' => 'Cover image is required',
                 'cover_image.image' => 'File must be an image',
                 'cover_image.max' => 'Image must be less than 2MB',
+                'document_upload.mimes' => 'File must be a pdf document',
+                'document_upload.max' => 'Document must be less than 2MB',
             ],
         );
 
@@ -85,6 +88,13 @@ class VisaController extends Controller
                 $image->resize(1600, 300);
                 $image->toJpeg(80)->save(base_path('public/uploads/visa/' . $name_gen));
                 $data->cover_image = 'uploads/visa/' . $name_gen;
+            }
+
+            if ($request->file('document_upload')) {
+                $document_upload = $request->file('document_upload');
+                $name_gen = hexdec(uniqid()) . '.' . $document_upload->getClientOriginalExtension();
+                $document_upload->move(base_path('public/uploads/visa/document'), $name_gen);
+                $data->document_upload = 'uploads/visa/document/' . $name_gen;
             }
 
             $data->save();
@@ -131,6 +141,7 @@ class VisaController extends Controller
                 'processing_fee_with_transfer' => 'required',
                 'visa_information' => 'required',
                 'cover_image' => 'image|max:2048',
+                'document_upload' => 'nullable|mimes:pdf|max:2048',
                 'status' => 'required',
             ],
             [
@@ -150,6 +161,8 @@ class VisaController extends Controller
                 'visa_information.required' => 'Visa information is required',
                 'cover_image.image' => 'File must be an image',
                 'cover_image.max' => 'Image must be less than 2MB',
+                'document_upload.mimes' => 'File must be a pdf document',
+                'document_upload.max' => 'Document must be less than 2MB',
                 'status.required' => 'Status is required',
             ],
         );
@@ -182,6 +195,16 @@ class VisaController extends Controller
                 $data->cover_image = 'uploads/visa/' . $name_gen;
             }
 
+            if ($request->file('document_upload')) {
+                if (file_exists(base_path('public/' . $data->document_upload))) {
+                    unlink(base_path('public/' . $data->document_upload));
+                }
+                $document_upload = $request->file('document_upload');
+                $name_gen = hexdec(uniqid()) . '.' . $document_upload->getClientOriginalExtension();
+                $document_upload->move(base_path('public/uploads/visa/document'), $name_gen);
+                $data->document_upload = 'uploads/visa/document/' . $name_gen;
+            }
+
             $data->save();
 
             DB::commit();
@@ -208,6 +231,9 @@ class VisaController extends Controller
             $visa = Visa::find($id);
             if (file_exists(base_path('public/' . $visa->cover_image))) {
                 unlink(base_path('public/' . $visa->cover_image));
+            }
+            if (file_exists(base_path('public/' . $visa->document_upload))) {
+                unlink(base_path('public/' . $visa->document_upload));
             }
             $visa->delete();
 

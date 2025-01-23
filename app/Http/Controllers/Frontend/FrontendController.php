@@ -335,4 +335,9 @@ class FrontendController extends Controller
     {
         return view('frontend.pages.flight_confirmation_note');
     }
+
+    public function UmrahHajj()
+    {
+        return view('frontend.pages.umrah_hajj');
+    } // End Method
 }

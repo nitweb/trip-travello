@@ -84,6 +84,8 @@ Route::group(
                 Route::get('/hotels/available/{city}', 'HotelsAvailable')->name('hotels.available');
 
                 Route::get('/flight/confirmation/note', 'FlightConfirmationNote')->name('flight.confirmation.note');
+
+                Route::get('/umrah-hajj', 'UmrahHajj')->name('umrah.hajj');
             },
         );
 

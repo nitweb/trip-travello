@@ -4,6 +4,37 @@
 
 @section('frontend_content')
 
+    <style>
+        .page-scroll ul {
+            list-style-type: disc;
+            padding-left: 0;
+        }
+
+        .page-scroll li {
+            margin: 10px 0;
+        }
+
+        .note,
+        .documents {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .note ul,
+        .documents ul {
+            padding-left: 20px;
+        }
+
+        .note li,
+        .documents li {
+            margin: 5px 0;
+        }
+    </style>
+
     <section class="breadcrumb-area bread-bg-7 py-0" style="background-image:  url({{ asset($visa != null ? $visa->cover_image : '') }});">
         <div class="breadcrumb-wrap">
             <div class="container">
@@ -67,6 +98,15 @@
                                                 </h3>
                                                 <span class="font-size-13">{{ $visa != null ? $visa->maximum_stay : '' }}</span>
                                             </div>
+                                            <div class="single-content-item" style="{{ $visa != null && empty($visa->document_upload) ? 'display: none' : '' }}">
+                                                <div class="row">
+                                                    <div class="col-lg-8">
+                                                        <a href="{{ asset($visa != null ? $visa->document_upload : '#!') }}" class="theme-btn w-100 text-center" target="_blank">
+                                                            Download Document
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
 
 
@@ -95,7 +135,6 @@
                                     </div>
 
                                 </div>
-
 
                                 <div class="section-block"></div>
 

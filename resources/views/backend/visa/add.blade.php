@@ -80,6 +80,11 @@
                                             <input type="text" class="form-control @error('processing_fee_with_transfer') is-invalid @enderror" name="processing_fee_with_transfer" value="{{ old('processing_fee_with_transfer') }}" data-parsley-required-message="Processing fee (with airport transfer) is required*" required>
                                         </div>
 
+                                        <div class="col-md-12 mb-4">
+                                            <label class="col-form-label">Upload Document (PDF)</label>
+                                            <input type="file" class="form-control @error('document_upload') is-invalid @enderror" name="document_upload" value="{{ old('document_upload') }}">
+                                        </div>
+
                                         <div class="col-md-12">
                                             <label class="col-form-label">Visa Information</label>
                                             <textarea class="summernote" name="visa_information" required data-parsley-required-message="Visa Information is required*">{{ old('visa_information') }}</textarea>
