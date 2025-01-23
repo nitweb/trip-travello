@@ -1,4 +1,4 @@
-<section class="testimonial-area section-padding">
+<section class="testimonial-area section-bg section-padding">
 
     <div class="container">
 

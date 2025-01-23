@@ -185,15 +185,15 @@
                     <div class="modal-body">
                         <div class="contact-form-action">
 
-                            <form method="post" action="{{ route('user.login') }}" class="row g-3 userLoginForm" data-parsley-validate>
+                            <form method="post" action="{{ route('hotel.booking.login') }}" class="row g-3 userLoginForm" data-parsley-validate>
                                 @csrf
 
                                 <div class="col-md-12">
                                     <div class="input-box">
-                                        <label class="label-text">Email</label>
+                                        <label class="label-text">Phone</label>
                                         <div class="form-group">
-                                            <span class="la la-user form-icon"></span>
-                                            <input class="form-control" type="text" name="email" placeholder="Type your email" required />
+                                            <span class="la la-phone form-icon"></span>
+                                            <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required />
                                         </div>
                                     </div>
                                 </div>

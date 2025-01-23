@@ -168,25 +168,14 @@ class UserController extends Controller
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return response()->json(
-                [
-                    'status' => 'success',
-                    'message' => 'User Logout Successfully',
-                ],
-                200,
-            );
+            // Redirect to the frontend.index route
+            return redirect()->route('frontend.index')->with('success', 'User Logout Successfully');
         } catch (\Exception $e) {
             Log::error('Error occurred during logout: ' . $e->getMessage());
 
-            return response()->json(
-                [
-                    'status' => 'error',
-                    'message' => 'Something went wrong during logout!',
-                ],
-                500,
-            );
+            return redirect()->route('frontend.index')->with('error', 'Something went wrong during logout!');
         }
-    } // End Method
+    }
 
     public function UserProfileUpdate(Request $request)
     {
@@ -298,14 +287,13 @@ class UserController extends Controller
     public function HotelBookingLogin(Request $request)
     {
         $validator = Validator::make(
-            $request->only(['email', 'password']),
+            $request->only(['phone', 'password']),
             [
-                'email' => ['required', 'email'],
+                'phone' => ['required'],
                 'password' => ['required'],
             ],
             [
-                'email.required' => 'Email is required',
-                'email.email' => 'Email is not valid',
+                'phone.required' => 'Phone is required',
                 'password.required' => 'Password is required',
             ],
         );
@@ -316,7 +304,7 @@ class UserController extends Controller
             }
 
             $credentials = [
-                'email' => $request->email,
+                'phone' => $request->phone,
                 'password' => $request->password,
             ];
 
@@ -329,11 +317,10 @@ class UserController extends Controller
                 return redirect()->route('user.profile')->with($notification);
             } else {
                 $notification = [
-                    'message' => 'Email or Password is not valid',
+                    'message' => 'Phone or Password is not valid',
                     'alert-type' => 'error',
                 ];
 
-                // return redirect()->back()->with($notification);
                 return redirect()->back()->with($notification);
             }
         } catch (\Exception $e) {

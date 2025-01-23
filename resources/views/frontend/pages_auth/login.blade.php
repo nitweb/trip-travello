@@ -19,10 +19,10 @@
                             <form method="post" action="{{ route('hotel.booking.login') }}" data-parsley-validate>
                                 @csrf
                                 <div class="input-box">
-                                    <label class="label-text">Email</label>
+                                    <label class="label-text">Phone</label>
                                     <div class="form-group">
                                         <span class="la la-user form-icon"></span>
-                                        <input class="form-control" type="text" name="email" placeholder="Type your email" required />
+                                        <input class="form-control" type="text" name="phone" placeholder="Type your phone number" required />
                                     </div>
                                 </div>
                                 <!-- end input-box -->

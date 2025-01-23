@@ -69,7 +69,15 @@
                                     <li class="@if (request()->routeIs('frontend.about.us')) active @endif"><a href="{{ route('frontend.about.us') }}">About Us</a></li>
                                     <li class="@if (request()->routeIs('frontend.flight')) active @endif"><a href="{{ route('frontend.flight') }}">Flight</a></li>
                                     <li class="@if (request()->routeIs('frontend.hotel')) active @endif"><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
-                                    <li class="@if (request()->routeIs('frontend.visa')) active @endif"><a href="{{ route('frontend.visa') }}">Visa</a></li>
+                                    <li class="@if (request()->routeIs('frontend.visa')) active @endif">
+                                        <a href="#">Visa</a>
+                                        <ul class="dropdown-menu-item">
+                                            <li><a href="{{ route('frontend.visa') }}">Tourist Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa') }}">Student Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa') }}">Work Permit Visa</a></li>
+                                            <li><a href="{{ route('frontend.visa') }}">Medical Visa</a></li>
+                                        </ul>
+                                    </li>
                                     <li class="@if (request()->routeIs('frontend.contact.us')) active @endif"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                                 </ul>
                             </nav>

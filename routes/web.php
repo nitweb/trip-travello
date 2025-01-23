@@ -96,9 +96,7 @@ Route::group(
             ],
             function () {
                 Route::post('/registration/store', 'UserRegistrationStore')->name('registration.store');
-                // Route::get('/edit/{id}', 'HotelEdit')->name('edit');
-                // Route::post('/update', 'HotelUpdate')->name('update');
-                // Route::get('/delete/{id}', 'HotelDelete')->name('delete');
+                Route::post('/user/logout', 'UserLogout')->name('logout');
             },
         );
     },
@@ -472,7 +470,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/user/profile/store', 'UserProfileStore')->name('user.profile.store');
         Route::post('/user/profile/update', 'UserProfileUpdate')->name('user.profile.update');
         Route::post('/user/password/update', 'UserPasswordUpdate')->name('user.password.update');
-        Route::post('/user/logout', 'UserLogout')->name('user.logout');
     });
 
     // Frontend Hotel Booking All Routes
