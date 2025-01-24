@@ -17,6 +17,7 @@ use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServiceSubCategoryController;
 use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
+use App\Http\Controllers\Backend\UmrahHajjController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
 
@@ -67,10 +68,6 @@ Route::group(
                 Route::get('/hotel', 'Hotel')->name('hotel');
                 Route::get('/hotel/{slug}', 'HotelDetails')->name('hotel.details');
                 Route::get('/visa', 'Visa')->name('visa');
-                // Route::get('/visa/tourist', 'VisaTourist')->name('visa.tourist');
-                // Route::get('/visa/student', 'VisaStudent')->name('visa.student');
-                // Route::get('/visa/work-permit', 'VisaWorkPermit')->name('visa.work.permit');
-                // Route::get('/visa/medical', 'VisaMedical')->name('visa.medical');
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
 
                 Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
@@ -85,7 +82,9 @@ Route::group(
 
                 Route::get('/flight/confirmation/note', 'FlightConfirmationNote')->name('flight.confirmation.note');
 
-                Route::get('/umrah-hajj', 'UmrahHajj')->name('umrah.hajj');
+                // Umrah Hajj
+                Route::get('/umrah-hajj', 'UmrahHajjDetails')->name('umrah.hajj');
+                Route::post('/umrah-hajj/confirmation/store', 'UmrahHajjConfirmationStore')->name('umrah.hajj.confirmation.store');
             },
         );
 
@@ -459,6 +458,24 @@ Route::group(
                 // Route::get('/edit/{id}', 'CareerEdit')->name('edit');
                 Route::post('/update', 'FlightBookingUpdate')->name('update');
                 Route::get('/delete/{id}', 'FlightBookingDelete')->name('delete');
+            },
+        );
+
+        // Umrah Hajj All Routes
+        Route::group(
+            [
+                'prefix' => 'umrah-hajj',
+                'controller' => UmrahHajjController::class,
+                'as' => 'umrah.hajj.',
+            ],
+            function () {
+                Route::get('/edit/{id}', 'UmrahHajjEdit')->name('edit');
+                Route::post('/update', 'UmrahHajjUpdate')->name('update');
+
+                Route::get('/confirmation/list', 'UmrahHajjConfirmationList')->name('confirmation.list');
+                Route::post('/confirmation/status/update', 'UmrahHajjConfirmationStatusUpdate')->name('confirmation.status.update');
+                Route::get('/confirmation/delete/{id}', 'UmrahHajjConfirmationDelete')->name('confirmation.delete');
+                Route::post('/confirmation/delete-selected', 'UmrahHajjConfirmationDeleteSelected')->name('confirmation.deleteSelected');
             },
         );
     },

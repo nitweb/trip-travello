@@ -78,7 +78,9 @@
                                             <li><a href="{{ route('frontend.visa') }}">Medical Visa</a></li>
                                         </ul>
                                     </li>
-                                    <li class="@if (request()->routeIs('frontend.umrah.hajj')) active @endif"><a href="{{ route('frontend.umrah.hajj') }}">Umrah Hajj</a></li>
+                                    <li class="@if (request()->routeIs('frontend.umrah.hajj')) active @endif">
+                                        <a href="{{ route('frontend.umrah.hajj') }}">Umrah Hajj</a>
+                                    </li>
                                     <li class="@if (request()->routeIs('frontend.contact.us')) active @endif"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                                 </ul>
                             </nav>

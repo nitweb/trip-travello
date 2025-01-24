@@ -2,6 +2,7 @@
 
 use App\Models\Career;
 use App\Models\Setting;
+use App\Models\UmrahHajj;
 
 if (!function_exists('icons')) {
     function icons()
@@ -930,6 +931,14 @@ if (!function_exists('icons')) {
         {
             $job_post = Career::where('status', 'active')->latest()->get();
             return $job_post;
+        }
+    }
+
+    if (!function_exists('umrahHajj')) {
+        function umrahHajj()
+        {
+            $umrah_hajj_info = UmrahHajj::find(1);
+            return $umrah_hajj_info;
         }
     }
 }

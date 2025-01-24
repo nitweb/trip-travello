@@ -15,6 +15,8 @@ use App\Models\OurTeam;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
+use App\Models\UmrahHajj;
+use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaConfirmation;
@@ -170,26 +172,6 @@ class FrontendController extends Controller
         return view('frontend.pages.visa', compact('visa_country_name', 'visa_type'));
     }
 
-    // public function VisaTourist()
-    // {
-    //     return view('frontend.pages.visa_tourist');
-    // }
-
-    // public function VisaStudent()
-    // {
-    //     return view('frontend.pages.visa_student');
-    // }
-
-    // public function VisaWorkPermit()
-    // {
-    //     return view('frontend.pages.visa_work_permit');
-    // }
-
-    // public function VisaMedical()
-    // {
-    //     return view('frontend.pages.visa_medical');
-    // }
-
     public function ConfirmHotelBooking($id, Request $request)
     {
         if (!Auth::check()) {
@@ -336,8 +318,23 @@ class FrontendController extends Controller
         return view('frontend.pages.flight_confirmation_note');
     }
 
-    public function UmrahHajj()
+    public function UmrahHajjDetails()
     {
-        return view('frontend.pages.umrah_hajj');
+        $umrah_hajj = UmrahHajj::first();
+        return view('frontend.pages.umrah_hajj', compact('umrah_hajj'));
     } // End Method
+
+    public function UmrahHajjConfirmationStore(Request $request)
+    {
+        // dd($request->all());
+
+        $data = new UmrahHajjConfirmation();
+        $data->umrah_hajj_id = $request->umrah_hajj_id;
+        $data->user_name = $request->user_name;
+        $data->user_phone = $request->user_phone;
+        $data->user_email = $request->user_email;
+        $data->save();
+
+        return view('frontend.pages.umrah_hajj_confirmation_note');
+    }
 }

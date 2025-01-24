@@ -76,7 +76,18 @@
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs(['admin.blog-category.list', 'admin.blog.list']) ? 'active' : '' }}">
+            <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="globe"></i>
+                    <span>Umrah Hajj</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.umrah.hajj.edit', umrahHajj()->id) }}">Umrah Hajj List</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.umrah.hajj.confirmation.list') }}">Umrah Hajj Confirmation List</a></li>
+                </ul>
+            </li>
+
+            {{-- <li class="dropdown {{ request()->routeIs(['admin.blog-category.list', 'admin.blog.list']) ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="book"></i>
                     <span>Blog</span>
@@ -85,7 +96,7 @@
                     <li><a class="nav-link" href="{{ route('admin.blog-category.list') }}">Blog Category List</a></li>
                     <li><a class="nav-link" href="{{ route('admin.blog.list') }}">Blog List</a></li>
                 </ul>
-            </li>
+            </li> --}}
 
             <li class="dropdown {{ request()->routeIs('admin.contact.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
