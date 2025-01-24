@@ -15,6 +15,7 @@ use App\Models\OurTeam;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
+use App\Models\TourPackage;
 use App\Models\UmrahHajj;
 use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
@@ -337,4 +338,18 @@ class FrontendController extends Controller
 
         return view('frontend.pages.umrah_hajj_confirmation_note');
     }
+
+    public function TourPackage()
+    {
+        $tour_package = TourPackage::where('status', 'active')->latest()->get();
+
+        return view('frontend.pages.tour_package', compact('tour_package'));
+    }
+
+    public function TourPackageDetails($slug)
+    {
+        $tour_package = TourPackage::where('slug', $slug)->first();
+
+        return view('frontend.details.tour_package_details', compact('tour_package'));
+    } // End Method
 }

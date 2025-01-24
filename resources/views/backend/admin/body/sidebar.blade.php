@@ -87,6 +87,17 @@
                 </ul>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.tour.package.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="globe"></i>
+                    <span>Tour Package</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.tour.package.list') }}">Tour Package List</a></li>
+                    {{-- <li><a class="nav-link" href="{{ route('admin.umrah.hajj.confirmation.list') }}">Umrah Hajj Confirmation List</a></li> --}}
+                </ul>
+            </li>
+
             {{-- <li class="dropdown {{ request()->routeIs(['admin.blog-category.list', 'admin.blog.list']) ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="book"></i>

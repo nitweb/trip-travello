@@ -17,6 +17,7 @@ use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServiceSubCategoryController;
 use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\SliderController;
+use App\Http\Controllers\Backend\TourPackageController;
 use App\Http\Controllers\Backend\UmrahHajjController;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Backend\WhoWeAreController;
@@ -85,6 +86,10 @@ Route::group(
                 // Umrah Hajj
                 Route::get('/umrah-hajj', 'UmrahHajjDetails')->name('umrah.hajj');
                 Route::post('/umrah-hajj/confirmation/store', 'UmrahHajjConfirmationStore')->name('umrah.hajj.confirmation.store');
+
+                //Tour Package
+                Route::get('/tour-package', 'TourPackage')->name('tour.package');
+                Route::get('/tour-package-details/{slug}', 'TourPackageDetails')->name('tour.package.details');
             },
         );
 
@@ -476,6 +481,23 @@ Route::group(
                 Route::post('/confirmation/status/update', 'UmrahHajjConfirmationStatusUpdate')->name('confirmation.status.update');
                 Route::get('/confirmation/delete/{id}', 'UmrahHajjConfirmationDelete')->name('confirmation.delete');
                 Route::post('/confirmation/delete-selected', 'UmrahHajjConfirmationDeleteSelected')->name('confirmation.deleteSelected');
+            },
+        );
+
+        // Tour Package All Routes
+        Route::group(
+            [
+                'prefix' => 'tour-package',
+                'controller' => TourPackageController::class,
+                'as' => 'tour.package.',
+            ],
+            function () {
+                Route::get('/list', 'TourPackageList')->name('list');
+                Route::get('/add', 'TourPackageAdd')->name('add');
+                Route::post('/store', 'TourPackageStore')->name('store');
+                Route::get('/edit/{id}', 'TourPackageEdit')->name('edit');
+                Route::post('/update', 'TourPackageUpdate')->name('update');
+                Route::get('/delete/{id}', 'TourPackageDelete')->name('delete');
             },
         );
     },

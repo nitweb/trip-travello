@@ -81,6 +81,9 @@
                                     <li class="@if (request()->routeIs('frontend.umrah.hajj')) active @endif">
                                         <a href="{{ route('frontend.umrah.hajj') }}">Umrah Hajj</a>
                                     </li>
+                                    <li class="@if (request()->routeIs('frontend.tour.package')) active @endif">
+                                        <a href="{{ route('frontend.tour.package') }}">Tour Package</a>
+                                    </li>
                                     <li class="@if (request()->routeIs('frontend.contact.us')) active @endif"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                                 </ul>
                             </nav>

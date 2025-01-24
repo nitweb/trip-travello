@@ -1,0 +1,226 @@
+@extends('frontend.master')
+
+@section('frontend_title', $tour_package->name . '| Trip Travello')
+
+@section('frontend_content')
+
+    <section class="breadcrumb-area bread-bg-2 py-0">
+        <div class="breadcrumb-wrap">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="breadcrumb-btn"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="tour-detail-area padding-bottom-90px">
+
+        <div class="single-content-box">
+
+            <div class="container">
+
+                <div class="row">
+
+                    <div class="col-lg-8">
+                        <div class="single-content-wrap padding-top-60px">
+                            <div id="description" class="page-scroll">
+                                <div class="single-content-item pb-4">
+                                    <h3 class="title font-size-26">
+                                        {{ $tour_package->name }}
+                                    </h3>
+                                    <div class="d-flex flex-wrap align-items-center pt-2">
+                                        <p class="me-2">{{ $tour_package->address }}</p>
+                                    </div>
+                                </div>
+                                <!-- end single-content-item -->
+                                <div class="section-block"></div>
+                                <div class="single-content-item py-4">
+                                    <div class="row">
+                                        <div class="col-lg-4 responsive-column">
+                                            <div class="single-tour-feature d-flex align-items-center mb-3">
+                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
+                                                    <i class="la la-clock-o"></i>
+                                                </div>
+                                                <div class="single-feature-titles">
+                                                    <h3 class="title font-size-15 font-weight-medium">
+                                                        Days
+                                                    </h3>
+                                                    <span class="font-size-13">{{ $tour_package->day }}</span>
+                                                </div>
+                                            </div>
+                                            <!-- end single-tour-feature -->
+                                        </div>
+                                        <!-- end col-lg-4 -->
+                                        <div class="col-lg-4 responsive-column">
+                                            <div class="single-tour-feature d-flex align-items-center mb-3">
+                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
+                                                    <i class="la la-users"></i>
+                                                </div>
+                                                <div class="single-feature-titles">
+                                                    <h3 class="title font-size-15 font-weight-medium">
+                                                        Group Size
+                                                    </h3>
+                                                    <span class="font-size-13">{{ $tour_package->group_size }}</span>
+                                                </div>
+                                            </div>
+                                            <!-- end single-tour-feature -->
+                                        </div>
+                                        <!-- end col-lg-4 -->
+                                        <div class="col-lg-4 responsive-column">
+                                            <div class="single-tour-feature d-flex align-items-center mb-3">
+                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
+                                                    <i class="la la-user"></i>
+                                                </div>
+                                                <div class="single-feature-titles">
+                                                    <h3 class="title font-size-15 font-weight-medium">
+                                                        Min Age
+                                                    </h3>
+                                                    <span class="font-size-13">{{ $tour_package->min_age }}</span>
+                                                </div>
+                                            </div>
+                                            <!-- end single-tour-feature -->
+                                        </div>
+                                        <!-- end col-lg-4 -->
+                                    </div>
+                                    <!-- end row -->
+                                </div>
+                                <!-- end single-content-item -->
+                                <div class="section-block"></div>
+                                <div class="single-content-item padding-top-40px padding-bottom-40px">
+                                    <h3 class="title font-size-20">Description</h3>
+                                    <p class="py-3">{!! $tour_package->description !!}</p>
+                                </div>
+                                <!-- end single-content-item -->
+                                <div class="section-block"></div>
+                            </div>
+                        </div>
+                        <!-- end single-content-wrap -->
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="sidebar single-content-sidebar mb-0">
+
+                            <div class="sidebar-widget single-content-widget">
+
+                                <div class="sidebar-widget-item">
+                                    <div class="sidebar-book-title-wrap mb-3">
+                                        <p>
+                                            <span class="text-form">Price</span><span class="text-value ms-2 me-1">৳{{ $tour_package->price }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <h3 class="title stroke-shape">Request Confirm Tour Package</h3>
+                                <p class="font-size-14 line-height-24">
+                                    Pleases share your contact information. Our team will get in touch with you shortly.
+                                </p>
+                                <div class="enquiry-forum mt-3">
+                                    <div class="form-box">
+                                        <div class="form-content">
+                                            <div class="contact-form-action">
+
+                                                <form >
+
+                                                    @csrf
+
+                                                    <input type="hidden" name="umrah_hajj_id" value="{{ $tour_package->id }}">
+
+                                                    <div class="input-box">
+                                                        <label class="label-text">Name</label>
+                                                        <div class="form-group">
+                                                            <span class="la la-user form-icon"></span>
+                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="input-box">
+                                                        <label class="label-text">Phone Number</label>
+                                                        <div class="form-group">
+                                                            <span class="la la-phone form-icon"></span>
+                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="input-box">
+                                                        <label class="label-text">Email</label>
+                                                        <div class="form-group">
+                                                            <span class="la la-envelope-o form-icon"></span>
+                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="btn-box">
+                                                        <button type="submit" class="theme-btn w-100 text-center">
+                                                            Submit
+                                                        </button>
+                                                    </div>
+
+                                                </form>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="sidebar-widget single-content-widget">
+                                <h3 class="title stroke-shape">Why Book With Us?</h3>
+                                <div class="sidebar-list">
+                                    <ul class="list-items">
+                                        <li>
+                                            <i class="la la-dollar icon-element me-2"></i>No-hassle
+                                            best price guarantee
+                                        </li>
+                                        <li>
+                                            <i class="la la-microphone icon-element me-2"></i>Customer care available 24/7
+                                        </li>
+                                        <li>
+                                            <i class="la la-thumbs-up icon-element me-2"></i>Hand-picked Tours & Activities
+                                        </li>
+                                        <li>
+                                            <i class="la la-file-text icon-element me-2"></i>Free
+                                            Travel Insureance
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- end sidebar-list -->
+                            </div>
+
+                            <div class="sidebar-widget single-content-widget">
+                                <h3 class="title stroke-shape">Get a Question?</h3>
+                                <p class="font-size-14 line-height-24">
+                                    Do not hesitate to give us a call. We are an expert team and
+                                    we are happy to talk to you.
+                                </p>
+                                <div class="sidebar-list pt-3">
+                                    <ul class="list-items">
+                                        <li>
+                                            <i class="la la-phone icon-element me-2"></i><a href="#">+ 61 23 8093 3400</a>
+                                        </li>
+                                        <li>
+                                            <i class="la la-envelope icon-element me-2"></i><a href="mailto:info@trizen.com">info@trizen.com</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- end sidebar-list -->
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+@endsection
