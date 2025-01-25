@@ -28,4 +28,14 @@ class Settings
             'Cancelled' => 'Cancelled',
         ];
     }
+
+    public static function getGlobalVisaType()
+    {
+        return [
+            'tourist' => 'Tourist Visa',
+            'student' => 'Student Visa',
+            'work_permit' => 'Work Permit Visa',
+            'medical' => 'Medical Visa',
+        ];
+    }
 }

@@ -55,13 +55,16 @@
                                             <label class="col-form-label">Visa Type</label>
                                             <select class="form-control selectric" name="visa_type">
                                                 <option value="">- SELECT TYPE -</option>
-                                                <option value="tourist" {{ $visa->visa_type == 'tourist' ? 'selected' : '' }}>Tourist</option>
-                                                <option value="student" {{ $visa->visa_type == 'student' ? 'selected' : '' }}>Student</option>
-                                                <option value="work_permit" {{ $visa->visa_type == 'work_permit' ? 'selected' : '' }}>Work Permit
-                                                </option>
-                                                <option value="medical" {{ $visa->visa_type == 'medical' ? 'selected' : '' }}>Medical</option>
+                                                @if (is_array(App\Inc\Settings::getGlobalVisaType()))
+                                                    @foreach (App\Inc\Settings::getGlobalVisaType() as $visaKey => $visaName)
+                                                        <option value="{{ $visaKey }}" {{ $visa->visa_type == $visaKey ? 'selected' : '' }}>
+                                                            {{ $visaName }}
+                                                        </option>
+                                                    @endforeach
+                                                @endif
                                             </select>
                                         </div>
+
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Maximum Stay</label>

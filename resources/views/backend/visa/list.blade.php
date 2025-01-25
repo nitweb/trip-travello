@@ -50,7 +50,17 @@
                                                         </div>
                                                     </td>
                                                     <td>{{ $item->country_name }}</td>
-                                                    <td>{{ $item->visa_type }}</td>
+                                                    <td>
+                                                        @if ($item->visa_type == 'tourist')
+                                                            Tourist Visa
+                                                        @elseif ($item->visa_type == 'student')
+                                                            Student Visa
+                                                        @elseif ($item->visa_type == 'work_permit')
+                                                            Work Permit Visa
+                                                        @elseif ($item->visa_type == 'medical')
+                                                            Medical Visa
+                                                        @endif
+                                                    </td>
                                                     <td>{{ $item->maximum_stay }}</td>
                                                     <td>{{ $item->processing_time }}</td>
                                                     <td>BDT {{ $item->processing_fee_without_transfer }}</td>

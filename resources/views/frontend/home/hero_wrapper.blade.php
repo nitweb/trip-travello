@@ -455,9 +455,8 @@
                                                 <div class="select-contain w-auto">
                                                     <select class="select-contain-select" name="country" id="country-select" required>
                                                         <option value="" selected>Select destination</option>
-                                                        @foreach ($visa_country_name as $country)
-                                                            <option value="{{ $country }}">{{ $country }}
-                                                            </option>
+                                                        @foreach (array_unique($visa_country_name) as $country)
+                                                            <option value="{{ $country }}">{{ $country }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -470,14 +469,17 @@
                                             <div class="form-group select-contain select2-container-wrapper w-auto">
                                                 <select class="select-contain-select" name="visa_type" id="visa-type-select" required>
                                                     <option value="" selected>Select type</option>
-                                                    @foreach ($visa_type as $type)
-                                                        <option value="{{ $type }}">{{ ucfirst($type) }}
-                                                        </option>
-                                                    @endforeach
+                                                    @if (is_array(App\Inc\Settings::getGlobalVisaType()))
+                                                        @foreach (App\Inc\Settings::getGlobalVisaType() as $visaKey => $visaName)
+                                                            <option value="{{ $visaKey }}" {{ old('visa_type') == $visaKey ? 'selected' : '' }}>
+                                                                {{ $visaName }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
                                                 </select>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>                                        
                                     <div class="btn-box pt-3">
                                         <button type="submit" class="theme-btn">Search Now</button>
                                     </div>
@@ -520,7 +522,8 @@
                 if (response.ok) {
                     window.location.href = url;
                 } else {
-                    document.getElementById('error-message').innerHTML = `Visa not available in ${visaType} type for ${country}. Please choose a different type.`;
+                    document.getElementById('error-message').innerHTML =
+                        `Visa not available in ${visaType == 'tourist' ? 'Tourist' : visaType == 'student' ? 'Student' : visaType == 'work_permit' ? 'Work Permit' : 'Medical'} for ${country}. Please choose a different type.`;
                 }
             })
             .catch(error => console.error('Error:', error));
