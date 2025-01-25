@@ -11,7 +11,7 @@
                     <div class="col-lg-6">
                         <div class="breadcrumb-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Tour Grid</h2>
+                                <h2 class="sec__title text-white">Tour Package</h2>
                             </div>
                         </div>
                         <!-- end breadcrumb-content -->
@@ -20,9 +20,8 @@
                     <div class="col-lg-6">
                         <div class="breadcrumb-list text-end">
                             <ul class="list-items">
-                                <li><a href="index.html">Home</a></li>
-                                <li>Tour</li>
-                                <li>Tour Grid</li>
+                                <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                <li>Tour Package</li>
                             </ul>
                         </div>
                         <!-- end breadcrumb-list -->
@@ -80,10 +79,6 @@
                                         <p>
                                             <span class="price__from">Price</span>
                                             <span class="price__num">৳{{ $item->price }}</span>
-                                        </p>
-                                        <p>
-                                            <span class="price__from">Group Size</span>
-                                            <span class="price__num">{{ $item->group_size }}</span>
                                         </p>
                                         <span class="tour-hour"><i class="la la-clock-o me-1"></i>{{ $item->day }}</span>
                                     </div>

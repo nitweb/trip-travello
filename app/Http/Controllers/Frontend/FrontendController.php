@@ -16,6 +16,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\TourPackage;
+use App\Models\TourPackageConfirmation;
 use App\Models\UmrahHajj;
 use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
@@ -352,4 +353,19 @@ class FrontendController extends Controller
 
         return view('frontend.details.tour_package_details', compact('tour_package'));
     } // End Method
+
+    public function TourPackageConfirmationStore(Request $request)
+    {
+        // dd($request->all());
+
+        $data = new TourPackageConfirmation();
+        $data->tour_package_id = $request->tour_package_id;
+        $data->user_name = $request->user_name;
+        $data->user_phone = $request->user_phone;
+        $data->user_email = $request->user_email;
+        $data->save();
+
+        return view('frontend.pages.tour_package_confirmation_note');
+    }
+
 }

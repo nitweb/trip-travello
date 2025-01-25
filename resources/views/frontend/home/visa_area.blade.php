@@ -14,7 +14,7 @@
                 <div class="card-item car-card mb-4">
                     <div class="card-img">
                         <a class="d-block">
-                            <img src="{{ asset('/frontend/images/visa_tourist.jpg') }}" class="img-fluid" alt="Tourist Visa">
+                            <img src="{{ asset('/frontend/images/visa_tourist.jpg') }}" class="img-fluid" alt="Tourist Visa" style="height: 200px;">
                         </a>
                     </div>
                     <div class="card-body">
@@ -27,7 +27,7 @@
                 <div class="card-item car-card mb-4">
                     <div class="card-img">
                         <a class="d-block">
-                            <img src="{{ asset('/frontend/images/visa_student.jpeg') }}" class="img-fluid" alt="Student Visa">
+                            <img src="{{ asset('/frontend/images/visa_student.jpeg') }}" class="img-fluid" alt="Student Visa" style="height: 200px;">
                         </a>
                     </div>
                     <div class="card-body">
@@ -40,7 +40,7 @@
                 <div class="card-item car-card mb-4">
                     <div class="card-img">
                         <a class="d-block">
-                            <img src="{{ asset('/frontend/images/visa_work.jpg') }}" class="img-fluid" alt="Work Visa">
+                            <img src="{{ asset('/frontend/images/visa_work.jpg') }}" class="img-fluid" alt="Work Visa" style="height: 200px;">
                         </a>
                     </div>
                     <div class="card-body">
@@ -53,7 +53,7 @@
                 <div class="card-item car-card mb-4">
                     <div class="card-img">
                         <a class="d-block">
-                            <img src="{{ asset('/frontend/images/visa_medical.jpg') }}" class="img-fluid" alt="Medical Visa">
+                            <img src="{{ asset('/frontend/images/visa_medical.jpg') }}" class="img-fluid" alt="Medical Visa" style="height: 200px;">
                         </a>
                     </div>
                     <div class="card-body">

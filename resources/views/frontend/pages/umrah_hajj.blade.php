@@ -101,7 +101,7 @@
                                             <div class="single-content-item" style="{{ $umrah_hajj != null && empty($umrah_hajj->document_upload) ? 'display: none' : '' }}">
                                                 <div class="row">
                                                     <div class="col-lg-8">
-                                                        <a href="{{ asset($umrah_hajj != null ? $umrah_hajj->document_upload : '#!') }}" class="theme-btn w-100 text-center" target="_blank">
+                                                        <a href="{{ asset($umrah_hajj != null ? $umrah_hajj->document_upload : '#!') }}" class="theme-btn w-100 text-center" download="">
                                                             Download Document
                                                         </a>
                                                     </div>
@@ -122,13 +122,13 @@
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Processing Fee (without airport transfer)
                                                 </h3>
-                                                <span class="font-size-13">৳{{ $umrah_hajj != null ? $umrah_hajj->processing_fee_without_transfer : '' }}</span>
+                                                <span class="font-size-13">{{ $umrah_hajj != null ? $umrah_hajj->processing_fee_without_transfer : '' }}</span>
                                             </div>
                                             <div class="single-feature-titles mb-3">
                                                 <h3 class="title font-size-15 font-weight-medium">
                                                     Processing Fee (with airport transfer)
                                                 </h3>
-                                                <span class="font-size-13">৳{{ $umrah_hajj != null ? $umrah_hajj->processing_fee_with_transfer : '' }}</span>
+                                                <span class="font-size-13">{{ $umrah_hajj != null ? $umrah_hajj->processing_fee_with_transfer : '' }}</span>
                                             </div>
                                         </div>
 
@@ -177,7 +177,7 @@
                                                         <label class="label-text">Name</label>
                                                         <div class="form-group">
                                                             <span class="la la-user form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" />
+                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -185,7 +185,7 @@
                                                         <label class="label-text">Phone Number</label>
                                                         <div class="form-group">
                                                             <span class="la la-phone form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" />
+                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -193,7 +193,7 @@
                                                         <label class="label-text">Email</label>
                                                         <div class="form-group">
                                                             <span class="la la-envelope-o form-icon"></span>
-                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" />
+                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -214,8 +214,7 @@
                             <div class="sidebar-widget single-content-widget">
                                 <h3 class="title stroke-shape">Get a Question?</h3>
                                 <p class="font-size-14 line-height-24">
-                                    You can visit our Experience Center for a free Visa consultation with our travel experts
-                                    and get started on your application.
+                                    Do not hesitate to give us a call. We are an expert team and we are happy to talk to you.
                                 </p>
                                 <div class="sidebar-list pt-3">
                                     <ul class="list-items">

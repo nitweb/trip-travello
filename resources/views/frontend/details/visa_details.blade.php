@@ -214,8 +214,7 @@
                             <div class="sidebar-widget single-content-widget">
                                 <h3 class="title stroke-shape">Get a Question?</h3>
                                 <p class="font-size-14 line-height-24">
-                                    You can visit our Experience Center for a free Visa consultation with our travel experts
-                                    and get started on your application.
+                                    Do not hesitate to give us a call. We are an expert team and we are happy to talk to you.
                                 </p>
                                 <div class="sidebar-list pt-3">
                                     <ul class="list-items">

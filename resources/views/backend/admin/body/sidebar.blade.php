@@ -94,7 +94,7 @@
                 </a>
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ route('admin.tour.package.list') }}">Tour Package List</a></li>
-                    {{-- <li><a class="nav-link" href="{{ route('admin.umrah.hajj.confirmation.list') }}">Umrah Hajj Confirmation List</a></li> --}}
+                    <li><a class="nav-link" href="{{ route('admin.tour.package.confirmation.list') }}">Tour Package Confirmation List</a></li>
                 </ul>
             </li>
 

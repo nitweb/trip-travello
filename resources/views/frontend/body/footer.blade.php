@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 <section class="footer-area section-bg padding-top-100px padding-bottom-30px">
 
     <div class="container">
@@ -12,9 +14,9 @@
                         Morbi convallis bibendum urna ut viverra. Maecenas consequat
                     </p> --}}
                     <ul class="list-items pt-3">
-                        <li><span class="la la-map-marker-alt"></span> 586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)</li>
-                        <li><span class="la la-mobile"></span> <a href="tel:+8801731955666">01731-955666</a></li>
-                        <li><span class="la la-envelope"></span> <a href="mailto:info@triptravello.com">info@triptravello.com</a></li>
+                        <li><i class="fa-solid fa-location-dot"></i> 586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)</li>
+                        <li><i class="fa-solid fa-phone-volume"></i> <a href="tel:+8801731955666">01731-955666</a></li>
+                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@triptravello.com">info@triptravello.com</a></li>
                     </ul>
                 </div>
             </div>

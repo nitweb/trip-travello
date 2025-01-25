@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Backend;
 
 use App\Http\Controllers\Controller;
 use App\Models\TourPackage;
+use App\Models\TourPackageConfirmation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
+use Illuminate\Support\Str;
 
 class TourPackageController extends Controller
 {
@@ -69,7 +71,7 @@ class TourPackageController extends Controller
         try {
             $data = new TourPackage();
             $data->name = $request->name;
-            $data->slug = strtolower(str_replace(' ', '-', $request->name));
+            $data->slug = Str::slug($request->name);
             $data->address = $request->address;
             $data->day = $request->day;
             $data->group_size = $request->group_size;
@@ -161,7 +163,7 @@ class TourPackageController extends Controller
                 abort(404);
             }
             $data->name = $request->name;
-            $data->slug = strtolower(str_replace(' ', '-', $request->name));
+            $data->slug = Str::slug($request->name);
             $data->address = $request->address;
             $data->day = $request->day;
             $data->group_size = $request->group_size;
@@ -223,4 +225,79 @@ class TourPackageController extends Controller
             return redirect()->back()->with('error', 'Something Went Wrong!');
         }
     } // End Method
+
+    public function TourPackageConfirmationList()
+    {
+        $title = 'Tour Package Confirmation List';
+
+        $tour_package_confirmations = TourPackageConfirmation::latest()->get();
+
+        return view('backend.tour_package.tour_package_confirmation', compact('title', 'tour_package_confirmations'));
+    } // End Method
+
+    public function TourPackageConfirmationStatusUpdate(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'id' => 'required', // Ensure the id exists in the visas table
+                'status' => 'required|in:Pending,Confirmed,Cancelled',
+            ],
+            [
+                'id.required' => 'ID is required.',
+                'status.required' => 'Status is required.',
+                'status.in' => 'Invalid status value.',
+            ],
+        );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        try {
+            DB::beginTransaction();
+
+            $data = TourPackageConfirmation::findOrFail($request->id);
+            $data->status = $request->status;
+            $data->save();
+
+            DB::commit();
+
+            return redirect()->route('admin.tour.package.confirmation.list')->with('success', 'Tour Package Confirmation Status Updated Successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error occurred while updating tour package confirmation status: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Something went wrong!');
+        }
+    }
+
+    public function TourPackageConfirmationDelete($id)
+    {
+        DB::beginTransaction();
+
+        try {
+            $data = TourPackageConfirmation::findOrFail($id);
+            $data->delete();
+
+            DB::commit();
+
+            return redirect()->route('admin.tour.package.confirmation.list')->with('success', 'Tour Package Confirmation Deleted Successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Log::error('Error occurred while deleting tour package confirmation: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Something Went Wrong!');
+        }
+    } // End Method
+
+    public function TourPackageConfirmationDeleteSelected(Request $request)
+    {
+        $ids = $request->ids;
+        if (!empty($ids)) {
+            TourPackageConfirmation::whereIn('id', $ids)->delete();
+            return redirect()->back()->with('success', 'Selected tour package confirmations have been deleted successfully');
+        }
+        return redirect()->back()->with('error', 'No tour package confirmations selected for deletion');
+    }
 }

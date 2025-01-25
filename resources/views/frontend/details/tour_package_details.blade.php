@@ -124,17 +124,17 @@
                                         <div class="form-content">
                                             <div class="contact-form-action">
 
-                                                <form >
+                                                <form method="post" action="{{ route('frontend.tour.package.confirmation.store') }}">
 
                                                     @csrf
 
-                                                    <input type="hidden" name="umrah_hajj_id" value="{{ $tour_package->id }}">
+                                                    <input type="hidden" name="tour_package_id" value="{{ $tour_package->id }}">
 
                                                     <div class="input-box">
                                                         <label class="label-text">Name</label>
                                                         <div class="form-group">
                                                             <span class="la la-user form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" />
+                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -142,7 +142,7 @@
                                                         <label class="label-text">Phone Number</label>
                                                         <div class="form-group">
                                                             <span class="la la-phone form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" />
+                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -150,7 +150,7 @@
                                                         <label class="label-text">Email</label>
                                                         <div class="form-group">
                                                             <span class="la la-envelope-o form-icon"></span>
-                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" />
+                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" required />
                                                         </div>
                                                     </div>
 
@@ -195,20 +195,24 @@
                             <div class="sidebar-widget single-content-widget">
                                 <h3 class="title stroke-shape">Get a Question?</h3>
                                 <p class="font-size-14 line-height-24">
-                                    Do not hesitate to give us a call. We are an expert team and
-                                    we are happy to talk to you.
+                                    Do not hesitate to give us a call. We are an expert team and we are happy to talk to you.
                                 </p>
                                 <div class="sidebar-list pt-3">
                                     <ul class="list-items">
                                         <li>
-                                            <i class="la la-phone icon-element me-2"></i><a href="#">+ 61 23 8093 3400</a>
+                                            <i class="la la-map-marker icon-element me-2"></i>
+                                            <a>586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. (Beside Metrorail No. 318 Pillar)</a>
                                         </li>
                                         <li>
-                                            <i class="la la-envelope icon-element me-2"></i><a href="mailto:info@trizen.com">info@trizen.com</a>
+                                            <i class="la la-phone icon-element me-2"></i>
+                                            <a href="tel:+8801731955666">01731-955666</a>
+                                        </li>
+                                        <li>
+                                            <i class="la la-envelope icon-element me-2"></i>
+                                            <a href="mailto:info@triptravello.com">info@triptravello.com</a>
                                         </li>
                                     </ul>
                                 </div>
-                                <!-- end sidebar-list -->
                             </div>
 
                         </div>

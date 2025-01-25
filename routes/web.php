@@ -90,6 +90,7 @@ Route::group(
                 //Tour Package
                 Route::get('/tour-package', 'TourPackage')->name('tour.package');
                 Route::get('/tour-package-details/{slug}', 'TourPackageDetails')->name('tour.package.details');
+                Route::post('/tour-package/confirmation/store', 'TourPackageConfirmationStore')->name('tour.package.confirmation.store');
             },
         );
 
@@ -498,6 +499,11 @@ Route::group(
                 Route::get('/edit/{id}', 'TourPackageEdit')->name('edit');
                 Route::post('/update', 'TourPackageUpdate')->name('update');
                 Route::get('/delete/{id}', 'TourPackageDelete')->name('delete');
+
+                Route::get('/confirmation/list', 'TourPackageConfirmationList')->name('confirmation.list');
+                Route::post('/confirmation/status/update', 'TourPackageConfirmationStatusUpdate')->name('confirmation.status.update');
+                Route::get('/confirmation/delete/{id}', 'TourPackageConfirmationDelete')->name('confirmation.delete');
+                Route::post('/confirmation/delete-selected', 'TourPackageConfirmationDeleteSelected')->name('confirmation.deleteSelected');
             },
         );
     },
