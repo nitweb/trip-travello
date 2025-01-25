@@ -86,7 +86,7 @@
     </section>
 
     {{-- ############### About Area ############### --}}
-    <section class="about-area padding-bottom-90px overflow-hidden">
+    <section class="about-area overflow-hidden">
         <div class="container">
             <div class="row">
 
@@ -108,7 +108,7 @@
     </section>
 
     {{-- ############### Our Team ############### --}}
-    <section class="info-area padding-top-100px padding-bottom-60px text-center">
+    <section class="info-area padding-top-50px padding-bottom-60px text-center">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">

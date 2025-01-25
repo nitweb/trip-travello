@@ -177,7 +177,7 @@
                                                         <label class="label-text">Name</label>
                                                         <div class="form-group">
                                                             <span class="la la-user form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" />
+                                                            <input class="form-control" type="text" name="user_name" placeholder="Enter your name" value="{{ auth()->check() ? auth()->user()->name : '' }}" required/>
                                                         </div>
                                                     </div>
 
@@ -185,7 +185,7 @@
                                                         <label class="label-text">Phone Number</label>
                                                         <div class="form-group">
                                                             <span class="la la-phone form-icon"></span>
-                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" />
+                                                            <input class="form-control" type="text" name="user_phone" placeholder="Enter your phone number" value="{{ auth()->check() ? auth()->user()->phone : '' }}" required/>
                                                         </div>
                                                     </div>
 
@@ -193,7 +193,7 @@
                                                         <label class="label-text">Email</label>
                                                         <div class="form-group">
                                                             <span class="la la-envelope-o form-icon"></span>
-                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" />
+                                                            <input class="form-control" type="email" name="user_email" placeholder="Enter your email" value="{{ auth()->check() ? auth()->user()->email : '' }}" required/>
                                                         </div>
                                                     </div>
 
