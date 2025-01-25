@@ -67,7 +67,7 @@
                                                     <td>BDT {{ $item->processing_fee_with_transfer }}</td>
                                                     <td>
                                                         @if ($item->document_upload)
-                                                            <a href="{{ asset($item->document_upload) }}" target="_blank" class="btn btn-outline-primary">Download</a>
+                                                            <a href="{{ asset($item->document_upload) }}" class="btn btn-outline-primary" download="">Download</a>
                                                         @else
                                                             <span class="badge badge-danger">No Document</span>
                                                         @endif
