@@ -107,47 +107,4 @@
         </div>
     </section>
 
-    {{-- ############### Our Team ############### --}}
-    <section class="info-area padding-top-50px padding-bottom-60px text-center">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-heading">
-                        <h2 class="sec__title">Our Dedicated Team</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row padding-top-100px">
-                @foreach ($our_team as $item)
-                    <div class="col-lg-4 responsive-column">
-                        <div class="card-item team-card">
-                            <div class="card-img">
-                                <img src="{{ asset($item->team_image) }}" alt="team-img" />
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">{{ $item->name }}</h3>
-                                <p class="card-meta">{{ $item->designation }}</p>
-                                <ul class="social-profile padding-top-20px pb-2">
-                                    <li>
-                                        <a href="#!"><i class="lab la-facebook-f"></i></a>
-                                    </li>
-                                    <li>
-                                        <a href="#!"><i class="lab la-twitter"></i></a>
-                                    </li>
-                                    <li>
-                                        <a href="#!"><i class="lab la-instagram"></i></a>
-                                    </li>
-                                    <li>
-                                        <a href="#!"><i class="lab la-linkedin-in"></i></a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-
-            </div>
-        </div>
-    </section>
-
 @endsection

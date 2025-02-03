@@ -1,87 +1,82 @@
 @extends('frontend.master')
 
-@section('frontend_title', 'Our Services | Mohammad A Zaman - Chartered Accountants')
+@section('frontend_title', 'Our Team | Trip Travello')
 
 @section('frontend_content')
 
-    <!-- Header Start -->
-    <div class="container-fluid bg-breadcrumb" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url({{ asset('frontend/img/cover_team.jpg') }});">
-        <div class="container text-center py-5" style="max-width: 900px;">
-            <h1 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Team</h1>
-            <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
-                <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}">Home</a></li>
-                <li class="breadcrumb-item active text-custom-color">Team</li>
-            </ol>
+    {{-- ############### Breadcrumb Area ############### --}}
+    <section class="breadcrumb-area bread-bg-5">
+        <div class="breadcrumb-wrap">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="breadcrumb-content">
+                            <div class="section-heading">
+                                <h2 class="sec__title text-white">Our Team</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="breadcrumb-list text-end">
+                            <ul class="list-items">
+                                <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                <li>Our Team</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-    <!-- Header End -->
+        <div class="bread-svg-box">
+            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
+            </svg>
+        </div>
+        <!-- end bread-svg -->
+    </section>
 
-    <!-- Team Start -->
-    <div class="container-fluid team">
-        <div class="container py-3 mb-3">
-            <div class="row g-4 justify-content-center">
-
-                <div class="row g-4 justify-content-center">
-                    <div class="col-md-12">
-                        <div class="section-title text-center">
-                            <div class="sub-style">
-                                <h4 class="sub-title px-3 mb-2">Top Level Team</h4>
+    {{-- ############### Our Team ############### --}}
+    <section class="info-area padding-top-50px padding-bottom-60px text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-heading">
+                        <h2 class="sec__title">Our Dedicated Team</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row padding-top-100px">
+                @foreach ($team as $item)
+                    <div class="col-lg-4 responsive-column">
+                        <div class="card-item team-card">
+                            <div class="card-img">
+                                <img src="{{ asset($item->team_image) }}" alt="team-img" />
+                            </div>
+                            <div class="card-body">
+                                <h3 class="card-title">{{ $item->name }}</h3>
+                                <p class="card-meta">{{ $item->designation }}</p>
+                                <ul class="social-profile padding-top-20px pb-2">
+                                    <li>
+                                        <a href="#!"><i class="lab la-facebook-f"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-twitter"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-instagram"></i></a>
+                                    </li>
+                                    <li>
+                                        <a href="#!"><i class="lab la-linkedin-in"></i></a>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                    @if (count($top_level_team) > 0)
-                        @foreach ($top_level_team as $item)
-                            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
-                                <div class="team-item rounded">
-                                    <div class="team-img rounded-top h-100">
-                                        <img src="{{ asset($item->team_image) }}" class="img-fluid rounded-top w-100" style="height: 280px" alt="{{ $item->name }}">
-                                    </div>
-                                    <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
-                                        <h5>{{ $item->name }}</h5>
-                                        <p class="mb-0">{{ $item->designation }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    @else
-                        <div class="col-md-12 text-center">
-                            <p class="text-danger">No item found!</p>
-                        </div>
-                    @endif
-                </div>
-
-                <div class="row g-4 justify-content-center mt-5">
-                    <div class="col-md-12">
-                        <div class="section-title text-center">
-                            <div class="sub-style">
-                                <h4 class="sub-title px-3 mb-2">Student Level Team</h4>
-                            </div>
-                        </div>
-                    </div>
-                    @if (count($student_level_team) > 0)
-                        @foreach ($student_level_team as $item)
-                            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.2s">
-                                <div class="team-item rounded">
-                                    <div class="team-img rounded-top h-100">
-                                        <img src="{{ asset($item->team_image) }}" class="img-fluid rounded-top w-100" style="height: 280px" alt="{{ $item->name }}">
-                                    </div>
-                                    <div class="team-content text-center border border-primary border-top-0 rounded-bottom p-4">
-                                        <h5>{{ $item->name }}</h5>
-                                        <p class="mb-0">{{ $item->designation }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    @else
-                        <div class="col-md-12 text-center">
-                            <p class="text-danger">No item found!</p>
-                        </div>
-                    @endif
-                </div>
+                @endforeach
 
             </div>
         </div>
-    </div>
-    <!-- Team End -->
+    </section>
+
 
 @endsection

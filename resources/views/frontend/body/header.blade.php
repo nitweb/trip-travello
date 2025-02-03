@@ -65,11 +65,17 @@
                         <div class="main-menu-content">
                             <nav>
                                 <ul>
-                                    <li class="@if (request()->routeIs('frontend.index')) active @endif"><a href="{{ route('frontend.index') }}">Home</a></li>
-                                    <li class="@if (request()->routeIs('frontend.about.us')) active @endif"><a href="{{ route('frontend.about.us') }}">About Us</a></li>
-                                    <li class="@if (request()->routeIs('frontend.flight')) active @endif"><a href="{{ route('frontend.flight') }}">Flight</a></li>
-                                    <li class="@if (request()->routeIs('frontend.hotel')) active @endif"><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
-                                    <li class="@if (request()->routeIs('frontend.visa')) active @endif">
+                                    <li class="{{ request()->routeIs('frontend.index') ? 'active' : '' }}"><a href="{{ route('frontend.index') }}">Home</a></li>
+                                    <li class="{{ request()->routeIs('frontend.about.us') || request()->routeIs('frontend.team.list') ? 'active' : '' }}">
+                                        <a href="{{ route('frontend.about.us') }}">About Us</a>
+                                        <ul class="dropdown-menu-item">
+                                            <li><a href="{{ route('frontend.about.us') }}">About Us</a></li>
+                                            <li><a href="{{ route('frontend.team.list') }}">Our Team</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="{{ request()->routeIs('frontend.flight') ? 'active' : '' }}"><a href="{{ route('frontend.flight') }}">Flight</a></li>
+                                    <li class="{{ request()->routeIs('frontend.hotel') ? 'active' : '' }}"><a href="{{ route('frontend.hotel') }}">Hotel</a></li>
+                                    <li class="{{ request()->routeIs('frontend.visa') ? 'active' : '' }}">
                                         <a href="{{ route('frontend.visa') }}">Visa</a>
                                         <ul class="dropdown-menu-item">
                                             <li><a href="{{ route('frontend.visa') }}">Tourist Visa</a></li>
@@ -78,13 +84,13 @@
                                             <li><a href="{{ route('frontend.visa') }}">Medical Visa</a></li>
                                         </ul>
                                     </li>
-                                    <li class="@if (request()->routeIs('frontend.umrah.hajj')) active @endif">
+                                    <li class="{{ request()->routeIs('frontend.umrah.hajj') ? 'active' : '' }}">
                                         <a href="{{ route('frontend.umrah.hajj') }}">Umrah Hajj</a>
                                     </li>
-                                    <li class="@if (request()->routeIs('frontend.tour.package')) active @endif">
+                                    <li class="{{ request()->routeIs('frontend.tour.package') ? 'active' : '' }}">
                                         <a href="{{ route('frontend.tour.package') }}">Tour Package</a>
                                     </li>
-                                    <li class="@if (request()->routeIs('frontend.contact.us')) active @endif"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
+                                    <li class="{{ request()->routeIs('frontend.contact.us') ? 'active' : '' }}"><a href="{{ route('frontend.contact.us') }}">Contact Us</a></li>
                                 </ul>
                             </nav>
                         </div>

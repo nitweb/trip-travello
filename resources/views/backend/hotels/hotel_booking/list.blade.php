@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title . ' | Trip Travello')
+@section('admin_title', $title )
 
 @section('admin_content')
 

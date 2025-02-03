@@ -15,6 +15,7 @@ use App\Models\OurTeam;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
+use App\Models\SuccessStory;
 use App\Models\TourPackage;
 use App\Models\TourPackageConfirmation;
 use App\Models\UmrahHajj;
@@ -23,6 +24,7 @@ use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaConfirmation;
 use App\Models\WhoWeAre;
+use GrahamCampbell\ResultType\Success;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -62,7 +64,9 @@ class FrontendController extends Controller
         //     abort(500, 'Error fetching data from API');
         // }
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity'));
+        $our_team = OurTeam::where('status', 'active')->where('type', 'top_level')->oldest()->get();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team'));
     } // End Method
 
     public function ServiceList()
@@ -367,5 +371,4 @@ class FrontendController extends Controller
 
         return view('frontend.pages.tour_package_confirmation_note');
     }
-
 }

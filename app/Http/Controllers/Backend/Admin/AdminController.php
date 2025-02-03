@@ -6,10 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\Blog;
 use App\Models\Contact;
+use App\Models\FlightBooking;
+use App\Models\Hotel;
+use App\Models\HotelBooking;
 use App\Models\OurTeam;
 use App\Models\Service;
 use App\Models\Slider;
+use App\Models\TourPackageConfirmation;
+use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
+use App\Models\VisaConfirmation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -31,13 +37,20 @@ class AdminController extends Controller
 
         $our_team = OurTeam::where('status', 'active')->latest()->get();
 
-        $service = Service::where('status', 'active')->latest()->get();
+        $flight_bookings = FlightBooking::all();
 
-        $blog = Blog::where('status', 'active')->latest()->get();
+        $hotel_bookings = HotelBooking::with(['hotel', 'room'])->get();
+
+        $visa_confirmations = VisaConfirmation::all();
 
         $contact_message = Contact::latest()->get();
 
-        return view('backend.admin.index', compact('slider', 'about_us', 'chairman_message', 'our_team', 'service', 'blog', 'contact_message'));
+        $umrah_hajj_confirmations = UmrahHajjConfirmation::all();
+
+        $tour_package_confirmations = TourPackageConfirmation::all();
+        
+
+        return view('backend.admin.index', compact('slider', 'about_us', 'chairman_message', 'our_team', 'flight_bookings', 'hotel_bookings', 'contact_message', 'visa_confirmations', 'umrah_hajj_confirmations', 'tour_package_confirmations'));
     } // End Method
 
     public function AdminLogout(Request $request)
