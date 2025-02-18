@@ -12,6 +12,7 @@ use App\Models\Hotel;
 use App\Models\HotelBooking;
 use App\Models\HotelRoom;
 use App\Models\OurTeam;
+use App\Models\PopUpImage;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
@@ -66,7 +67,9 @@ class FrontendController extends Controller
 
         $our_team = OurTeam::where('status', 'active')->where('type', 'top_level')->oldest()->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team'));
+        $popup_image = PopUpImage::where('status', 'active')->first();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'popup_image'));
     } // End Method
 
     public function ServiceList()

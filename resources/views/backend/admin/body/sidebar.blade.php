@@ -125,8 +125,8 @@
                     <span>Settings</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.setting.edit', siteSetting()->id) }}">Site
-                            Setting</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.setting.edit', siteSetting()->id) }}">Site Setting</a></li>
+                    <li><a class="nav-link" href="{{ route('admin.popup_image.list') }}">Popup Image</a></li>
                     <li><a class="nav-link" href="{{ route('admin.setting.font-awesome') }}">FontAwesome List</a></li>
                 </ul>
             </li>

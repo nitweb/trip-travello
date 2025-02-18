@@ -284,6 +284,29 @@
         })();
     </script>
 
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (!localStorage.getItem('popState')) {
+                $('#imagePopup').modal('show');
+                localStorage.setItem('popState', 'shown');
+            }
+        });
+    </script>
+
+    <!-- Image Popup Modal -->
+    <div class="modal fade" id="imagePopup" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-body position-relative">
+                    <button type="button" class="btn-close close custom_pop_image" data-bs-dismiss="modal" aria-label="Close">
+                        {{-- <span aria-hidden="true" class="la la-close"></span> --}}
+                    </button>
+                    <img src="{{ asset($popup_image->popup_image) }}" class="img-fluid w-100" alt="Popup Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 
 </html>

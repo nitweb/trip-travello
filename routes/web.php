@@ -12,6 +12,7 @@ use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\HotelRoomController;
 use App\Http\Controllers\Backend\JobApplyController;
 use App\Http\Controllers\Backend\OurTeamController;
+use App\Http\Controllers\Backend\PopUpImageController;
 use App\Http\Controllers\Backend\ServiceCategoryController;
 use App\Http\Controllers\Backend\ServiceController;
 use App\Http\Controllers\Backend\ServiceSubCategoryController;
@@ -504,6 +505,20 @@ Route::group(
                 Route::post('/confirmation/status/update', 'TourPackageConfirmationStatusUpdate')->name('confirmation.status.update');
                 Route::get('/confirmation/delete/{id}', 'TourPackageConfirmationDelete')->name('confirmation.delete');
                 Route::post('/confirmation/delete-selected', 'TourPackageConfirmationDeleteSelected')->name('confirmation.deleteSelected');
+            },
+        );
+
+        // Popup Image All Routes
+        Route::group(
+            [
+                'prefix' => 'popup_image',
+                'controller' => PopUpImageController::class,
+                'as' => 'popup_image.',
+            ],
+            function () {
+                Route::get('/list', 'PopUpImageList')->name('list');
+                Route::get('/edit/{id}', 'PopUpImageEdit')->name('edit');
+                Route::post('/update', 'PopUpImageUpdate')->name('update');
             },
         );
     },
