@@ -16,12 +16,12 @@
                     <div class="col-lg-12">
                         <div class="breadcrumb-btn">
                             <div class="btn-box">
-                                <a class="theme-btn" data-fancybox="video" data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
+                                {{-- <a class="theme-btn" data-fancybox="video" data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
                                     <i class="la la-video-camera me-2"></i>Video
                                 </a>
                                 <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}" data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
                                     <i class="la la-photo me-2"></i>More Photos
-                                </a>
+                                </a> --}}
                             </div>
                             <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}" data-caption="Showing image - 02" data-speed="700"></a>
                             <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}" data-caption="Showing image - 03" data-speed="700"></a>

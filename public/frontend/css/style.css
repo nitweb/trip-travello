@@ -5700,7 +5700,7 @@ body {
   -ms-transition: all 0.3s;
   -o-transition: all 0.3s;
   transition: all 0.3s;
-  height: 300px;
+  height: 250px;
 }
 
 .card-item .card-img .badge {
