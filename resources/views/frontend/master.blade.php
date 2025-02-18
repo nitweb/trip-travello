@@ -284,6 +284,10 @@
         })();
     </script>
 
+    @php
+        $popup_image = App\Models\PopupImage::first();
+    @endphp
+
     <script type="text/javascript">
         $(document).ready(function() {
             if (!localStorage.getItem('popState')) {

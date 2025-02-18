@@ -67,9 +67,7 @@ class FrontendController extends Controller
 
         $our_team = OurTeam::where('status', 'active')->where('type', 'top_level')->oldest()->get();
 
-        $popup_image = PopUpImage::where('status', 'active')->first();
-
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'popup_image'));
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team'));
     } // End Method
 
     public function ServiceList()
