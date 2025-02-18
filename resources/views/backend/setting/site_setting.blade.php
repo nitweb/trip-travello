@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -26,6 +26,7 @@
                             <div class="card-body">
 
                                 @include('widgets.errors')
+                                @include('widgets.success')
 
                                 <form id="form" action="{{ route('admin.setting.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 
@@ -65,7 +66,7 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
                                             <label class="col-form-label">Footer Text</label>
-                                            <input type="text" class="form-control @error('footer_text') is-invalid @enderror" name="footer_text" value="{{ $site_setting->footer_text }}" data-parsley-required-message="Site Footer Text is required*" required>
+                                            <textarea class="form-control @error('footer_text') is-invalid @enderror" name="footer_text" data-parsley-required-message="Site Footer Text is required*" required>{{ $site_setting->footer_text }}</textarea>
                                         </div>
                                     </div>
 

@@ -8,16 +8,11 @@
             <div class="col-lg-3 responsive-column">
                 <div class="footer-item">
                     <div class="footer-logo">
-                        <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset('/frontend/images/logo.png') }}" width="150" alt="logo" /></a>
+                        <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset(siteSetting()->footer_logo) }}" width="150" alt="logo" /></a>
                     </div>
-                    {{-- <p class="footer__desc">
-                        Morbi convallis bibendum urna ut viverra. Maecenas consequat
-                    </p> --}}
-                    <ul class="list-items pt-3">
-                        <li><i class="fa-solid fa-location-dot"></i> 586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)</li>
-                        <li><i class="fa-solid fa-phone-volume"></i> <a href="tel:+8801731955666">01731-955666</a></li>
-                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@triptravello.com">info@triptravello.com</a></li>
-                    </ul>
+                    <div class="footer__desc mt-3" style="text-align: justify;">
+                        {{ siteSetting()->footer_text }}
+                    </div>
                 </div>
             </div>
 
@@ -56,27 +51,13 @@
             <div class="col-lg-3 responsive-column">
                 <div class="footer-item">
                     <h4 class="title curve-shape pb-3 margin-bottom-20px" data-text="curvs">
-                        Subscribe now
+                        Contact Information
                     </h4>
-                    <p class="footer__desc pb-3">
-                        Subscribe for latest updates & promotions
-                    </p>
-                    <div class="contact-form-action">
-                        <form action="#">
-                            <div class="input-box">
-                                <label class="label-text">Enter email address</label>
-                                <div class="form-group mb-0">
-                                    <span class="la la-envelope form-icon"></span>
-                                    <input class="form-control" type="email" name="email" placeholder="Email address" />
-                                    <button class="theme-btn theme-btn-small submit-btn" type="submit">
-                                        Go
-                                    </button>
-                                    <span class="font-size-14 pt-1"><i class="la la-lock me-1"></i>Your information is safe
-                                        with us.</span>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                    <ul class="list-items">
+                        <li><i class="fa-solid fa-location-dot"></i> 586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)</li>
+                        <li><i class="fa-solid fa-phone-volume"></i> <a href="tel:+8801731955666">+8801731-955666</a></li>
+                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:info@triptravello.com">info@triptravello.com</a></li>
+                    </ul>
                 </div>
             </div>
 
@@ -87,9 +68,8 @@
             <div class="col-lg-8">
                 <div class="term-box footer-item">
                     <ul class="list-items list--items d-flex align-items-center">
-                        <li><a>Terms & Conditions</a></li>
-                        <li><a>Privacy Policy</a></li>
-                        <li><a>Help Center</a></li>
+                        <li><a href="{{ route('frontend.terms.conditions') }}">Terms & Conditions</a></li>
+                        <li><a href="{{ route('frontend.privacy.policy') }}">Privacy Policy</a></li>
                     </ul>
                 </div>
             </div>
@@ -98,16 +78,16 @@
                 <div class="footer-social-box text-end">
                     <ul class="social-profile">
                         <li>
-                            <a href="https://www.facebook.com/triptravello1/" target="_blank"><i class="lab la-facebook-f"></i></a>
+                            <a href="{{ siteSetting()->facebook }}" target="_blank;"><i class="fa-brands fa-facebook-f"></i></a>
                         </li>
                         <li>
-                            <a><i class="lab la-twitter"></i></a>
+                            <a href="{{ siteSetting()->youtube }}" target="_blank;"><i class="fa-brands fa-youtube"></i></a>
                         </li>
                         <li>
-                            <a><i class="lab la-instagram"></i></a>
+                            <a href="{{ siteSetting()->linkedin }}" target="_blank;"><i class="fa-brands fa-tiktok"></i></a>
                         </li>
                         <li>
-                            <a><i class="lab la-linkedin-in"></i></a>
+                            <a href="{{ siteSetting()->instagram }}" target="_blank;"><i class="fa-brands fa-instagram"></i></a>
                         </li>
                     </ul>
                 </div>
