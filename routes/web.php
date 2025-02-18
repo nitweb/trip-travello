@@ -33,6 +33,7 @@ use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\Frontend\VisaSearchController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // ############################## Routes for frontend ##############################
@@ -563,3 +564,10 @@ Route::get('/countries', [CountryController::class, 'index']);
 Route::post('/countries/search', [CountryController::class, 'search'])->name('countries.search');
 
 require __DIR__ . '/auth.php';
+
+Route::get('admin/login', function () {
+    if (Auth::check()) {
+        return redirect('admin/dashboard');
+    }
+    return view('auth.login'); // Adjust the view name based on your setup
+})->name('login');
