@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -76,7 +76,7 @@
                                                                     <i class="fas fa-eye"></i> Status
                                                                 </a>
 
-                                                                <a href="{{ route('admin.contact.delete', $item->id) }}" class="btn btn-outline-danger">
+                                                                <a href="{{ route('admin.visa.confirmation.delete', $item->id) }}" class="btn btn-outline-danger">
                                                                     <i class="fas fa-trash"></i> Delete
                                                                 </a>
 
