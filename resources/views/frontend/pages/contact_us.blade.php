@@ -74,10 +74,10 @@
 
                                     <div class="col-lg-6 responsive-column">
                                         <div class="input-box">
-                                            <label class="label-text">Your Email</label>
+                                            <label class="label-text">Your Email (Optional)</label>
                                             <div class="form-group">
                                                 <span class="la la-envelope-o form-icon"></span>
-                                                <input class="form-control" type="email" name="email" value="{{ old('email') }}" placeholder="Email address" required />
+                                                <input class="form-control" type="email" name="email" value="{{ old('email') }}" placeholder="Email address" />
                                             </div>
                                         </div>
                                     </div>

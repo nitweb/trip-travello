@@ -28,14 +28,11 @@ class ContactController extends Controller
             $request->all(),
             [
                 'name' => 'max:100',
-                'email' => 'email|max:100',
                 'phone' => 'max:20',
                 'subject' => 'max:200',
             ],
             [
                 'name.max' => 'Name is too long',
-                'email.email' => 'Email is not valid',
-                'email.max' => 'Email is too long',
                 'phone.max' => 'Phone is too long',
                 'subject.max' => 'Subject is too long',
             ],
