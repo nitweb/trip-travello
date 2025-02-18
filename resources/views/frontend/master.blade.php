@@ -285,7 +285,7 @@
     </script>
 
     @php
-        $popup_image = App\Models\PopupImage::first();
+        $popup_image = App\Models\PopUpImage::first();
     @endphp
 
     <script type="text/javascript">
