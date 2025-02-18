@@ -10,32 +10,39 @@
 
             <div class="section-body">
 
-                <div class="row">
+                @include('widgets.errors')
+                @include('widgets.success')
 
-                    <div class="col-12">
+                <form id="form" action="{{ route('admin.setting.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 
-                        <div class="card">
+                    @csrf
 
-                            <div class="card-header d-flex justify-content-between">
-                                <h4>{{ $title }}</h4>
-                                <h4>
-                                    <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i class="fas fa-arrow-left"></i> Back</a>
-                                </h4>
-                            </div>
+                    <input type="hidden" name="id" value="{{ $site_setting->id }}">
 
-                            <div class="card-body">
+                    <div class="row">
 
-                                @include('widgets.errors')
-                                @include('widgets.success')
+                        <div class="col-12 text-end mb-4">
+                            <h4>
+                                <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i class="fas fa-arrow-left"></i> Back</a>
+                            </h4>
+                        </div>
 
-                                <form id="form" action="{{ route('admin.setting.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
+                        <div class="col-6">
 
-                                    @csrf
+                            <div class="card">
 
-                                    <input type="hidden" name="id" value="{{ $site_setting->id }}">
+                                <div class="card-header d-flex justify-content-between">
+                                    <h4>{{ $title }}</h4>
+                                </div>
+
+                                <div class="card-body">
+
+                                    @include('widgets.errors')
+
+
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Header Logo</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
@@ -46,7 +53,7 @@
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Footer Logo</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload-footer" id="image-label">Choose File</label>
@@ -57,64 +64,105 @@
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Copyright</label>
                                             <input type="text" class="form-control @error('copyright') is-invalid @enderror" name="copyright" value="{{ $site_setting->copyright }}" data-parsley-required-message="Site Copyright is required*" required>
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Footer Text</label>
                                             <textarea class="form-control @error('footer_text') is-invalid @enderror" name="footer_text" data-parsley-required-message="Site Footer Text is required*" required>{{ $site_setting->footer_text }}</textarea>
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Facebook</label>
                                             <input type="text" class="form-control" name="facebook" value="{{ $site_setting->facebook }}">
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">YouTube</label>
                                             <input type="text" class="form-control" name="youtube" value="{{ $site_setting->youtube }}">
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Linkedin</label>
                                             <input type="text" class="form-control" name="linkedin" value="{{ $site_setting->linkedin }}">
                                         </div>
                                     </div>
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
+                                        <div class="col-md-12">
                                             <label class="col-form-label">Instagram</label>
                                             <input type="text" class="form-control" name="instagram" value="{{ $site_setting->instagram }}">
                                         </div>
                                     </div>
 
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <div class="card">
+
+                                <div class="card-header d-flex justify-content-between">
+                                    <h4>Contact Info</h4>
+                                </div>
+
+                                <div class="card-body">
 
                                     <div class="form-group row mb-4">
-                                        <div class="col-md-8">
-                                            <label class="col-form-label"></label>
-                                            <button class="btn btn-primary">Update</button>
+                                        <div class="col-md-12">
+                                            <label class="col-form-label">Site Address</label>
+                                            <textarea class="form-control @error('site_address') is-invalid @enderror" name="site_address" data-parsley-required-message="Site Address is required*" required>{{ $site_setting->site_address }}</textarea>
                                         </div>
                                     </div>
 
-                                </form>
+                                    <div class="form-group row mb-4">
+                                        <div class="col-md-12">
+                                            <label class="col-form-label">Site Phone</label>
+                                            <input type="text" class="form-control @error('site_phone') is-invalid @enderror" name="site_phone" value="{{ $site_setting->site_phone }}" data-parsley-required-message="Site Phone is required*" required>
+                                        </div>
+                                    </div>
 
+                                    <div class="form-group row mb-4">
+                                        <div class="col-md-12">
+                                            <label class="col-form-label">Site Alternative Phone</label>
+                                            <input type="text" class="form-control" name="site_phone_alter" value="{{ $site_setting->site_phone_alter }}">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-4">
+                                        <div class="col-md-12">
+                                            <label class="col-form-label">Site Email</label>
+                                            <input type="text" class="form-control @error('site_email') is-invalid @enderror" name="site_email" value="{{ $site_setting->site_email }}" data-parsley-required-message="Site Email is required*" required>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="col-form-label"></label>
+                                <button class="btn btn-primary">Update</button>
                             </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                </form>
 
             </div>
 

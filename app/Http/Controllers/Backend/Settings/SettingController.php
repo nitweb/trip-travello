@@ -58,20 +58,9 @@ class SettingController extends Controller
             $request->all(),
             [
                 'id' => 'required|integer',
-                'name' => 'required|max:100',
-                'designation' => 'required|max:100',
-                'status' => 'required',
-                'header_logo' => 'image|max:1024',
             ],
             [
                 'id.required' => 'ID is required',
-                'name.required' => 'Name is required',
-                'name.max' => 'Name is too long',
-                'designation.required' => 'Designation is required',
-                'designation.max' => 'Designation is too long',
-                'status.required' => 'Status is required',
-                'header_logo.image' => 'Image must be an image',
-                'header_logo.max' => 'Image must be less than 1MB',
             ],
         );
 
@@ -86,6 +75,11 @@ class SettingController extends Controller
             $data->youtube = $request->youtube;
             $data->linkedin = $request->linkedin;
             $data->instagram = $request->instagram;
+
+            $data->site_address = $request->site_address;
+            $data->site_phone = $request->site_phone;
+            $data->site_phone_alter = $request->site_phone_alter;
+            $data->site_email = $request->site_email;
 
             if ($request->file('header_logo')) {
                 if (file_exists(base_path('public/' . $data->header_logo))) {

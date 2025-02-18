@@ -144,36 +144,36 @@
                                         <i class="la la-map-marker icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Address</h5>
                                         <p class="map__desc">
-                                            586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. <br> (Beside Metrorail No. 318 Pillar)
+                                            {{ siteSetting()->site_address }}
                                         </p>
                                     </li>
                                     <li>
                                         <i class="la la-phone icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Phone</h5>
                                         {{-- <p class="map__desc">Telephone: 2800 256 508</p> --}}
-                                        <p class="map__desc">Mobile: <a href="tel:+8801731955666">01731-955666</a></p>
+                                        <p class="map__desc">Mobile: <a href="tel:{{ siteSetting()->site_phone }}">{{ siteSetting()->site_phone }}</a></p>
+                                        @if (!empty(siteSetting()->site_phone_alter))
+                                            <p class="map__desc">Mobile-alt: <a href="tel:{{ siteSetting()->site_phone_alter }}">{{ siteSetting()->site_phone_alter }}</a></p>
+                                        @endif
                                     </li>
                                     <li>
                                         <i class="la la-envelope-o icon-element"></i>
                                         <h5 class="title font-size-16 pb-1">Email</h5>
-                                        <p class="map__desc"><a href="mailto:info@triptravello.com">info@triptravello.com</a></p>
+                                        <p class="map__desc"><a href="mailto:{{ siteSetting()->site_email }}">{{ siteSetting()->site_email }}</a></p>
                                     </li>
                                 </ul>
                                 <ul class="social-profile text-center">
                                     <li>
-                                        <a href="https://www.facebook.com/triptravello1" target="_blank"><i class="lab la-facebook-f"></i></a>
+                                        <a href="{{ siteSetting()->facebook }}" target="_blank;"><i class="fa-brands fa-facebook-f"></i></a>
                                     </li>
                                     <li>
-                                        <a><i class="lab la-twitter"></i></a>
+                                        <a href="{{ siteSetting()->youtube }}" target="_blank;"><i class="fa-brands fa-youtube"></i></a>
                                     </li>
                                     <li>
-                                        <a><i class="lab la-instagram"></i></a>
+                                        <a href="{{ siteSetting()->linkedin }}" target="_blank;"><i class="fa-brands fa-tiktok"></i></a>
                                     </li>
                                     <li>
-                                        <a><i class="lab la-linkedin-in"></i></a>
-                                    </li>
-                                    <li>
-                                        <a><i class="lab la-youtube"></i></a>
+                                        <a href="{{ siteSetting()->instagram }}" target="_blank;"><i class="fa-brands fa-instagram"></i></a>
                                     </li>
                                 </ul>
                             </div>
