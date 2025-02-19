@@ -83,8 +83,8 @@ class UmrahHajjController extends Controller
                 $name_gen = hexdec(uniqid()) . '.' . $cover_image->getClientOriginalExtension();
                 $image = $manager->read($cover_image);
                 $image->resize(1600, 300);
-                $image->toJpeg(80)->save(base_path('public/uploads/visa/' . $name_gen));
-                $data->cover_image = 'uploads/visa/' . $name_gen;
+                $image->toJpeg(80)->save(base_path('public/uploads/hajj/' . $name_gen));
+                $data->cover_image = 'uploads/hajj/' . $name_gen;
             }
 
             if ($request->file('document_upload')) {
@@ -93,8 +93,8 @@ class UmrahHajjController extends Controller
                 }
                 $document_upload = $request->file('document_upload');
                 $name_gen = hexdec(uniqid()) . '.' . $document_upload->getClientOriginalExtension();
-                $document_upload->move(base_path('public/uploads/visa/document'), $name_gen);
-                $data->document_upload = 'uploads/visa/document/' . $name_gen;
+                $document_upload->move(base_path('public/uploads/hajj/document'), $name_gen);
+                $data->document_upload = 'uploads/hajj/document/' . $name_gen;
             }
 
             $data->save();

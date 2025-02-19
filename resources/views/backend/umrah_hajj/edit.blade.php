@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -26,6 +26,7 @@
                             <div class="card-body">
 
                                 @include('widgets.errors')
+                                @include('widgets.success')
 
                                 <form id="form" action="{{ route('admin.umrah.hajj.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 
@@ -78,7 +79,12 @@
 
                                         <div class="col-md-12 mb-4">
                                             <label class="col-form-label">Upload Document (PDF)</label>
-                                            <input type="file" class="form-control @error('document_upload') is-invalid @enderror" name="document_upload" value="{{ $umrah_hajj->document_upload }}">
+                                            <input type="file" class="form-control mb-2 @error('document_upload') is-invalid @enderror" name="document_upload" value="{{ $umrah_hajj->document_upload }}">
+                                            @if ($umrah_hajj->document_upload)
+                                                <a href="{{ asset($umrah_hajj->document_upload) }}" class="btn btn-outline-primary" download="">Download</a>
+                                            @else
+                                                <span class="badge badge-danger">No Document</span>
+                                            @endif
                                         </div>
 
                                         <div class="col-md-12">

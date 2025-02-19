@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -48,22 +48,19 @@
                                             <input type="text" class="form-control @error('country_name') is-invalid @enderror" name="country_name" value="{{ old('country_name') }}" data-parsley-required-message="Country name is required*" required>
                                         </div>
 
-                                        <div class="form-group row mb-4">
-                                            <div class="col-md-8">
-                                                <label class="col-form-label">Visa Type</label>
-                                                <select class="form-control selectric" name="visa_type">
-                                                    <option value="">- SELECT TYPE -</option>
-                                                    @if (is_array(App\Inc\Settings::getGlobalVisaType()))
-                                                        @foreach (App\Inc\Settings::getGlobalVisaType() as $visaKey => $visaName)
-                                                            <option value="{{ $visaKey }}" {{ old('visa_type') == $visaKey ? 'selected' : '' }}>
-                                                                {{ $visaName }}
-                                                            </option>
-                                                        @endforeach
-                                                    @endif
-                                                </select>
-                                            </div>
+                                        <div class="col-md-6">
+                                            <label class="col-form-label">Visa Type</label>
+                                            <select class="form-control selectric" name="visa_type">
+                                                <option value="">- SELECT TYPE -</option>
+                                                @if (is_array(App\Inc\Settings::getGlobalVisaType()))
+                                                    @foreach (App\Inc\Settings::getGlobalVisaType() as $visaKey => $visaName)
+                                                        <option value="{{ $visaKey }}" {{ old('visa_type') == $visaKey ? 'selected' : '' }}>
+                                                            {{ $visaName }}
+                                                        </option>
+                                                    @endforeach
+                                                @endif
+                                            </select>
                                         </div>
-
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Maximum Stay</label>
