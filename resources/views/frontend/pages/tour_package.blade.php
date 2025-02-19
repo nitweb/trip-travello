@@ -78,7 +78,7 @@
                                     <div class="card-price d-flex align-items-center justify-content-between">
                                         <p>
                                             <span class="price__from">Price</span>
-                                            <span class="price__num">৳{{ $item->price }}</span>
+                                            <span class="price__num">৳ {{ $item->total_price }}</span>
                                         </p>
                                         <span class="tour-hour"><i class="la la-clock-o me-1"></i>{{ $item->day }}</span>
                                     </div>

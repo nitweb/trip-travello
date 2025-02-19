@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -42,7 +42,7 @@
                                                 <th>Day</th>
                                                 <th>Group Size</th>
                                                 <th>Min Age</th>
-                                                <th>Price</th>
+                                                <th>Total Price</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
@@ -60,7 +60,7 @@
                                                     <td>{{ $item->day }}</td>
                                                     <td>{{ $item->group_size }}</td>
                                                     <td>{{ $item->min_age }}</td>
-                                                    <td>{{ $item->price }}</td>
+                                                    <td>{{ $item->total_price }}</td>
                                                     <td>
                                                         <div class="badges">
                                                             @if ($item->status == 'active')

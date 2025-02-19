@@ -109,9 +109,22 @@
 
                                 <div class="sidebar-widget-item">
                                     <div class="sidebar-book-title-wrap mb-3">
-                                        <p>
-                                            <span class="text-form">Price</span><span class="text-value ms-2 me-1">৳{{ $tour_package->price }}</span>
-                                        </p>
+                                        @if ($tour_package->total_price > 0)
+                                            @if ($tour_package->discount_price > 0)
+                                                <p class="d-flex align-items-center mb-3">
+                                                    <span class="text-form">Price:</span>
+                                                    <span class="ms-2 me-1 fw-bold">৳ {{ $tour_package->price }}</span>
+                                                </p>
+                                                <p class="d-flex align-items-center mb-3">
+                                                    <span class="text-form">Discount:</span>
+                                                    <span class="ms-2 me-1 fw-bold">{{ $tour_package->discount_price }}%</span>
+                                                </p>
+                                            @endif
+                                            <p class="d-flex align-items-center mb-3">
+                                                <span class="text-form">Total Price:</span>
+                                                <span class="text-value ms-2 me-1 fw-bold">৳ {{ $tour_package->total_price }}</span>
+                                            </p>
+                                        @endif
                                     </div>
                                 </div>
 

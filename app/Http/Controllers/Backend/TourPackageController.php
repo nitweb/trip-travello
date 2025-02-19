@@ -77,6 +77,8 @@ class TourPackageController extends Controller
             $data->group_size = $request->group_size;
             $data->min_age = $request->min_age;
             $data->price = $request->price;
+            $data->discount_price = $request->discount_price;
+            $data->total_price = $request->total_price;
             $data->description = $request->description;
 
             if ($request->file('image')) {
@@ -169,6 +171,8 @@ class TourPackageController extends Controller
             $data->group_size = $request->group_size;
             $data->min_age = $request->min_age;
             $data->price = $request->price;
+            $data->discount_price = $request->discount_price;
+            $data->total_price = $request->total_price;
             $data->description = $request->description;
             $data->status = $request->status;
 
