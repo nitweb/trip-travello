@@ -20,9 +20,19 @@
                 </a>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.exclusive_offers.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="list"></i>
+                    <span>Exclusive Offers</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.exclusive_offers.list') }}">Exclusive Offers List</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.about-us.list') || request()->routeIs('admin.who-we-are.list') || request()->routeIs('admin.what-we-do.list') || request()->routeIs('admin.our-mission.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="info"></i>
+                    <i data-feather="list"></i>
                     <span>About Us</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -35,7 +45,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.our-team.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="users"></i>
+                    <i data-feather="list"></i>
                     <span>Our Team</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -45,7 +55,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="globe"></i>
+                    <i data-feather="list"></i>
                     <span>Flights</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -55,7 +65,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.hotel.list') || request()->routeIs('admin.hotel-room.list') || request()->routeIs('admin.hotel-booking.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="home"></i>
+                    <i data-feather="list"></i>
                     <span>Hotels</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -67,7 +77,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="globe"></i>
+                    <i data-feather="list"></i>
                     <span>Visa</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -78,7 +88,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="globe"></i>
+                    <i data-feather="list"></i>
                     <span>Umrah Hajj</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -89,7 +99,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.tour.package.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="globe"></i>
+                    <i data-feather="list"></i>
                     <span>Tour Package</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -111,7 +121,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.contact.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="mail"></i>
+                    <i data-feather="list"></i>
                     <span>Contact</span>
                 </a>
                 <ul class="dropdown-menu">
@@ -121,7 +131,7 @@
 
             <li class="dropdown {{ request()->routeIs('admin.setting.font-awesome') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
-                    <i data-feather="settings"></i>
+                    <i data-feather="list"></i>
                     <span>Settings</span>
                 </a>
                 <ul class="dropdown-menu">

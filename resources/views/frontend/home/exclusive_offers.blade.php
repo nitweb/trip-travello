@@ -15,21 +15,11 @@
             <div class="col-lg-12">
                 <div class="testimonial-carousel-2 carousel-action slide">
 
-                    <div class="custom_exclusive_offers_image">
-                        <img src="{{ asset('frontend/images/exclusive_offers_01.png') }}" alt="">
-                    </div>
-
-                    <div class="custom_exclusive_offers_image">
-                        <img src="{{ asset('frontend/images/exclusive_offers_02.png') }}" alt="">
-                    </div>
-
-                    <div class="custom_exclusive_offers_image">
-                        <img src="{{ asset('frontend/images/exclusive_offers_03.png') }}" alt="">
-                    </div>
-
-                    <div class="custom_exclusive_offers_image">
-                        <img src="{{ asset('frontend/images/exclusive_offers_04.png') }}" alt="">
-                    </div>
+                    @foreach ($exclusive_offers as $item)
+                        <div class="custom_exclusive_offers_image">
+                           <a href="{{ $item->offer_link }}"> <img src="{{ asset($item->offer_image) }}" alt=""></a>
+                        </div>
+                    @endforeach
 
                 </div>
             </div>

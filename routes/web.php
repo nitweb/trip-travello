@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Blog\BlogCategoryController;
 use App\Http\Controllers\Backend\Blog\BlogController;
 use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
+use App\Http\Controllers\Backend\ExclusiveOffersController;
 use App\Http\Controllers\Backend\FlightBookingController;
 use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
@@ -520,6 +521,23 @@ Route::group(
                 Route::get('/list', 'PopUpImageList')->name('list');
                 Route::get('/edit/{id}', 'PopUpImageEdit')->name('edit');
                 Route::post('/update', 'PopUpImageUpdate')->name('update');
+            },
+        );
+
+        // Exclusive Offers All Routes
+        Route::group(
+            [
+                'prefix' => 'exclusive_offers',
+                'controller' => ExclusiveOffersController::class,
+                'as' => 'exclusive_offers.',
+            ],
+            function () {
+                Route::get('/list', 'ExclusiveOffersList')->name('list');
+                Route::get('/add', 'ExclusiveOffersAdd')->name('add');
+                Route::post('/store', 'ExclusiveOffersStore')->name('store');
+                Route::get('/edit/{id}', 'ExclusiveOffersEdit')->name('edit');
+                Route::post('/update', 'ExclusiveOffersUpdate')->name('update');
+                Route::get('/delete/{id}', 'ExclusiveOffersDelete')->name('delete');
             },
         );
     },

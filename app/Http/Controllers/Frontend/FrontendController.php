@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\Blog;
 use App\Models\Career;
+use App\Models\ExclusiveOffers;
 use App\Models\FlightBooking;
 use App\Models\Hotel;
 use App\Models\HotelBooking;
@@ -67,7 +68,9 @@ class FrontendController extends Controller
 
         $our_team = OurTeam::where('status', 'active')->where('type', 'top_level')->oldest()->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team'));
+        $exclusive_offers = ExclusiveOffers::where('status', 'active')->latest()->get();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers'));
     } // End Method
 
     public function ServiceList()
@@ -151,7 +154,8 @@ class FrontendController extends Controller
 
     public function Flight()
     {
-        return view('frontend.pages.flight');
+        $exclusive_offers = ExclusiveOffers::where('status', 'active')->latest()->get();
+        return view('frontend.pages.flight', compact('exclusive_offers'));
     }
 
     public function Hotel()
