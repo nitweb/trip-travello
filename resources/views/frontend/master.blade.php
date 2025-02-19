@@ -238,6 +238,7 @@
     <!-- Template JS Files -->
     <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="{{ asset('/frontend/js/acmeticker.min.js') }}"></script>
     <script src="{{ asset('/frontend/js/jquery-ui.js') }}"></script>
     <script src="{{ asset('/frontend/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('/frontend/js/select2.min.js') }}"></script>
@@ -310,6 +311,26 @@
             </div>
         </div>
     </div>
+
+    {{-- News Ticker --}}
+    <script type="text/javascript">
+        jQuery(document).ready(function($) {
+            $('.my-news-ticker').AcmeTicker({
+                type: 'marquee',
+                /*horizontal/horizontal/Marquee/type*/
+                direction: 'left',
+                /*up/down/left/right*/
+                speed: 0.05,
+                /*true/false/number*/
+                /*For vertical/horizontal 600*/ /*For marquee 0.05*/ /*For typewriter 50*/
+                controls: {
+                    toggle: $('.acme-news-ticker-pause'),
+                    /*Can be used for horizontal/horizontal/typewriter*/
+                    /*not work for marquee*/
+                }
+            });
+        })
+    </script>
 
 </body>
 

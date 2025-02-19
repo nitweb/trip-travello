@@ -4,6 +4,28 @@
 
 @section('frontend_content')
 
+    {{-- ############### News Ticker ############### --}}
+    <div class="acme-news-ticker">
+        <div class="acme-news-ticker-label">Breaking News:</div>
+        <div class="acme-news-ticker-box">
+            <ul class="my-news-ticker">
+                <li><a href="#">This is the latest breaking news! 1</a></li>
+                <li><a href="#">This is the latest breaking news! 2</a></li>
+                <li><a href="#">This is the latest breaking news! 3</a></li>
+                <li><a href="#">This is the latest breaking news! 4</a></li>
+                <li><a href="#">This is the latest breaking news! 5</a></li>
+                <li><a href="#">This is the latest breaking news! 6</a></li>
+                <li><a href="#">This is the latest breaking news! 7</a></li>
+                <li><a href="#">This is the latest breaking news! 8</a></li>
+            </ul>
+        </div>
+        {{-- <div class="acme-news-ticker-controls acme-news-ticker-horizontal-controls">
+            <button class="acme-news-ticker-pause"></button>
+        </div> --}}
+    </div>
+
+    <div style="margin: 25px 0"></div>
+
     {{-- ############### Hero Wrapper ############### --}}
     @include('frontend.home.hero_wrapper')
 
