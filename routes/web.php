@@ -12,6 +12,7 @@ use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\HotelRoomController;
 use App\Http\Controllers\Backend\JobApplyController;
+use App\Http\Controllers\Backend\NewsTickerController;
 use App\Http\Controllers\Backend\OurTeamController;
 use App\Http\Controllers\Backend\PopUpImageController;
 use App\Http\Controllers\Backend\ServiceCategoryController;
@@ -538,6 +539,23 @@ Route::group(
                 Route::get('/edit/{id}', 'ExclusiveOffersEdit')->name('edit');
                 Route::post('/update', 'ExclusiveOffersUpdate')->name('update');
                 Route::get('/delete/{id}', 'ExclusiveOffersDelete')->name('delete');
+            },
+        );
+
+        // News Ticker All Routes
+        Route::group(
+            [
+                'prefix' => 'news_ticker',
+                'controller' => NewsTickerController::class,
+                'as' => 'news_ticker.',
+            ],
+            function () {
+                Route::get('/list', 'NewsTickerList')->name('list');
+                Route::get('/add', 'NewsTickerAdd')->name('add');
+                Route::post('/store', 'NewsTickerStore')->name('store');
+                Route::get('/edit/{id}', 'NewsTickerEdit')->name('edit');
+                Route::post('/update', 'NewsTickerUpdate')->name('update');
+                Route::get('/delete/{id}', 'NewsTickerDelete')->name('delete');
             },
         );
     },

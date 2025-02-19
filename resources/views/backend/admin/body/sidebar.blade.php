@@ -20,6 +20,16 @@
                 </a>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.news_ticker.list') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="list"></i>
+                    <span>News Ticker</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ route('admin.news_ticker.list') }}">News Ticker List</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.exclusive_offers.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>

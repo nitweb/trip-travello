@@ -12635,14 +12635,14 @@ label {
   font-weight: 475 !important;
   letter-spacing: 0.00938em !important;
   line-height: 24px !important;
-  font-size: 14px !important;
+  font-size: 18px !important;
   margin: 0px !important;
   padding: 0px !important;
   margin-top: 7px !important;
 }
 
 .custom_home_title_2 span b {
-  color: #d91213 !important;
+  color: #000 !important;
 }
 
 .custom_hero_box_home {
@@ -13141,6 +13141,7 @@ a {
   -ms-transform: translate(-50%, -50%) rotate(405deg);
   transform: translate(-50%, -50%) rotate(405deg);
 }
+
 /*-----------------------------
 	End: News Ticker
 ------------------------------*/

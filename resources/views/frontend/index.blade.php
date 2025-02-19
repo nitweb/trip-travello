@@ -9,14 +9,9 @@
         <div class="acme-news-ticker-label">Breaking News:</div>
         <div class="acme-news-ticker-box">
             <ul class="my-news-ticker">
-                <li><a href="#">This is the latest breaking news! 1</a></li>
-                <li><a href="#">This is the latest breaking news! 2</a></li>
-                <li><a href="#">This is the latest breaking news! 3</a></li>
-                <li><a href="#">This is the latest breaking news! 4</a></li>
-                <li><a href="#">This is the latest breaking news! 5</a></li>
-                <li><a href="#">This is the latest breaking news! 6</a></li>
-                <li><a href="#">This is the latest breaking news! 7</a></li>
-                <li><a href="#">This is the latest breaking news! 8</a></li>
+                @foreach ($news_ticker as $item)
+                    <li><a href="{{ $item->ticker_link }}">{{ $item->ticker_title }}</a></li>
+                @endforeach
             </ul>
         </div>
         {{-- <div class="acme-news-ticker-controls acme-news-ticker-horizontal-controls">

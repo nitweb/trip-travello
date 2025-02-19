@@ -12,6 +12,7 @@ use App\Models\FlightBooking;
 use App\Models\Hotel;
 use App\Models\HotelBooking;
 use App\Models\HotelRoom;
+use App\Models\NewsTicker;
 use App\Models\OurTeam;
 use App\Models\PopUpImage;
 use App\Models\Service;
@@ -70,7 +71,9 @@ class FrontendController extends Controller
 
         $exclusive_offers = ExclusiveOffers::where('status', 'active')->latest()->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers'));
+        $news_ticker = NewsTicker::where('status', 'active')->latest()->get();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker'));
     } // End Method
 
     public function ServiceList()
