@@ -291,9 +291,9 @@
 
     <script type="text/javascript">
         $(document).ready(function() {
-            if (!localStorage.getItem('popState')) {
+            if (!sessionStorage.getItem('popState')) {
                 $('#imagePopup').modal('show');
-                localStorage.setItem('popState', 'shown');
+                sessionStorage.setItem('popState', 'shown');
             }
         });
     </script>
@@ -322,7 +322,8 @@
                 /*up/down/left/right*/
                 speed: 0.05,
                 /*true/false/number*/
-                /*For vertical/horizontal 600*/ /*For marquee 0.05*/ /*For typewriter 50*/
+                /*For vertical/horizontal 600*/
+                /*For marquee 0.05*/ /*For typewriter 50*/
                 controls: {
                     toggle: $('.acme-news-ticker-pause'),
                     /*Can be used for horizontal/horizontal/typewriter*/
