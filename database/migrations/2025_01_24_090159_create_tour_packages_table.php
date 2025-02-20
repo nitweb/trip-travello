@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('group_size')->nullable();
             $table->string('min_age')->nullable();
             $table->string('price')->nullable();
+            $table->string('discount_price')->nullable();
+            $table->string('total_price')->nullable();
             $table->longText('description')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();

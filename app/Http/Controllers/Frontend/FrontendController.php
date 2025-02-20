@@ -192,9 +192,6 @@ class FrontendController extends Controller
             return redirect()->route('frontend.user.login')->with('error', 'Please login or register to confirm your booking');
         }
 
-        // dd($request->all());
-
-        $total_price = $request->total_price;
         $adults = $request->adults;
         $children = $request->children;
         $infants = $request->infants;
@@ -210,6 +207,12 @@ class FrontendController extends Controller
         $hotel_booking = HotelBooking::where('hotel_id', $hotel->id)
             ->where('user_id', Auth::user()->id)
             ->first();
+
+        if ($hotel->discount_price > 0) {
+            $total_price = $rooms->min('price_per_night') - ($rooms->min('price_per_night') * $hotel->discount_price) / 100;
+        } else {
+            $total_price = $rooms->min('price_per_night');
+        }
 
         return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration', 'room_id'));
     } // End Method
@@ -286,6 +289,7 @@ class FrontendController extends Controller
         $Hotels = Hotel::where('name', 'LIKE', "%$item%")
             ->orWhere('city', 'LIKE', "%$item%")
             ->select('name', 'city')
+            ->latest()
             ->get();
 
         return response()->json($Hotels);

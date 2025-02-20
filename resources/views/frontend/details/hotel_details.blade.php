@@ -44,8 +44,7 @@
                         <div class="single-content-nav" id="single-content-nav">
                             <ul>
                                 <li>
-                                    <a data-scroll="description" href="#description" class="scroll-link active">Hotel
-                                        Details</a>
+                                    <a data-scroll="description" href="#description" class="scroll-link active">Hotel Details</a>
                                 </li>
                                 <li>
                                     <a data-scroll="amenities" href="#amenities" class="scroll-link">Amenities</a>
@@ -636,21 +635,24 @@
 
                             <div class="sidebar-widget single-content-widget">
 
-
                                 <form action="{{ route('frontend.confirm.hotel.booking', $hotel->id) }}">
                                     @csrf
 
                                     <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
-                                    <input type="hidden" name="total_price" class="total_price" value="{{ $hotel->price_per_night }}">
-                                    <input type="hidden" name="duration" id="duration" value="{{ $hotel->duration }}">
+                                    <input type="hidden" name="total_price" class="total_price" value="{{ $rooms->min('price_per_night') }}">
+                                    <input type="hidden" name="duration" id="duration" value="1">
 
                                     <div class="sidebar-widget-item">
                                         <div class="sidebar-book-title-wrap mb-3">
                                             <h3>Popular</h3>
                                             <p>
-                                                <span class="text-form">From</span>
-                                                <span class="text-value ms-2 me-1">৳<span id="total_price">{{ $hotel->price_per_night }}</span></span>
-                                                <span class="text-form">Per night</span>
+                                                @if ($hotel->discount_price > 0)
+                                                    <span class="text-form">Starts from</span><span class="text-value ms-2 me-1">৳<span id="total_price">{{ $rooms->min('price_per_night') - ($rooms->min('price_per_night') * $hotel->discount_price) / 100 }}</span></span>
+                                                    <span class="before-price">৳{{ $rooms->min('price_per_night') }}</span>
+                                                @else
+                                                    <span class="text-form">Starts from</span><span class="text-value ms-2 me-1">৳{{ $rooms->min('price_per_night') }}</span>
+                                                @endif
+                                                /per night
                                             </p>
                                         </div>
                                     </div>
@@ -660,13 +662,13 @@
                                             <div class="input-box">
                                                 <label class="label-text">Check In</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
+                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="{{ \Carbon\Carbon::now()->toDateString() }}" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
                                             <div class="input-box">
                                                 <label class="label-text">Check Out</label>
                                                 <div class="form-group">
-                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
+                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="{{ \Carbon\Carbon::now()->addDay()->toDateString() }}" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
                                                 </div>
                                             </div>
 
@@ -677,10 +679,8 @@
                                                         <select class="select-contain-select" id="room_id" name="room_id" required>
                                                             <option value="">- SELECT ROOM TYPE -</option>
                                                             @foreach ($rooms as $room_type)
-                                                                <option value="{{ $room_type->id }}">
-                                                                    {{ ucwords($room_type->room_type) }} (Capacity:
-                                                                    {{ $room_type->capacity }}, Price:
-                                                                    ৳{{ $room_type->price_per_night }})
+                                                                <option value="{{ $room_type->id }}" {{ $loop->first ? 'selected' : '' }}>
+                                                                    {{ ucwords($room_type->room_type) }} (Capacity: {{ $room_type->capacity }}, Price: ৳{{ $room_type->price_per_night }})
                                                                 </option>
                                                             @endforeach
                                                         </select>
@@ -692,7 +692,7 @@
                                                 <label class="font-size-16">Adults <span>Age 18+</span></label>
                                                 <div class="qtyBtn d-flex align-items-center">
                                                     <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="adults" value="" id="adults" required />
+                                                    <input type="text" name="adults" value="{{ $rooms->first()->capacity }}" id="adults" required />
                                                     <div class="qtyInc"><i class="la la-plus"></i></div>
                                                 </div>
                                             </div>
@@ -732,8 +732,7 @@
                                 <div class="sidebar-list">
                                     <ul class="list-items">
                                         <li>
-                                            <i class="la la-dollar icon-element me-2"></i>No-hassle
-                                            best price guarantee
+                                            <i class="la la-dollar icon-element me-2"></i>No-hassle best price guarantee
                                         </li>
                                         <li>
                                             <i class="la la-microphone icon-element me-2"></i>Customer care available 24/7

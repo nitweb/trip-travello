@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', $title)
 
 @section('admin_content')
 
@@ -19,8 +19,7 @@
                             <div class="card-header d-flex justify-content-between">
                                 <h4>{{ $title }}</h4>
                                 <h4>
-                                    <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i
-                                            class="fas fa-arrow-left"></i> Back</a>
+                                    <a href="{{ URL::previous() }}" class="btn btn-sm btn-dark"> <i class="fas fa-arrow-left"></i> Back</a>
                                 </h4>
                             </div>
 
@@ -28,8 +27,7 @@
 
                                 @include('widgets.errors')
 
-                                <form id="form" action="{{ route('admin.hotel-booking.update') }}" method="post"
-                                    data-parsley-validate>
+                                <form id="form" action="{{ route('admin.hotel-booking.update') }}" method="post" data-parsley-validate>
 
                                     @csrf
 
@@ -37,8 +35,9 @@
 
 
                                     {{-- #################### New User / Old User #################### --}}
-                                    <div class="form-group row mb-4">
-                                        <div class="col-md-12">
+                                    <div class="form-group row">
+
+                                        <div class="col-md-6 mb-4">
 
                                             <div id="oldUser">
                                                 <label class="col-form-label">User</label>
@@ -46,8 +45,7 @@
                                                     <option value="">- SELECT USER -</option>
                                                     <option value="new_user">- NEW USER -</option>
                                                     @foreach ($users as $user)
-                                                        <option value="{{ $user->id }}"
-                                                            {{ $user->id == $hotel_booking->user_id ? 'selected' : (old('user_id') == $user->id ? 'selected' : '') }}>
+                                                        <option value="{{ $user->id }}" {{ $user->id == $hotel_booking->user_id ? 'selected' : (old('user_id') == $user->id ? 'selected' : '') }}>
                                                             {{ $user->name }}</option>
                                                     @endforeach
                                                 </select>
@@ -57,42 +55,27 @@
                                                 <div class="form-group row mt-3">
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Name</label>
-                                                        <input type="text"
-                                                            class="form-control @error('name') is-invalid @enderror"
-                                                            name="name" value="{{ old('name') }}"
-                                                            data-parsley-required-message="User Name is required*">
+                                                        <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" data-parsley-required-message="User Name is required*">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Email</label>
-                                                        <input type="email"
-                                                            class="form-control @error('email') is-invalid @enderror"
-                                                            name="email" value="{{ old('email') }}"
-                                                            data-parsley-required-message="User Email is required*">
+                                                        <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" data-parsley-required-message="User Email is required*">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label class="col-form-label">User Phone</label>
-                                                        <input type="text"
-                                                            class="form-control @error('phone') is-invalid @enderror"
-                                                            name="phone" value="{{ old('phone') }}"
-                                                            data-parsley-required-message="User Phone is required*">
+                                                        <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone" value="{{ old('phone') }}" data-parsley-required-message="User Phone is required*">
                                                     </div>
                                                 </div>
                                             </div>
 
                                         </div>
-                                    </div>
-
-
-
-                                    <div class="form-group row">
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Hotel</label>
                                             <select class="form-control selectric" id="hotel_id" name="hotel_id">
                                                 <option value="" selected>- SELECT HOTEL -</option>
                                                 @foreach ($hotel_names as $hotel)
-                                                    <option value="{{ $hotel->id }}"
-                                                        {{ $hotel->id == $hotel_booking->hotel_id ? 'selected' : '' }}>
+                                                    <option value="{{ $hotel->id }}" {{ $hotel->id == $hotel_booking->hotel_id ? 'selected' : '' }}>
                                                         {{ $hotel->name }}</option>
                                                 @endforeach
                                             </select>
@@ -103,8 +86,7 @@
                                             <select class="form-control selectric room_id" id="room_id" name="room_id">
                                                 <option value="">- SELECT ROOM TYPE -</option>
                                                 @foreach ($rooms->sortBy('price_per_night') as $room)
-                                                    <option value="{{ $room->id }}"
-                                                        {{ $room->id == $hotel_booking->room_id ? 'selected' : '' }}>
+                                                    <option value="{{ $room->id }}" {{ $room->id == $hotel_booking->room_id ? 'selected' : '' }}>
                                                         {{ ucwords($room->room_type) }} ({{ $room->capacity }} Person,
                                                         ৳{{ $room->price_per_night }})</option>
                                                 @endforeach
@@ -113,60 +95,41 @@
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check In Date</label>
-                                            <input type="date" id="check_in_date"
-                                                class="form-control @error('check_in_date') is-invalid @enderror"
-                                                name="check_in_date" value="{{ $hotel_booking->check_in_date }}"
-                                                data-parsley-required-message="Check In Date is required*" required>
+                                            <input type="date" id="check_in_date" class="form-control @error('check_in_date') is-invalid @enderror" name="check_in_date" value="{{ $hotel_booking->check_in_date }}" data-parsley-required-message="Check In Date is required*" required>
                                         </div>
 
                                         <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Check Out Date</label>
-                                            <input type="date" id="check_out_date"
-                                                class="form-control @error('check_out_date') is-invalid @enderror"
-                                                name="check_out_date" value="{{ $hotel_booking->check_out_date }}"
-                                                data-parsley-required-message="Check Out Date is required*" required>
+                                            <input type="date" id="check_out_date" class="form-control @error('check_out_date') is-invalid @enderror" name="check_out_date" value="{{ $hotel_booking->check_out_date }}" data-parsley-required-message="Check Out Date is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Adults</label>
-                                            <input type="number" min="0"
-                                                class="form-control @error('adults') is-invalid @enderror" name="adults"
-                                                value="{{ $hotel_booking->adults }}"
-                                                data-parsley-required-message="Adults is required*" required>
+                                            <input type="number" min="0" class="form-control @error('adults') is-invalid @enderror" name="adults" value="{{ $hotel_booking->adults }}" data-parsley-required-message="Adults is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Children</label>
-                                            <input type="number" min="0"
-                                                class="form-control @error('children') is-invalid @enderror" name="children"
-                                                value="{{ $hotel_booking->children }}"
-                                                data-parsley-required-message="Children is required*" required>
+                                            <input type="number" min="0" class="form-control @error('children') is-invalid @enderror" name="children" value="{{ $hotel_booking->children }}" data-parsley-required-message="Children is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Infants</label>
-                                            <input type="number" min="0"
-                                                class="form-control @error('infants') is-invalid @enderror" name="infants"
-                                                value="{{ $hotel_booking->infants }}"
-                                                data-parsley-required-message="Infants is required*" required>
+                                            <input type="number" min="0" class="form-control @error('infants') is-invalid @enderror" name="infants" value="{{ $hotel_booking->infants }}" data-parsley-required-message="Infants is required*" required>
                                         </div>
 
                                         <div class="col-md-6  mb-4">
                                             <label class="col-form-label">Total Price</label>
-                                            <input id="total_price" type="text"
-                                                class="form-control @error('total_price') is-invalid @enderror"
-                                                name="total_price" value="{{ $hotel_booking->total_price }}"
-                                                data-parsley-required-message="Total Price is required*" readonly>
+                                            <input id="total_price" type="text" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ $hotel_booking->total_price }}" data-parsley-required-message="Total Price is required*" readonly>
                                         </div>
 
-                                        <div class="col-md-6  mb-4">
+                                        <div class="col-md-6 mb-4">
                                             <label class="col-form-label">Status</label>
                                             <select class="form-control selectric" name="status">
                                                 <option value="" disabled>- SELECT STATUS -</option>
                                                 @if (is_array(App\Inc\Settings::getHotelBookingStatus()))
                                                     @foreach (App\Inc\Settings::getHotelBookingStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}"
-                                                            {{ $hotel_booking->status == $statusKey ? 'selected' : '' }}>
+                                                        <option value="{{ $statusKey }}" {{ $hotel_booking->status == $statusKey ? 'selected' : '' }}>
                                                             {{ $statusName }}
                                                         </option>
                                                     @endforeach

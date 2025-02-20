@@ -72,6 +72,7 @@ class HotelController extends Controller
             $data->country = $request->country;
             $data->zip_code = $request->zip_code;
             $data->price_per_night = $request->price_per_night;
+            $data->discount_price = $request->discount_price;
             $data->stars = $request->stars;
             $data->description = $request->description;
 
@@ -165,6 +166,7 @@ class HotelController extends Controller
             $data->country = $request->country;
             $data->zip_code = $request->zip_code;
             $data->price_per_night = $request->price_per_night;
+            $data->discount_price = $request->discount_price;
             $data->stars = $request->stars;
             $data->description = $request->description;
             $data->status = $request->status;

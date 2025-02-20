@@ -135,38 +135,53 @@
 
                 @if (count($hotel) > 0)
                     @foreach ($hotel as $item)
-                        <div class="col-lg-4 responsive-column">
-                            <div class="card-item">
-                                <div class="card-img">
-                                    <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
-                                        <img src="{{ asset($item->image) }}" alt="hotel-img" />
-                                    </a>
-                                    {{-- <div class="add-to-wishlist icon-element" data-bs-toggle="tooltip"
-                                        data-placement="top" title="Bookmark">
-                                        <i class="la la-heart-o"></i>
-                                    </div> --}}
-                                </div>
-                                <div class="card-body">
-                                    <h3 class="card-title">
-                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
-                                    </h3>
-                                    <p class="card-meta">{{ $item->address }}</p>
-                                    <div class="card-rating">
-                                        <span class="badge text-white">{{ $item->stars }}</span>
-                                        <span class="review__text">Stars</span>
+                        @php
+                            $availableRooms = $item->rooms->where('is_available', true);
+                            $minPrice = $availableRooms->min('price_per_night');
+                        @endphp
+
+                        @if ($item->status == 'active' && $availableRooms->count() > 0)
+                            <div class="col-lg-4 responsive-column">
+                                <div class="card-item">
+                                    <div class="card-img">
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
+                                            <img src="{{ asset($item->image) }}" alt="hotel-img" />
+                                        </a>
                                     </div>
-                                    <div class="card-price d-flex align-items-center justify-content-between">
-                                        <p>
-                                            <span class="price__from">From</span>
-                                            <span class="price__num">৳{{ $item->price_per_night }}</span>
-                                            <span class="price__text">Per night</span>
-                                        </p>
-                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="btn-text">See
-                                            details<i class="la la-angle-right"></i></a>
+                                    <div class="card-body">
+                                        <h3 class="card-title">
+                                            <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
+                                        </h3>
+                                        <p class="card-meta">{{ $item->address }}</p>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="card-rating">
+                                                <span class="badge text-white">{{ $item->stars }}</span>
+                                                <span class="review__text">Stars</span>
+                                            </div>
+                                            @if ($item->discount_price)
+                                                <div>
+                                                    <div class="card-rating">
+                                                        <span class="badge">{{ $item->discount_price }}% discount</span>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div class="card-price d-flex align-items-center justify-content-between">
+                                            <p>
+                                                <span class="price__from">Starts from</span>
+                                                @if ($item->discount_price)
+                                                    <span class="price__num">৳ {{ $minPrice - ($minPrice * $item->discount_price) / 100 }}</span>
+                                                    <span class="before-price">৳ {{ $minPrice }}</span>
+                                                @else
+                                                    <span class="price__num">৳ {{ $minPrice }}</span>
+                                                @endif
+                                                /per night
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        @endif
                     @endforeach
                 @else
                     <div class="col-md-12 text-center">

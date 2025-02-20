@@ -1,3 +1,36 @@
+<style>
+    .custom_hotel_card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        flex: 1 1 calc(25% - 20px);
+        /* Adjust width based on columns */
+        min-height: 100%;
+    }
+
+    .custom_hotel_body {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .custom_hotel_img img {
+        width: 100%;
+        height: 200px;
+        /* Fixed height for images */
+        object-fit: cover;
+    }
+
+    .custom_hotel_title,
+    .custom_hotel_meta,
+    .custom_hotel_rating,
+    .custom_hotel_price {
+        flex-grow: 1;
+        /* Ensures elements grow equally */
+    }
+</style>
+
 <section class="hotel-area section-padding overflow-hidden padding-right-100px padding-left-100px">
 
     <div class="container-fluid">
@@ -22,35 +55,51 @@
                     <div class="hotel-card-carousel carousel-action">
 
                         @foreach ($hotel as $item)
-                            <div class="card-item mb-0">
-                                <div class="card-img">
-                                    <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
-                                        <img src="{{ asset($item->image) }}" alt="hotel-img" />
-                                    </a>
-                                    {{-- <span class="badge">Bestseller</span>
-                                    <div class="add-to-wishlist icon-element" data-bs-toggle="tooltip" data-placement="top" title="Bookmark">
-                                        <i class="la la-heart-o"></i>
-                                    </div> --}}
-                                </div>
-                                <div class="card-body">
-                                    <h3 class="card-title">
-                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
-                                    </h3>
-                                    <p class="card-meta">{{ $item->address }}</p>
-                                    <div class="card-rating">
-                                        <span class="badge text-white">{{ $item->stars }}</span>
-                                        <span class="review__text">Stars</span>
+                            @php
+                                $availableRooms = $item->rooms->where('is_available', true);
+                                $minPrice = $availableRooms->min('price_per_night');
+                            @endphp
+
+                            @if ($item->status == 'active' && $availableRooms->count() > 0)
+                                <div class="card-item custom_hotel_card" style="height: 450px;">
+                                    <div class="card-img custom_hotel_img">
+                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
+                                            <img src="{{ asset($item->image) }}" alt="hotel-img" />
+                                        </a>
                                     </div>
-                                    <div class="card-price d-flex align-items-center justify-content-between">
-                                        <p>
-                                            <span class="price__from">From</span>
-                                            <span class="price__num">৳{{ $item->price_per_night }}</span>
-                                            <span class="price__text">Per night</span>
-                                        </p>
-                                        <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="theme-btn theme-btn-small theme-btn-transparent">See details<i class="la la-angle-right"></i></a>
+                                    <div class="card-body custom_hotel_body">
+                                        <h3 class="card-title custom_hotel_title">
+                                            <a href="{{ route('frontend.hotel.details', $item->slug) }}">{{ $item->name }}</a>
+                                        </h3>
+                                        <p class="card-meta custom_hotel_meta">{{ $item->address }}</p>
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div class="card-rating custom_hotel_rating">
+                                                <span class="badge text-white">{{ $item->stars }}</span>
+                                                <span class="review__text">Stars</span>
+                                            </div>
+                                            @if ($item->discount_price)
+                                                <div>
+                                                    <div class="card-rating custom_hotel_rating">
+                                                        <span class="badge">{{ $item->discount_price }}% discount</span>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
+                                        <div class="card-price custom_hotel_price d-flex align-items-center justify-content-between">
+                                            <p>
+                                                <span class="price__from">Starts from</span>
+                                                @if ($item->discount_price)
+                                                    <span class="price__num">৳ {{ $minPrice - ($minPrice * $item->discount_price) / 100 }}</span>
+                                                    <span class="before-price">৳ {{ $minPrice }}</span>
+                                                @else
+                                                    <span class="price__num">৳ {{ $minPrice }}</span>
+                                                @endif
+                                                /per night
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+                            @endif
                         @endforeach
 
                     </div>
@@ -64,3 +113,16 @@
     </div>
 
 </section>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        let maxHeight = 0;
+        document.querySelectorAll('.custom_hotel_card').forEach(card => {
+            maxHeight = Math.max(maxHeight, card.offsetHeight);
+        });
+        document.querySelectorAll('.custom_hotel_card').forEach(card => {
+            card.style.height = maxHeight + "px";
+        });
+    });
+</script>

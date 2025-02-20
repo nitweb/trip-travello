@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->integer('adults');
             $table->integer('children')->default(0);
             $table->integer('infants')->default(0);
+            $table->string('discount_price')->nullable();
             $table->decimal('total_price', 10, 2);
             $table->enum('status', ['Pending', 'Confirmed', 'Cancelled'])->default('Pending');
             $table->timestamps();

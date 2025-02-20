@@ -24,6 +24,7 @@ return new class extends Migration {
             $table->string('image')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->unsignedInteger('price_per_night');
+            $table->string('discount_price')->nullable();
             $table->timestamps();
         });
     }
