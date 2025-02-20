@@ -295,7 +295,7 @@ class UserController extends Controller
         $validator = Validator::make(
             $request->only(['phone', 'password']),
             [
-                'phone' => ['required', 'unique:users,phone'],
+                'phone' => ['required'],
                 'password' => ['required'],
             ],
             [
