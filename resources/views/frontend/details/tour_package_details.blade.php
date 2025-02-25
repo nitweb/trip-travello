@@ -214,15 +214,18 @@
                                     <ul class="list-items">
                                         <li>
                                             <i class="la la-map-marker icon-element me-2"></i>
-                                            <a>586/3 (Ground Floor), Shatabdi Haque Tower,Bagum Rokeya Sharani, Shewarapara ,Dhaka1216. (Beside Metrorail No. 318 Pillar)</a>
+                                            <a>{{ siteSetting()->site_address }}</a>
                                         </li>
                                         <li>
                                             <i class="la la-phone icon-element me-2"></i>
-                                            <a href="tel:+8801731955666">01731-955666</a>
+                                            <a href="tel:{{ siteSetting()->site_phone }}">{{ siteSetting()->site_phone }}</a>
                                         </li>
+                                        @if (!empty(siteSetting()->site_phone_alter))
+                                            <li><i class="fa-solid fa-phone-volume"></i> <a href="tel:{{ siteSetting()->site_phone_alter }}">{{ siteSetting()->site_phone_alter }}</a></li>
+                                        @endif
                                         <li>
                                             <i class="la la-envelope icon-element me-2"></i>
-                                            <a href="mailto:info@triptravello.com">info@triptravello.com</a>
+                                            <a href="mailto:{{ siteSetting()->site_email }}">{{ siteSetting()->site_email }}</a>
                                         </li>
                                     </ul>
                                 </div>

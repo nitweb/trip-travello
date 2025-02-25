@@ -298,15 +298,22 @@
         });
     </script>
 
+    <style>
+        .modal-lg,
+        .modal-xl {
+            --bs-modal-width: 1180px;
+        }
+    </style>
+
     <!-- Image Popup Modal -->
     <div class="modal fade" id="imagePopup" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-body position-relative">
+            <div class="modal-content" style="height: 100vh; margin-top: 50px;">
+                <div class="modal-body position-relative" style="height: 100%;">
                     <button type="button" class="btn-close close custom_pop_image" data-bs-dismiss="modal" aria-label="Close">
                         {{-- <span aria-hidden="true" class="la la-close"></span> --}}
                     </button>
-                    <img src="{{ asset($popup_image->popup_image) }}" class="img-fluid w-100" alt="Popup Image">
+                    <img src="{{ asset($popup_image->popup_image) }}" class="img-fluid w-100 h-100" alt="Popup Image">
                 </div>
             </div>
         </div>
@@ -323,7 +330,8 @@
                 speed: 0.05,
                 /*true/false/number*/
                 /*For vertical/horizontal 600*/
-                /*For marquee 0.05*/ /*For typewriter 50*/
+                /*For marquee 0.05*/
+                /*For typewriter 50*/
                 controls: {
                     toggle: $('.acme-news-ticker-pause'),
                     /*Can be used for horizontal/horizontal/typewriter*/
