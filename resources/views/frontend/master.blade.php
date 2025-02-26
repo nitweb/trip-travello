@@ -321,6 +321,17 @@
         .custom_popup_image_cross.btn-close {
             background: #fff var(--bs-btn-close-bg) center/1em auto no-repeat !important;
         }
+
+        @media (max-width: 768px) {
+            .custom_popup_image_content {
+                height: auto;
+            }
+
+            .custom_popup_image_cross {
+                top: -30px;
+                right: 0px;
+            }
+        }
     </style>
 
     <!-- Image Popup Modal -->
