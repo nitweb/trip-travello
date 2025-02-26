@@ -303,6 +303,24 @@
         .modal-xl {
             --bs-modal-width: 1180px;
         }
+
+        .custom_popup_image_content {
+            height: 93vh;
+            z-index: 999999;
+        }
+
+        .custom_popup_image_cross {
+            position: absolute;
+            top: 0px;
+            right: -30px;
+            border: 1px solid #000;
+            font-size: 15px;
+            padding: 5px;
+        }
+
+        .custom_popup_image_cross.btn-close {
+            background: #fff var(--bs-btn-close-bg) center/1em auto no-repeat !important;
+        }
     </style>
 
     <!-- Image Popup Modal -->
