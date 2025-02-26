@@ -308,7 +308,7 @@
     <!-- Image Popup Modal -->
     <div class="modal fade" id="imagePopup" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content" style="height: 100vh; margin-top: 50px;">
+            <div class="modal-content" style="height: 93vh; z-index: 999999;">
                 <div class="modal-body position-relative" style="height: 100%;">
                     <button type="button" class="btn-close close custom_pop_image" data-bs-dismiss="modal" aria-label="Close">
                         {{-- <span aria-hidden="true" class="la la-close"></span> --}}
