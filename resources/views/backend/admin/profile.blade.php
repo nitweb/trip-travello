@@ -1,6 +1,6 @@
 @extends('backend.admin.master')
 
-@section('admin_title', $title )
+@section('admin_title', 'Profile - ' . $admin_profile->name)
 
 @section('admin_content')
 
