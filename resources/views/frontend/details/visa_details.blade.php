@@ -105,6 +105,20 @@
                                                             Download Document
                                                         </a>
                                                     </div>
+                                                    <div class="col-lg-4">
+                                                        <button onclick="printDocument('{{ asset($visa != null ? $visa->document_upload : '#!') }}')" class="theme-btn w-100 text-center" title="Print Document">
+                                                            <i class="la la-print"></i>
+                                                        </button>
+                                                    </div>
+
+                                                    <script>
+                                                        function printDocument(url) {
+                                                            var printWindow = window.open(url, '_blank');
+                                                            printWindow.addEventListener('load', function() {
+                                                                printWindow.print();
+                                                            }, true);
+                                                        }
+                                                    </script>
                                                 </div>
                                             </div>
                                         </div>
