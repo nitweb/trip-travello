@@ -26,6 +26,7 @@
                             <div class="card-body">
 
                                 @include('widgets.errors')
+                                @include('widgets.success')
 
                                 <form id="form" action="{{ route('admin.banner_video.update') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 

@@ -67,7 +67,7 @@ class BannerVideoController extends Controller
 
             DB::commit();
 
-            return redirect()->route('admin.banner_video.list')->with('success', 'Banner Video Updated Successfully');
+            return redirect()->back()->with('success', 'Banner Video Updated Successfully');
         } catch (\Exception $e) {
             DB::rollBack();
 
