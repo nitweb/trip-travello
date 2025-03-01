@@ -30,6 +30,16 @@
                 </ul>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.banner_video.list') || request()->routeIs('admin.banner_video.edit') ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="list"></i>
+                    <span>Banner Video</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link {{ request()->routeIs('admin.banner_video.edit') ? 'active' : '' }}" href="{{ route('admin.banner_video.edit', 1) }}">Edit Banner Video</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.exclusive_offers.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\AboutUsController;
 use App\Http\Controllers\Backend\Admin\AdminController;
+use App\Http\Controllers\Backend\BannerVideoController;
 use App\Http\Controllers\Backend\Blog\BlogCategoryController;
 use App\Http\Controllers\Backend\Blog\BlogController;
 use App\Http\Controllers\Backend\CareerController;
@@ -556,6 +557,20 @@ Route::group(
                 Route::get('/edit/{id}', 'NewsTickerEdit')->name('edit');
                 Route::post('/update', 'NewsTickerUpdate')->name('update');
                 Route::get('/delete/{id}', 'NewsTickerDelete')->name('delete');
+            },
+        );
+
+        // Banner Video All Routes
+        Route::group(
+            [
+                'prefix' => 'banner_video',
+                'controller' => BannerVideoController::class,
+                'as' => 'banner_video.',
+            ],
+            function () {
+                // Route::get('/list', 'BannerVideoList')->name('list');
+                Route::get('/edit/{id}', 'BannerVideoEdit')->name('edit');
+                Route::post('/update', 'BannerVideoUpdate')->name('update');
             },
         );
     },

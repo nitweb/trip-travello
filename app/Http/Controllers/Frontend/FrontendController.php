@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
+use App\Models\BannerVideo;
 use App\Models\Blog;
 use App\Models\Career;
 use App\Models\ExclusiveOffers;
@@ -73,7 +74,9 @@ class FrontendController extends Controller
 
         $news_ticker = NewsTicker::where('status', 'active')->latest()->get();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker'));
+        $banner_video = BannerVideo::latest()->get()->first();
+
+        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker', 'banner_video'));
     } // End Method
 
     public function ServiceList()

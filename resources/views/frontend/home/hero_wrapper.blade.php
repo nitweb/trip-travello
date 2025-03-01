@@ -2,7 +2,7 @@
 
     <div class="hero-box custom_hero_box_home">
         <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
-            <source src="{{ asset('/frontend/video/Lalakhal.mp4') }}" type="video/mp4">
+            <source src="{{ asset($banner_video->banner_video) }}" type="video/mp4">
         </video>
 
         <span class="line-bg line-bg1"></span>
@@ -479,7 +479,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                    </div>                                        
+                                    </div>
                                     <div class="btn-box pt-3">
                                         <button type="submit" class="theme-btn">Search Now</button>
                                     </div>
