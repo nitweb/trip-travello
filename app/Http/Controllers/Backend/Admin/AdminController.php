@@ -4,14 +4,11 @@ namespace App\Http\Controllers\Backend\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
-use App\Models\Blog;
 use App\Models\Contact;
 use App\Models\FlightBooking;
 use App\Models\Hotel;
 use App\Models\HotelBooking;
 use App\Models\OurTeam;
-use App\Models\Service;
-use App\Models\Slider;
 use App\Models\TourPackageConfirmation;
 use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
@@ -29,8 +26,6 @@ class AdminController extends Controller
 {
     public function AdminDashboard()
     {
-        $slider = Slider::where('status', 'active')->latest()->get();
-
         $about_us = AboutUs::where('id', 1)->latest()->get();
 
         $chairman_message = AboutUs::where('id', 2)->latest()->get();
@@ -48,9 +43,8 @@ class AdminController extends Controller
         $umrah_hajj_confirmations = UmrahHajjConfirmation::all();
 
         $tour_package_confirmations = TourPackageConfirmation::all();
-        
 
-        return view('backend.admin.index', compact('slider', 'about_us', 'chairman_message', 'our_team', 'flight_bookings', 'hotel_bookings', 'contact_message', 'visa_confirmations', 'umrah_hajj_confirmations', 'tour_package_confirmations'));
+        return view('backend.admin.index', compact('about_us', 'chairman_message', 'our_team', 'flight_bookings', 'hotel_bookings', 'contact_message', 'visa_confirmations', 'umrah_hajj_confirmations', 'tour_package_confirmations'));
     } // End Method
 
     public function AdminLogout(Request $request)

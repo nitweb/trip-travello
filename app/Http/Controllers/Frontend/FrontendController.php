@@ -6,8 +6,6 @@ use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
 use App\Models\BannerVideo;
-use App\Models\Blog;
-use App\Models\Career;
 use App\Models\ExclusiveOffers;
 use App\Models\FlightBooking;
 use App\Models\Hotel;
@@ -16,8 +14,6 @@ use App\Models\HotelRoom;
 use App\Models\NewsTicker;
 use App\Models\OurTeam;
 use App\Models\PopUpImage;
-use App\Models\Service;
-use App\Models\ServiceCategory;
 use App\Models\Setting;
 use App\Models\SuccessStory;
 use App\Models\TourPackage;
@@ -27,7 +23,6 @@ use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaConfirmation;
-use App\Models\WhoWeAre;
 use GrahamCampbell\ResultType\Success;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,18 +35,6 @@ class FrontendController extends Controller
 
     public function Index()
     {
-        $services = Service::where('status', 'active')
-            ->whereHas('serviceDetail.category', function ($q) {
-                $q->where('name', 'home');
-            })
-            ->latest()
-            ->take(8)
-            ->get();
-
-        $blog = Blog::where('status', 'active')->latest()->take(3)->get();
-
-        $who_we_are = WhoWeAre::where('id', 1)->latest()->get()->first();
-
         $hotel = Hotel::where('status', 'active')->latest()->get();
 
         $visa_country_name = Visa::where('status', 'active')->latest()->pluck('country_name')->toArray();
@@ -76,19 +59,7 @@ class FrontendController extends Controller
 
         $banner_video = BannerVideo::latest()->get()->first();
 
-        return view('frontend.index', compact('services', 'blog', 'who_we_are', 'hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker', 'banner_video'));
-    } // End Method
-
-    public function ServiceList()
-    {
-        $services = Service::where('status', 'active')->latest()->get();
-        return view('frontend.pages.our_services', compact('services'));
-    } // End Method
-
-    public function ServiceDetails($slug)
-    {
-        $service = Service::where('slug', $slug)->first();
-        return view('frontend.details.service_details', compact('service'));
+        return view('frontend.index', compact('hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker', 'banner_video'));
     } // End Method
 
     public function ContactUs()
@@ -111,19 +82,6 @@ class FrontendController extends Controller
         return view('frontend.pages.about_us', compact('about_us', 'who_we_are', 'what_we_do', 'our_mission', 'our_team'));
     } // End Method
 
-    public function BlogList()
-    {
-        $blog = Blog::where('status', 'active')->latest()->get();
-        return view('frontend.pages.our_blog', compact('blog'));
-    } // End Method
-
-    public function BlogDetails($slug)
-    {
-        $blog = Blog::where('slug', $slug)->first();
-        $author = User::where('id', $blog->created_by)->first()->name;
-        return view('frontend.details.blog_details', compact('blog', 'author'));
-    } // End Method
-
     public function PrivacyPolicy()
     {
         return view('frontend.pages.privacy_policy');
@@ -144,18 +102,6 @@ class FrontendController extends Controller
             return $item->type == 'student_level';
         });
         return view('frontend.pages.our_team', compact('team', 'top_level_team', 'student_level_team'));
-    } // End Method
-
-    public function CareerList()
-    {
-        $career = Career::where('status', 'active')->latest()->get();
-        return view('frontend.pages.career', compact('career'));
-    } // End Method
-
-    public function CareerDetails($slug)
-    {
-        $job_application = Career::where('slug', $slug)->first();
-        return view('frontend.details.job_details', compact('job_application'));
     } // End Method
 
     public function Flight()

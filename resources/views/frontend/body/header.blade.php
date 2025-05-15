@@ -55,7 +55,7 @@
                         <a href="#" class="down-button"><i class="la la-angle-down"></i></a>
 
                         <div class="logo">
-                            <a href="{{ route('frontend.index') }}"><img src="{{ asset('/frontend/images/logo.png') }}" width="150" alt="logo" /></a>
+                            <a href="{{ route('frontend.index') }}"><img src="{{ asset(siteSetting()->header_logo) }}" width="150" alt="Header Logo" /></a>
                             <div class="menu-toggler">
                                 <i class="la la-bars"></i>
                                 <i class="la la-times"></i>

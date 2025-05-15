@@ -926,14 +926,6 @@ if (!function_exists('icons')) {
         }
     }
 
-    if (!function_exists('jobPost')) {
-        function jobPost()
-        {
-            $job_post = Career::where('status', 'active')->latest()->get();
-            return $job_post;
-        }
-    }
-
     if (!function_exists('umrahHajj')) {
         function umrahHajj()
         {

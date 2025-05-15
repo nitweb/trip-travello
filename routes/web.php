@@ -3,28 +3,19 @@
 use App\Http\Controllers\Backend\AboutUsController;
 use App\Http\Controllers\Backend\Admin\AdminController;
 use App\Http\Controllers\Backend\BannerVideoController;
-use App\Http\Controllers\Backend\Blog\BlogCategoryController;
-use App\Http\Controllers\Backend\Blog\BlogController;
-use App\Http\Controllers\Backend\CareerController;
 use App\Http\Controllers\Backend\ContactController;
 use App\Http\Controllers\Backend\ExclusiveOffersController;
 use App\Http\Controllers\Backend\FlightBookingController;
 use App\Http\Controllers\Backend\HotelBookingController;
 use App\Http\Controllers\Backend\HotelController;
 use App\Http\Controllers\Backend\HotelRoomController;
-use App\Http\Controllers\Backend\JobApplyController;
 use App\Http\Controllers\Backend\NewsTickerController;
 use App\Http\Controllers\Backend\OurTeamController;
 use App\Http\Controllers\Backend\PopUpImageController;
-use App\Http\Controllers\Backend\ServiceCategoryController;
-use App\Http\Controllers\Backend\ServiceController;
-use App\Http\Controllers\Backend\ServiceSubCategoryController;
 use App\Http\Controllers\Backend\Settings\SettingController;
-use App\Http\Controllers\Backend\SliderController;
 use App\Http\Controllers\Backend\TourPackageController;
 use App\Http\Controllers\Backend\UmrahHajjController;
 use App\Http\Controllers\Backend\VisaController;
-use App\Http\Controllers\Backend\WhoWeAreController;
 
 use App\Http\Controllers\Frontend\FlightSearchController;
 
@@ -49,7 +40,6 @@ Route::group(
         Route::get('/', [FrontendController::class, 'index'])->name('frontend.index');
         // Contact Message Store Route
         Route::post('/admin/contact/store', [ContactController::class, 'ContactStore'])->name('admin.contact.store');
-        Route::post('/admin/job-application/store', [JobApplyController::class, 'JobApplyStore'])->name('admin.job_apply.store');
 
         Route::group(
             [
@@ -58,18 +48,11 @@ Route::group(
                 'as' => 'frontend.',
             ],
             function () {
-                Route::get('/services', 'ServiceList')->name('services.list');
-                Route::get('/services/{slug}', 'ServiceDetails')->name('service.details');
                 Route::get('/contact-us', 'ContactUs')->name('contact.us');
                 Route::get('/about-us', 'AboutUs')->name('about.us');
-                Route::get('/blog', 'BlogList')->name('blog');
-                Route::get('/blog/{slug}', 'BlogDetails')->name('blog.details');
                 Route::get('/privacy-policy', 'PrivacyPolicy')->name('privacy.policy');
                 Route::get('/terms-conditions', 'TermsConditions')->name('terms.conditions');
                 Route::get('/team', 'TeamList')->name('team.list');
-                Route::get('/career', 'CareerList')->name('career.list');
-                Route::get('/job/{slug}', 'CareerDetails')->name('career.details');
-                Route::get('/who-we-are', 'WhoWeAre')->name('who.we.are');
                 Route::get('/flight', 'Flight')->name('flight');
                 Route::get('/hotel', 'Hotel')->name('hotel');
                 Route::get('/hotel/{slug}', 'HotelDetails')->name('hotel.details');
@@ -184,74 +167,6 @@ Route::group(
             },
         );
 
-        // Slider All Routes
-        Route::group(
-            [
-                'prefix' => 'slider',
-                'controller' => SliderController::class,
-                'as' => 'slider.',
-            ],
-            function () {
-                Route::get('/list', 'SliderList')->name('list');
-                Route::get('/add', 'SliderAdd')->name('add');
-                Route::post('/store', 'SliderStore')->name('store');
-                Route::get('/edit/{id}', 'SliderEdit')->name('edit');
-                Route::post('/update', 'SliderUpdate')->name('update');
-                Route::get('/delete/{id}', 'SliderDelete')->name('delete');
-            },
-        );
-
-        // Service Category All Routes
-        Route::group(
-            [
-                'prefix' => 'service-category',
-                'controller' => ServiceCategoryController::class,
-                'as' => 'service-category.',
-            ],
-            function () {
-                Route::get('/list', 'ServiceCategoryList')->name('list');
-                Route::get('/add', 'ServiceCategoryAdd')->name('add');
-                Route::post('/store', 'ServiceCategoryStore')->name('store');
-                Route::get('/edit/{id}', 'ServiceCategoryEdit')->name('edit');
-                Route::post('/update', 'ServiceCategoryUpdate')->name('update');
-                Route::get('/delete/{id}', 'ServiceCategoryDelete')->name('delete');
-            },
-        );
-
-        // Service Sub Category All Routes
-        Route::group(
-            [
-                'prefix' => 'service-sub-category',
-                'controller' => ServiceSubCategoryController::class,
-                'as' => 'service-sub-category.',
-            ],
-            function () {
-                Route::get('/list', 'ServiceSubCategoryList')->name('list');
-                Route::get('/add', 'ServiceSubCategoryAdd')->name('add');
-                Route::post('/store', 'ServiceSubCategoryStore')->name('store');
-                Route::get('/edit/{id}', 'ServiceSubCategoryEdit')->name('edit');
-                Route::post('/update', 'ServiceSubCategoryUpdate')->name('update');
-                Route::get('/delete/{id}', 'ServiceSubCategoryDelete')->name('delete');
-            },
-        );
-
-        // Service All Routes
-        Route::group(
-            [
-                'prefix' => 'service',
-                'controller' => ServiceController::class,
-                'as' => 'service.',
-            ],
-            function () {
-                Route::get('/list', 'ServiceList')->name('list');
-                Route::get('/add', 'ServiceAdd')->name('add');
-                Route::post('/store', 'ServiceStore')->name('store');
-                Route::get('/edit/{id}', 'ServiceEdit')->name('edit');
-                Route::post('/update', 'ServiceUpdate')->name('update');
-                Route::get('/delete/{id}', 'ServiceDelete')->name('delete');
-            },
-        );
-
         // Setting All Routes
         Route::group(
             [
@@ -353,85 +268,6 @@ Route::group(
                 Route::get('/delete/{id}', 'OurTeamDelete')->name('delete');
             },
         );
-
-        // Blog Category All Routes
-        Route::group(
-            [
-                'prefix' => 'blog-category',
-                'controller' => BlogCategoryController::class,
-                'as' => 'blog-category.',
-            ],
-            function () {
-                Route::get('/list', 'BlogCategoryList')->name('list');
-                Route::get('/add', 'BlogCategoryAdd')->name('add');
-                Route::post('/store', 'BlogCategoryStore')->name('store');
-                Route::get('/edit/{id}', 'BlogCategoryEdit')->name('edit');
-                Route::post('/update', 'BlogCategoryUpdate')->name('update');
-                Route::get('/delete/{id}', 'BlogCategoryDelete')->name('delete');
-            },
-        );
-
-        // Blog All Routes
-        Route::group(
-            [
-                'prefix' => 'blog',
-                'controller' => BlogController::class,
-                'as' => 'blog.',
-            ],
-            function () {
-                Route::get('/list', 'BlogList')->name('list');
-                Route::get('/add', 'BlogAdd')->name('add');
-                Route::post('/store', 'BlogStore')->name('store');
-                Route::get('/edit/{id}', 'BlogEdit')->name('edit');
-                Route::post('/update', 'BlogUpdate')->name('update');
-                Route::get('/delete/{id}', 'BlogDelete')->name('delete');
-            },
-        );
-
-        // Career All Routes
-        Route::group(
-            [
-                'prefix' => 'career',
-                'controller' => CareerController::class,
-                'as' => 'career.',
-            ],
-            function () {
-                Route::get('/list', 'CareerList')->name('list');
-                Route::get('/add', 'CareerAdd')->name('add');
-                Route::post('/store', 'CareerStore')->name('store');
-                Route::get('/edit/{id}', 'CareerEdit')->name('edit');
-                Route::post('/update', 'CareerUpdate')->name('update');
-                Route::get('/delete/{id}', 'CareerDelete')->name('delete');
-            },
-        );
-
-        // Job Apply All Routes
-        Route::group(
-            [
-                'prefix' => 'job-apply',
-                'controller' => JobApplyController::class,
-                'as' => 'job_apply.',
-            ],
-            function () {
-                Route::get('/list', 'JobApplyList')->name('list');
-                Route::get('/delete/{id}', 'JobApplyDelete')->name('delete');
-                Route::post('/job-apply/delete-selected', 'deleteSelected')->name('deleteSelected');
-            },
-        );
-
-        // Who We Are All Routes
-        // Route::group(
-        //     [
-        //         'prefix' => 'who-we-are',
-        //         'controller' => WhoWeAreController::class,
-        //         'as' => 'who-we-are.',
-        //     ],
-        //     function () {
-        //         Route::get('/list', 'WhoWeAreList')->name('list');
-        //         Route::get('/edit/{id}', 'WhoWeAreEdit')->name('edit');
-        //         Route::post('/update', 'WhoWeAreUpdate')->name('update');
-        //     },
-        // );
 
         // Visa All Routes
         Route::group(

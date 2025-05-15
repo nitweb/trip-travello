@@ -8,7 +8,7 @@
             <div class="col-lg-3 responsive-column">
                 <div class="footer-item">
                     <div class="footer-logo">
-                        <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset(siteSetting()->footer_logo) }}" width="150" alt="logo" /></a>
+                        <a href="{{ route('frontend.index') }}" class="foot__logo"><img src="{{ asset(siteSetting()->footer_logo) }}" width="150" alt="Footer Logo" /></a>
                     </div>
                     <div class="footer__desc mt-3" style="text-align: justify;">
                         {{ siteSetting()->footer_text }}
