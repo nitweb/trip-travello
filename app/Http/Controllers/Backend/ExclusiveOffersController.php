@@ -51,12 +51,10 @@ class ExclusiveOffersController extends Controller
 
             if ($request->file('offer_image')) {
                 $offer_image = $request->file('offer_image');
-                $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $offer_image->getClientOriginalExtension();
-                $image = $manager->read($offer_image);
-                $image->resize(372, 170);
-                $image->toJpeg(80)->save(base_path('public/uploads/offer_image/' . $name_gen));
-                $data->offer_image = 'uploads/offer_image/' . $name_gen;
+                $upload_path = 'uploads/offer_image/';
+                $offer_image->move(public_path($upload_path), $name_gen);
+                $data->offer_image = $upload_path . $name_gen;
             }
 
             $data->save();
@@ -118,12 +116,10 @@ class ExclusiveOffersController extends Controller
                     unlink(base_path('public/' . $data->offer_image));
                 }
                 $offer_image = $request->file('offer_image');
-                $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $offer_image->getClientOriginalExtension();
-                $image = $manager->read($offer_image);
-                $image->resize(372, 170);
-                $image->toJpeg(80)->save(base_path('public/uploads/offer_image/' . $name_gen));
-                $data->offer_image = 'uploads/offer_image/' . $name_gen;
+                $upload_path = 'uploads/offer_image/';
+                $offer_image->move(public_path($upload_path), $name_gen);
+                $data->offer_image = $upload_path . $name_gen;
             }
 
             $data->save();
