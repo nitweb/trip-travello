@@ -183,26 +183,27 @@
                             </div>
 
                             <div class="sidebar-widget single-content-widget">
-                                <h3 class="title stroke-shape">Why Book With Us?</h3>
+                                <h3 class="title stroke-shape">Cancellation Policy</h3>
                                 <div class="sidebar-list">
                                     <ul class="list-items">
                                         <li>
-                                            <i class="la la-dollar icon-element me-2"></i>No-hassle
-                                            best price guarantee
+                                            <i class="la la-calendar-times-o icon-element me-2"></i>
+                                            Free cancellation up to 7 days before departure
                                         </li>
                                         <li>
-                                            <i class="la la-microphone icon-element me-2"></i>Customer care available 24/7
+                                            <i class="la la-exclamation-triangle icon-element me-2"></i>
+                                            50% refund for cancellations 3-6 days before departure
                                         </li>
                                         <li>
-                                            <i class="la la-thumbs-up icon-element me-2"></i>Hand-picked Tours & Activities
+                                            <i class="la la-times-circle icon-element me-2"></i>
+                                            No refund for cancellations within 2 days of departure
                                         </li>
                                         <li>
-                                            <i class="la la-file-text icon-element me-2"></i>Free
-                                            Travel Insureance
+                                            <i class="la la-info-circle icon-element me-2"></i>
+                                            Please contact us for more details on our cancellation policy
                                         </li>
                                     </ul>
                                 </div>
-                                <!-- end sidebar-list -->
                             </div>
 
                             <div class="sidebar-widget single-content-widget">
