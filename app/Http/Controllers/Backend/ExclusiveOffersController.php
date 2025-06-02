@@ -53,7 +53,20 @@ class ExclusiveOffersController extends Controller
                 $offer_image = $request->file('offer_image');
                 $name_gen = hexdec(uniqid()) . '.' . $offer_image->getClientOriginalExtension();
                 $upload_path = 'uploads/offer_image/';
-                $offer_image->move(public_path($upload_path), $name_gen);
+                $full_path = public_path($upload_path . $name_gen);
+
+                // Check if file is SVG
+                if (strtolower($offer_image->getClientOriginalExtension()) === 'svg') {
+                    // Just move SVG as is (no resizing)
+                    $offer_image->move(public_path($upload_path), $name_gen);
+                } else {
+                    // Resize image to 372x170 using Intervention Image
+                    $manager = new ImageManager(new Driver());
+                    $image = $manager->read($offer_image->getPathname());
+                    $image = $image->resize(372, 170);
+                    $image->toJpeg()->save($full_path);
+                }
+
                 $data->offer_image = $upload_path . $name_gen;
             }
 
@@ -118,7 +131,19 @@ class ExclusiveOffersController extends Controller
                 $offer_image = $request->file('offer_image');
                 $name_gen = hexdec(uniqid()) . '.' . $offer_image->getClientOriginalExtension();
                 $upload_path = 'uploads/offer_image/';
-                $offer_image->move(public_path($upload_path), $name_gen);
+                $full_path = public_path($upload_path . $name_gen);
+
+                if (strtolower($offer_image->getClientOriginalExtension()) === 'svg') {
+                    // Just move SVG as is (no resizing)
+                    $offer_image->move(public_path($upload_path), $name_gen);
+                } else {
+                    // Resize image to 372x170 using Intervention Image
+                    $manager = new ImageManager(new Driver());
+                    $image = $manager->read($offer_image->getPathname());
+                    $image = $image->resize(372, 170);
+                    $image->toJpeg()->save($full_path);
+                }
+
                 $data->offer_image = $upload_path . $name_gen;
             }
 
