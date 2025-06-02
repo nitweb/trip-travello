@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backend\AboutUsController;
 use App\Http\Controllers\Backend\Admin\AdminController;
+use App\Http\Controllers\Backend\AirlinesController;
 use App\Http\Controllers\Backend\BannerVideoController;
 use App\Http\Controllers\Backend\ContactController;
 use App\Http\Controllers\Backend\ExclusiveOffersController;
@@ -60,7 +61,6 @@ Route::group(
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
 
                 Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
-                Route::get('/airline', 'Airline')->name('airline');
                 Route::get('/flight/details', 'FlightDetails')->name('flight.details');
                 //Visa
                 Route::get('/visa/{country_name}-{visa_type}', 'VisaDetails')->name('visa.details');
@@ -79,6 +79,9 @@ Route::group(
                 Route::get('/tour-package', 'TourPackage')->name('tour.package');
                 Route::get('/tour-package-details/{slug}', 'TourPackageDetails')->name('tour.package.details');
                 Route::post('/tour-package/confirmation/store', 'TourPackageConfirmationStore')->name('tour.package.confirmation.store');
+
+                // Airlines
+                Route::get('/airline-details/{slug}', 'AirlineDetails')->name('airline.details');
             },
         );
 
@@ -407,6 +410,23 @@ Route::group(
                 // Route::get('/list', 'BannerVideoList')->name('list');
                 Route::get('/edit/{id}', 'BannerVideoEdit')->name('edit');
                 Route::post('/update', 'BannerVideoUpdate')->name('update');
+            },
+        );
+
+        // Airlines All Routes
+        Route::group(
+            [
+                'prefix' => 'airlines',
+                'controller' => AirlinesController::class,
+                'as' => 'airlines.',
+            ],
+            function () {
+                Route::get('/list', 'AirlineList')->name('list');
+                Route::get('/add', 'AirlineAdd')->name('add');
+                Route::post('/store', 'AirlineStore')->name('store');
+                Route::get('/edit/{id}', 'AirlineEdit')->name('edit');
+                Route::post('/update', 'AirlineUpdate')->name('update');
+                Route::get('/delete/{id}', 'AirlineDelete')->name('delete');
             },
         );
     },

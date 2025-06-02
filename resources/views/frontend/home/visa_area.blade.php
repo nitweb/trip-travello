@@ -1,4 +1,4 @@
-<section class="car-area section-bg section-padding">
+<section class="car-area section-padding section-bg">
     <div class="container">
         <!-- Section Title -->
         <div class="row">

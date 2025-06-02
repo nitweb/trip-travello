@@ -30,15 +30,14 @@
     {{-- ############### Most Popular Destinations ############### --}}
     @include('frontend.home.most_popular_destinations')
 
+    {{-- ############### Search Top Airlines ############### --}}
+    @include('frontend.home.search_top_airlines')
+
     {{-- ############### Visa Area ############### --}}
     @include('frontend.home.visa_area')
-
-    <div class="section-block"></div>
 
     {{-- ############### Hotel Area ############### --}}
     @include('frontend.home.hotel_area')
 
-    {{-- ############### Search Top Airlines ############### --}}
-    {{-- @include('frontend.home.search_top_airlines') --}}
 
 @endsection

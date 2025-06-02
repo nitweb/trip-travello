@@ -95,6 +95,20 @@
                 </ul>
             </li>
 
+            @php
+                $airlinesActive = request()->routeIs('admin.airlines.list') || request()->routeIs('admin.airlines.add');
+            @endphp
+            <li class="dropdown {{ $airlinesActive ? 'active' : '' }}">
+                <a href="#" class="menu-toggle nav-link has-dropdown">
+                    <i data-feather="list"></i>
+                    <span>Airlines</span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link {{ request()->routeIs('admin.airlines.list') ? 'active' : '' }}" href="{{ route('admin.airlines.list') }}">Airlines List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.airlines.add') ? 'active' : '' }}" href="{{ route('admin.airlines.add') }}">Airline Add</a></li>
+                </ul>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.visa.list') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>

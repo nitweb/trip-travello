@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Backend\VisaController;
 use App\Http\Controllers\Controller;
 use App\Models\AboutUs;
+use App\Models\Airlines;
 use App\Models\BannerVideo;
 use App\Models\ExclusiveOffers;
 use App\Models\FlightBooking;
@@ -59,7 +60,9 @@ class FrontendController extends Controller
 
         $banner_video = BannerVideo::latest()->get()->first();
 
-        return view('frontend.index', compact('hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker', 'banner_video'));
+        $airlines = Airlines::where('status', 'active')->orderBy('airline_name')->get();
+
+        return view('frontend.index', compact('hotel', 'visa_country_name', 'visa_type', 'hotelsByCity', 'our_team', 'exclusive_offers', 'news_ticker', 'banner_video', 'airlines'));
     } // End Method
 
     public function ContactUs()
@@ -107,7 +110,10 @@ class FrontendController extends Controller
     public function Flight()
     {
         $exclusive_offers = ExclusiveOffers::where('status', 'active')->latest()->get();
-        return view('frontend.pages.flight', compact('exclusive_offers'));
+
+         $airlines = Airlines::where('status', 'active')->orderBy('airline_name')->get();
+
+        return view('frontend.pages.flight', compact('exclusive_offers', 'airlines'));
     }
 
     public function Hotel()
@@ -332,4 +338,16 @@ class FrontendController extends Controller
 
         return view('frontend.pages.tour_package_confirmation_note');
     }
+
+    public function AirlineDetails($slug)
+    {
+        $airline = Airlines::where('airline_slug', $slug)->first();
+
+        $similar_airlines = Airlines::where('status', 'active')
+            ->where('airline_slug', '!=', $slug)
+            ->orderBy('airline_name')
+            ->get();
+
+        return view('frontend.details.airline_details', compact('airline', 'similar_airlines'));
+    } // End Method
 }

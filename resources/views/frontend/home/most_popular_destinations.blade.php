@@ -1,4 +1,4 @@
-<section class="hotel-area section-padding overflow-hidden padding-right-100px padding-left-100px">
+<section class="hotel-area section-padding overflow-hidden padding-right-100px padding-left-100px section-bg">
     <div class="container-fluid">
         <div class="row">
             <div class="col-lg-12">
