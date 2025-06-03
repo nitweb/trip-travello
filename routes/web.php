@@ -15,6 +15,7 @@ use App\Http\Controllers\Backend\OurTeamController;
 use App\Http\Controllers\Backend\PopUpImageController;
 use App\Http\Controllers\Backend\Settings\SettingController;
 use App\Http\Controllers\Backend\TourPackageController;
+use App\Http\Controllers\Backend\TourPackageGalleryController;
 use App\Http\Controllers\Backend\UmrahHajjController;
 use App\Http\Controllers\Backend\VisaController;
 
@@ -348,6 +349,23 @@ Route::group(
                 Route::post('/confirmation/status/update', 'TourPackageConfirmationStatusUpdate')->name('confirmation.status.update');
                 Route::get('/confirmation/delete/{id}', 'TourPackageConfirmationDelete')->name('confirmation.delete');
                 Route::post('/confirmation/delete-selected', 'TourPackageConfirmationDeleteSelected')->name('confirmation.deleteSelected');
+            },
+        );
+
+        // Tour Package Gallery All Routes
+        Route::group(
+            [
+                'prefix' => 'tour_gallery',
+                'controller' => TourPackageGalleryController::class,
+                'as' => 'tour_gallery.',
+            ],
+            function () {
+                Route::get('/list', 'TourGalleryList')->name('list');
+                Route::get('/add', 'TourGalleryAdd')->name('add');
+                Route::post('/store', 'TourGalleryStore')->name('store');
+                Route::get('/edit/{id}', 'TourGalleryEdit')->name('edit');
+                Route::post('/update', 'TourGalleryUpdate')->name('update');
+                Route::get('/delete/{id}', 'TourGalleryDelete')->name('delete');
             },
         );
 

@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class TourPackage extends Model
 {
     protected $guarded = [];
+
+    public function galleries()
+    {
+        return $this->hasMany(TourPackageGallery::class, 'tour_package_id', 'id');
+    }
 }

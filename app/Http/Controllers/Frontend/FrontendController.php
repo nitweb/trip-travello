@@ -111,7 +111,7 @@ class FrontendController extends Controller
     {
         $exclusive_offers = ExclusiveOffers::where('status', 'active')->latest()->get();
 
-         $airlines = Airlines::where('status', 'active')->orderBy('airline_name')->get();
+        $airlines = Airlines::where('status', 'active')->orderBy('airline_name')->get();
 
         return view('frontend.pages.flight', compact('exclusive_offers', 'airlines'));
     }
@@ -320,7 +320,7 @@ class FrontendController extends Controller
 
     public function TourPackageDetails($slug)
     {
-        $tour_package = TourPackage::where('slug', $slug)->first();
+        $tour_package = TourPackage::where('slug', $slug)->with('galleries')->first();
 
         return view('frontend.details.tour_package_details', compact('tour_package'));
     } // End Method

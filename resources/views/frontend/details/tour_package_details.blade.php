@@ -4,23 +4,27 @@
 
 @section('frontend_content')
 
-    <section class="container py-3">
-        <div class="gallery-container">
-            <div class="gallery-thumbs-wrapper">
-                <button class="thumb-nav-btn thumb-nav-up" id="thumbNavUp"><i class="fa fa-chevron-up"></i></button>
-                <div class="gallery-thumbs" id="galleryThumbs">
-                    <img src="{{ asset('frontend/images/cars/car-thumb-01.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-01.jpg') }}" class="active" alt="Thumb 1">
-                    <img src="{{ asset('frontend/images/cars/car-thumb-02.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-02.jpg') }}" alt="Thumb 2">
-                    <img src="{{ asset('frontend/images/cars/car-thumb-03.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-03.jpg') }}" alt="Thumb 3">
-                    <img src="{{ asset('frontend/images/cars/car-thumb-04.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-04.jpg') }}" alt="Thumb 4">
-                    <img src="{{ asset('frontend/images/cars/car-thumb-05.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-05.jpg') }}" alt="Thumb 5">
+    <section class=" py-3">
+        @if ($tour_package->galleries->count())
+            <div class="gallery-container">
+                <div class="gallery-thumbs-wrapper">
+                    <button class="thumb-nav-btn thumb-nav-up" id="thumbNavUp">
+                        <i class="fa fa-chevron-up"></i>
+                    </button>
+                    <div class="gallery-thumbs" id="galleryThumbs">
+                        @foreach ($tour_package->galleries as $index => $item)
+                            <img src="{{ asset($item->large_image) }}" data-large="{{ asset($item->large_image) }}" class="{{ $index === 0 ? 'active' : '' }}" alt="{{ $tour_package->name }}" />
+                        @endforeach
+                    </div>
+                    <button class="thumb-nav-btn thumb-nav-down" id="thumbNavDown">
+                        <i class="fa fa-chevron-down"></i>
+                    </button>
                 </div>
-                <button class="thumb-nav-btn thumb-nav-down" id="thumbNavDown"><i class="fa fa-chevron-down"></i></button>
+                <div class="gallery-main" id="galleryMain">
+                    <img src="{{ asset(optional($tour_package->galleries->first())->large_image ?? 'frontend/uploads/tour_gallery.jpg') }}" alt="Large Image" id="mainGalleryImage">
+                </div>
             </div>
-            <div class="gallery-main" id="galleryMain">
-                <img src="{{ asset('frontend/images/cars/car-large-01.jpg') }}" alt="Large Image" id="mainGalleryImage">
-            </div>
-        </div>
+        @endif
     </section>
 
     <section class="tour-detail-area padding-bottom-90px">

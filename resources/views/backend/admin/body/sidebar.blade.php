@@ -131,14 +131,18 @@
                 </ul>
             </li>
 
-            <li class="dropdown {{ request()->routeIs('admin.tour.package.list') ? 'active' : '' }}">
+            @php
+                $tourActive = request()->routeIs('admin.tour.package.list') || request()->routeIs('admin.tour_gallery.list') || request()->routeIs('admin.tour.package.confirmation.list');
+            @endphp
+            <li class="dropdown {{ $tourActive ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>
                     <span>Tour Package</span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ route('admin.tour.package.list') }}">Tour Package List</a></li>
-                    <li><a class="nav-link" href="{{ route('admin.tour.package.confirmation.list') }}">Tour Package Confirmation List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.tour.package.list') ? 'active' : '' }}" href="{{ route('admin.tour.package.list') }}">Package List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.tour_gallery.list') ? 'active' : '' }}" href="{{ route('admin.tour_gallery.list') }}">Gallery List</a></li>
+                    <li><a class="nav-link {{ request()->routeIs('admin.tour.package.confirmation.list') ? 'active' : '' }}" href="{{ route('admin.tour.package.confirmation.list') }}">Confirmation List</a></li>
                 </ul>
             </li>
 
