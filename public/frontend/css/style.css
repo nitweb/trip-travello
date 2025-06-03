@@ -12804,8 +12804,8 @@ a:hover {
 
 .custom_exclusive_offers_image {
   border-radius: 5px;
-  box-shadow: 0 0 40px rgba(82,85,90,0.1);
-  border: 1px solid rgba(128,137,150,0.2);
+  box-shadow: 0 0 40px rgba(82, 85, 90, 0.1);
+  border: 1px solid rgba(128, 137, 150, 0.2);
 }
 
 .custom_exclusive_offers_image img {
@@ -13141,4 +13141,167 @@ a {
 
 /*-----------------------------
 	End: News Ticker
+------------------------------*/
+
+/*-----------------------------
+    Tour Package Gallery
+------------------------------*/
+.gallery-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.gallery-thumbs-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 80px;
+  max-height: 350px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f5f5f5;
+}
+
+.gallery-thumbs::-webkit-scrollbar {
+  width: 6px;
+  background: #f5f5f5;
+}
+
+.gallery-thumbs::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.thumb-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #333;
+  transition: all 0.3s ease;
+  margin-left: -11px;
+}
+
+.thumb-nav-btn:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+}
+
+.gallery-thumbs img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border: 2px solid #eee;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-thumbs img.active {
+  border: 2px solid #007bff;
+}
+
+.see-all-btn {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border: 2px solid #eee;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: center;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.see-all-btn:hover {
+  background-color: #e9e9e9;
+}
+
+.gallery-main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  background: #fafafa;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.gallery-main img.fade-out {
+  opacity: 0;
+}
+
+.thumb-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .gallery-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gallery-main img {
+    max-width: 100%;
+    height: 220px;
+  }
+
+  .gallery-thumbs-wrapper {
+    width: 100%;
+  }
+
+  .gallery-thumbs {
+    flex-direction: row;
+    width: 100%;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+  }
+
+  .gallery-thumbs::-webkit-scrollbar {
+    height: 6px;
+    width: 0;
+  }
+
+  .thumb-nav-btn {
+    display: none;
+  }
+
+  .gallery-thumbs img,
+  .see-all-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 10px;
+  }
+}
+
+/*-----------------------------
+    End: Tour Package Gallery
 ------------------------------*/

@@ -4,18 +4,24 @@
 
 @section('frontend_content')
 
-    <section class="breadcrumb-area bread-bg-2 py-0">
-        <div class="breadcrumb-wrap">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="breadcrumb-btn"></div>
-                    </div>
+    <section class="container py-3">
+        <div class="gallery-container">
+            <div class="gallery-thumbs-wrapper">
+                <button class="thumb-nav-btn thumb-nav-up" id="thumbNavUp"><i class="fa fa-chevron-up"></i></button>
+                <div class="gallery-thumbs" id="galleryThumbs">
+                    <img src="{{ asset('frontend/images/cars/car-thumb-01.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-01.jpg') }}" class="active" alt="Thumb 1">
+                    <img src="{{ asset('frontend/images/cars/car-thumb-02.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-02.jpg') }}" alt="Thumb 2">
+                    <img src="{{ asset('frontend/images/cars/car-thumb-03.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-03.jpg') }}" alt="Thumb 3">
+                    <img src="{{ asset('frontend/images/cars/car-thumb-04.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-04.jpg') }}" alt="Thumb 4">
+                    <img src="{{ asset('frontend/images/cars/car-thumb-05.jpg') }}" data-large="{{ asset('frontend/images/cars/car-large-05.jpg') }}" alt="Thumb 5">
                 </div>
+                <button class="thumb-nav-btn thumb-nav-down" id="thumbNavDown"><i class="fa fa-chevron-down"></i></button>
+            </div>
+            <div class="gallery-main" id="galleryMain">
+                <img src="{{ asset('frontend/images/cars/car-large-01.jpg') }}" alt="Large Image" id="mainGalleryImage">
             </div>
         </div>
     </section>
-
 
     <section class="tour-detail-area padding-bottom-90px">
 
@@ -103,7 +109,7 @@
 
                     <div class="col-lg-4">
 
-                        <div class="sidebar single-content-sidebar mb-0">
+                        <div class="sidebar single-content-sidebar mb-0" style="margin-top: 0; padding-top: 60px;">
 
                             <div class="sidebar-widget single-content-widget">
 

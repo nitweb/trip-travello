@@ -81,7 +81,7 @@ Route::group(
                 Route::post('/tour-package/confirmation/store', 'TourPackageConfirmationStore')->name('tour.package.confirmation.store');
 
                 // Airlines
-                Route::get('/airline-details/{slug}', 'AirlineDetails')->name('airline.details');
+                Route::get('/airline/{slug}', 'AirlineDetails')->name('airline.details');
             },
         );
 

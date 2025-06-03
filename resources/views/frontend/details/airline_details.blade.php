@@ -1,6 +1,6 @@
 @extends('frontend.master')
 
-@section('frontend_title', 'Airline Details | Trip Travello')
+@section('frontend_title', $airline->airline_name . ' | Trip Travello')
 
 @section('frontend_content')
 

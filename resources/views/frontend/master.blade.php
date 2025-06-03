@@ -256,6 +256,8 @@
 
     <script src="{{ asset('/frontend/js/customs/custom_sweet_alert.js') }}"></script>
 
+    <script src="{{ asset('/frontend/js/customs/tour_package_gallery.js') }}"></script>
+
     <!--Start of Tawk.to Script-->
     {{-- <script type="text/javascript">
         var Tawk_API = Tawk_API || {},
