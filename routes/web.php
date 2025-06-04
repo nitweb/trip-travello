@@ -366,6 +366,7 @@ Route::group(
                 Route::get('/edit/{id}', 'TourGalleryEdit')->name('edit');
                 Route::post('/update', 'TourGalleryUpdate')->name('update');
                 Route::get('/delete/{id}', 'TourGalleryDelete')->name('delete');
+                Route::get('/delete/single/{id}', 'TourGalleryDeleteSingle')->name('delete_single');
             },
         );
 

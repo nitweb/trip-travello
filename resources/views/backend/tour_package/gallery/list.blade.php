@@ -38,35 +38,39 @@
                                                 <th>SN</th>
                                                 <th>Tour Package</th>
                                                 <th>Gallery Image</th>
-                                                <th>Status</th>
                                                 <th>Action</th>
                                             </tr>
                                         </thead>
 
                                         <tbody>
                                             @foreach ($tour_galleries as $key => $item)
-                                                <tr>
-                                                    <td>{{ $tour_galleries->count() - $key }}</td>
-                                                    <td>{{ $item->tourPackage->name ?? '-' }}</td>
-                                                    <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->large_image) }});"></div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="badges">
-                                                            @if ($item->status == 'active')
-                                                                <span class="badge badge-success">Active</span>
-                                                            @elseif ($item->status == 'inactive')
-                                                                <span class="badge badge-danger">Inactive</span>
-                                                            @endif
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="table_actions d-flex gap-2">
-                                                            <a href="{{ route('admin.tour_gallery.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
-                                                            <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.tour_gallery.delete', $item->id) }}" data-bs-toggle="modal" data-bs-target="#tour_gallery_delete_modal" data-id="{{ $item->id }}" data-name="{{ $item->tourPackage->name }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
-                                                        </div>
-                                                    </td>
-                                                </tr>
+                                                @if ($loop->first)
+                                                    @php
+                                                        $grouped = $tour_galleries->groupBy(function ($item) {
+                                                            return $item->tourPackage->name ?? '-';
+                                                        });
+                                                        $sn = $grouped->count();
+                                                    @endphp
+                                                    @foreach ($grouped as $packageName => $galleries)
+                                                        <tr>
+                                                            <td>{{ $sn-- }}</td>
+                                                            <td>{{ $packageName }}</td>
+                                                            <td>
+                                                                <div class="d-flex flex-wrap gap-2">
+                                                                    @foreach ($galleries as $gallery)
+                                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($gallery->large_image) }}); width: 60px; height: 60px; background-size: cover; background-position: center; border-radius: 5px; border: 1px solid #eee;"></div>
+                                                                    @endforeach
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <div class="table_actions d-flex gap-2">
+                                                                    <a href="{{ route('admin.tour_gallery.edit', $galleries->first()->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
+                                                                    <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.tour_gallery.delete', $galleries->first()->id) }}" data-bs-toggle="modal" data-bs-target="#tour_gallery_delete_modal" data-id="{{ $galleries->first()->id }}" data-name="{{ $packageName }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endif
                                             @endforeach
                                         </tbody>
 

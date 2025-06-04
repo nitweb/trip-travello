@@ -5,14 +5,17 @@
 @section('frontend_content')
 
     <section class=" py-3">
-        @if ($tour_package->galleries->count())
+        @php
+            $activeGalleries = $tour_package->galleries->where('status', 'active');
+        @endphp
+        @if ($activeGalleries->count())
             <div class="gallery-container">
                 <div class="gallery-thumbs-wrapper">
                     <button class="thumb-nav-btn thumb-nav-up" id="thumbNavUp">
                         <i class="fa fa-chevron-up"></i>
                     </button>
                     <div class="gallery-thumbs" id="galleryThumbs">
-                        @foreach ($tour_package->galleries as $index => $item)
+                        @foreach ($activeGalleries as $index => $item)
                             <img src="{{ asset($item->large_image) }}" data-large="{{ asset($item->large_image) }}" class="{{ $index === 0 ? 'active' : '' }}" alt="{{ $tour_package->name }}" />
                         @endforeach
                     </div>
@@ -21,7 +24,7 @@
                     </button>
                 </div>
                 <div class="gallery-main" id="galleryMain">
-                    <img src="{{ asset(optional($tour_package->galleries->first())->large_image ?? 'frontend/uploads/tour_gallery.jpg') }}" alt="Large Image" id="mainGalleryImage">
+                    <img src="{{ asset(optional($activeGalleries->first())->large_image ?? 'frontend/uploads/tour_gallery.jpg') }}" alt="Large Image" id="mainGalleryImage">
                 </div>
             </div>
         @endif

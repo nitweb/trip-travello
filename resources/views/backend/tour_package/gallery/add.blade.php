@@ -48,24 +48,9 @@
                                     <div class="form-group row mb-4">
                                         <div class="col-md-12">
                                             <label class="col-form-label">Gallery Images</label>
-                                            <table class="table table-bordered" id="images-table">
-                                                <thead>
-                                                    <tr>
-                                                        <th style="width: 80%">Large Image [1226x555]</th>
-                                                        <th style="width: 20%">Action</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <input type="file" name="large_image[]" accept="image/*" class="form-control" required data-parsley-required-message="Large image is required*">
-                                                        </td>
-                                                        <td class="text-center">
-                                                            <button type="button" class="btn btn-success btn-sm add-row"><i class="fas fa-plus"></i></button>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                                            <input type="file" name="large_image[]" accept="image/*" class="form-control" required data-parsley-required-message="Large image is required*" multiple onchange="previewImages(event)">
+                                            <small class="form-text text-muted">You can select multiple images at once. Recommended size: 1200x560.</small>
+                                            <div id="image-preview" class="mt-3 d-flex flex-wrap"></div>
                                         </div>
                                     </div>
 
@@ -93,29 +78,26 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const table = document.getElementById('images-table').getElementsByTagName('tbody')[0];
-
-            table.addEventListener('click', function(e) {
-                if (e.target.closest('.add-row')) {
-                    e.preventDefault();
-                    const newRow = table.rows[0].cloneNode(true);
-                    // Clear file inputs
-                    newRow.querySelectorAll('input[type="file"]').forEach(input => input.value = '');
-                    // Change add button to remove button
-                    const actionCell = newRow.querySelector('td:last-child');
-                    actionCell.innerHTML = '<button type="button" class="btn btn-danger btn-sm remove-row"><i class="fas fa-trash"></i></button>';
-                    table.appendChild(newRow);
-                }
-                if (e.target.closest('.remove-row')) {
-                    e.preventDefault();
-                    const row = e.target.closest('tr');
-                    if (table.rows.length > 1) {
-                        row.remove();
+        function previewImages(event) {
+            const preview = document.getElementById('image-preview');
+            preview.innerHTML = '';
+            const files = event.target.files;
+            if (files) {
+                Array.from(files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.style.height = '80px';
+                        img.style.marginRight = '10px';
+                        img.style.marginBottom = '10px';
+                        img.classList.add('border', 'rounded');
+                        preview.appendChild(img);
                     }
-                }
-            });
-        });
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
     </script>
 
 @endsection
