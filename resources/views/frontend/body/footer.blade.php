@@ -109,7 +109,7 @@
                     <p class="copy__desc">
                         &copy; Copyright Trip Travello <span id="get-year"></span> . Developed with
                         <span class="la la-heart"></span> by
-                        <a href="https://nebulaitbd.com/" target="_blank">Nebula IT</a>
+                        <a href="https://web.nebulaitbd.com/" target="_blank">Nebula IT</a>.
                     </p>
                 </div>
             </div>
