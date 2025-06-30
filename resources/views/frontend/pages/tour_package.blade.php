@@ -67,7 +67,7 @@
                             <div class="card-item">
                                 <div class="card-img">
                                     <a href="{{ route('frontend.tour.package.details', $item->slug) }}" class="d-block">
-                                        <img src="{{ asset($item->image) }}" alt="{{ $item->name }}" />
+                                        <img src="{{ asset($item->image) }}" alt="{{ $item->name }}"  class="img-fluid" style="height: 376px;"/>
                                     </a>
                                 </div>
                                 <div class="card-body">

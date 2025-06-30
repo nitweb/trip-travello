@@ -86,7 +86,7 @@ class TourPackageController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
                 $image = $manager->read($image);
-                $image->resize(376, 300);
+                $image->resize(1080, 1080);
                 $image->toJpeg(80)->save(base_path('public/uploads/tour_package/' . $name_gen));
                 $data->image = 'uploads/tour_package/' . $name_gen;
             }
@@ -184,7 +184,7 @@ class TourPackageController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $image->getClientOriginalExtension();
                 $image = $manager->read($image);
-                $image->resize(376, 300);
+                $image->resize(1080, 1080);
                 $image->toJpeg(80)->save(base_path('public/uploads/tour_package/' . $name_gen));
                 $data->image = 'uploads/tour_package/' . $name_gen;
             }
