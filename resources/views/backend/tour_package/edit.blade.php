@@ -89,6 +89,30 @@
                                             <textarea class="summernote" name="description" required data-parsley-required-message="Description is required*">{{ $tour_package->description }}</textarea>
                                         </div>
 
+                                        <hr>
+
+                                        <div class="col-md-12 mb-4">
+                                            <h6 class="col-form-label">Tour Policies</h6>
+                                            <div id="policy-fields">
+                                                {{-- Loop through existing policies --}}
+                                                @foreach ($tour_package->policies as $policy)
+                                                    <div class="input-group mb-2">
+                                                        <input type="text" name="policies[]" class="form-control" placeholder="Enter policy text" value="{{ $policy->policies }}" required>
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-danger remove-policy-btn" type="button">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                            <button type="button" id="add-policy-btn" class="btn btn-sm btn-info mt-2">
+                                                <i class="fas fa-plus"></i> Add Policy
+                                            </button>
+                                        </div>
+
+                                        <hr>
+
                                         <div class="col-md-12 mb-4">
                                             <label class="col-form-label">Status</label>
                                             <select class="form-control selectric" name="status">

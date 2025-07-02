@@ -195,29 +195,21 @@
 
                             </div>
 
-                            <div class="sidebar-widget single-content-widget">
-                                <h3 class="title stroke-shape">Cancellation Policy</h3>
-                                <div class="sidebar-list">
-                                    <ul class="list-items">
-                                        <li>
-                                            <i class="la la-calendar-times-o icon-element me-2"></i>
-                                            Free cancellation up to 7 days before departure
-                                        </li>
-                                        <li>
-                                            <i class="la la-exclamation-triangle icon-element me-2"></i>
-                                            50% refund for cancellations 3-6 days before departure
-                                        </li>
-                                        <li>
-                                            <i class="la la-times-circle icon-element me-2"></i>
-                                            No refund for cancellations within 2 days of departure
-                                        </li>
-                                        <li>
-                                            <i class="la la-info-circle icon-element me-2"></i>
-                                            Please contact us for more details on our cancellation policy
-                                        </li>
-                                    </ul>
+                            @if ($tour_package->policies->isNotEmpty())
+                                <div class="sidebar-widget single-content-widget">
+                                    <h3 class="title stroke-shape">Cancellation Policy</h3>
+                                    <div class="sidebar-list">
+                                        <ul class="list-items">
+                                            @foreach ($tour_package->policies as $policy)
+                                                <li>
+                                                    <i class="la la-info-circle icon-element me-2"></i>
+                                                    <span>{{ $policy->policies }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
                                 </div>
-                            </div>
+                            @endif
 
                             <div class="sidebar-widget single-content-widget">
                                 <h3 class="title stroke-shape">Get a Question?</h3>

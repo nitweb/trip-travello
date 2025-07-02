@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\TourPackage;
 use App\Models\TourPackageConfirmation;
+use App\Models\TourPolicy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -19,7 +20,7 @@ class TourPackageController extends Controller
     {
         $title = 'Tour Package List';
 
-        $tour_packages = TourPackage::latest()->get();
+        $tour_packages = TourPackage::orderBy('id', 'asc')->get();
 
         return view('backend.tour_package.list', compact('title', 'tour_packages'));
     } // End Method
@@ -33,8 +34,6 @@ class TourPackageController extends Controller
 
     public function TourPackageStore(Request $request)
     {
-        DB::beginTransaction();
-
         $validator = Validator::make(
             $request->all(),
             [
@@ -46,6 +45,8 @@ class TourPackageController extends Controller
                 'price' => 'required|numeric',
                 'description' => 'required',
                 'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+                'policies' => 'required|array',
+                'policies.*' => 'required|string|max:255',
             ],
             [
                 'name.required' => 'Name is required',
@@ -65,8 +66,17 @@ class TourPackageController extends Controller
                 'image.image' => 'Image must be an image',
                 'image.mimes' => 'Image must be a file of type: jpeg, png, jpg, gif, svg',
                 'image.max' => 'Image must be less than 1MB',
+                'policies.required' => 'At least one policy is required.',
+                'policies.*.required' => 'Policy text cannot be empty.',
+                'policies.*.string' => 'Invalid policy format.',
             ],
         );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        DB::beginTransaction();
 
         try {
             $data = new TourPackage();
@@ -93,6 +103,20 @@ class TourPackageController extends Controller
 
             $data->save();
 
+            // --- Start: Save Tour Policies ---
+            if ($request->has('policies')) {
+                foreach ($request->policies as $policyText) {
+                    if (!empty($policyText)) {
+                        // Ensure we don't save empty policies
+                        TourPolicy::create([
+                            'tour_package_id' => $data->id,
+                            'policies' => $policyText,
+                        ]);
+                    }
+                }
+            }
+            // --- End: Save Tour Policies ---
+
             DB::commit();
 
             return redirect()->route('admin.tour.package.list')->with('success', 'Tour Package Created Successfully');
@@ -101,11 +125,10 @@ class TourPackageController extends Controller
 
             Log::error('Error occurred while creating tour package: ' . $e->getMessage());
 
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            } else {
-                return redirect()->back()->with('error', 'Something Went Wrong!');
-            }
+            return redirect()
+                ->back()
+                ->with('error', 'Something Went Wrong! ' . $e->getMessage())
+                ->withInput();
         }
     } // End Method
 
@@ -120,27 +143,26 @@ class TourPackageController extends Controller
 
     public function TourPackageUpdate(Request $request)
     {
-        DB::beginTransaction();
-
         $validator = Validator::make(
             $request->all(),
             [
                 'id' => 'required|integer',
-                'name' => 'required|max:100|unique:tour_packages',
+                'name' => 'required|max:100',
                 'address' => 'required',
                 'day' => 'required|integer',
                 'group_size' => 'required|integer',
                 'min_age' => 'required|integer',
                 'price' => 'required|numeric',
                 'description' => 'required',
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+                'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+                'policies' => 'required|array',
+                'policies.*' => 'required|string|max:255',
                 'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
                 'name.required' => 'Name is required',
                 'name.max' => 'Name is too long',
-                'name.unique' => 'Name already exists',
                 'address.required' => 'Address is required',
                 'day.required' => 'Day is required',
                 'day.integer' => 'Day must be an integer',
@@ -151,13 +173,21 @@ class TourPackageController extends Controller
                 'price.required' => 'Price is required',
                 'price.numeric' => 'Price must be a number',
                 'description.required' => 'Description is required',
-                'image.required' => 'Image is required',
                 'image.image' => 'Image must be an image',
                 'image.mimes' => 'Image must be a file of type: jpeg, png, jpg, gif, svg',
                 'image.max' => 'Image must be less than 1MB',
+                'policies.required' => 'At least one policy is required.',
+                'policies.*.required' => 'Policy text cannot be empty.',
+                'policies.*.string' => 'Invalid policy format.',
                 'status.required' => 'Status is required',
             ],
         );
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        DB::beginTransaction();
 
         try {
             $data = TourPackage::findOrFail($request->id);
@@ -191,6 +221,23 @@ class TourPackageController extends Controller
 
             $data->save();
 
+            // --- Start: Update Policies ---
+            // 1. Delete all old policies for this package
+            $data->policies()->delete();
+
+            // 2. Create the new ones from the request
+            if ($request->has('policies')) {
+                foreach ($request->policies as $policyText) {
+                    if (!empty($policyText)) {
+                        TourPolicy::create([
+                            'tour_package_id' => $data->id,
+                            'policies' => $policyText,
+                        ]);
+                    }
+                }
+            }
+            // --- End: Update Policies ---
+
             DB::commit();
 
             return redirect()->route('admin.tour.package.list')->with('success', 'Tour Package Updated Successfully');
@@ -199,11 +246,10 @@ class TourPackageController extends Controller
 
             Log::error('Error occurred while updating tour package: ' . $e->getMessage());
 
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            } else {
-                return redirect()->back()->with('error', 'Something Went Wrong!');
-            }
+            return redirect()
+                ->back()
+                ->with('error', 'Something Went Wrong! ' . $e->getMessage())
+                ->withInput();
         }
     } // End Method
 

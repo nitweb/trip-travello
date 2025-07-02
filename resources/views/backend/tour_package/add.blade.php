@@ -34,7 +34,7 @@
                                     <div class="form-group row">
 
                                         <div class="col-md-12 mb-4">
-                                            <label class="col-form-label">Image [376px by 300px]</label>
+                                            <label class="col-form-label">Image [1080px by 1080px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="image" id="image-upload" data-parsley-required-message="Image is required*" required />
@@ -84,6 +84,18 @@
                                         <div class="col-md-12">
                                             <label class="col-form-label">Description</label>
                                             <textarea class="summernote" name="description" required data-parsley-required-message="Description is required*">{{ old('description') }}</textarea>
+                                        </div>
+
+                                        <hr>
+
+                                        <div class="col-md-12 mb-4">
+                                            <h6 class="col-form-label">Tour Policies</h6>
+                                            <div id="policy-fields">
+                                                <!-- Dynamic policy fields will be added here -->
+                                            </div>
+                                            <button type="button" id="add-policy-btn" class="btn btn-sm btn-info mt-2">
+                                                <i class="fas fa-plus"></i> Add Policy
+                                            </button>
                                         </div>
 
                                         <div class="col-md-12">
