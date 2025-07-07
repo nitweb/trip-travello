@@ -63,7 +63,7 @@ class ExclusiveOffersController extends Controller
                     // Resize image to 372x170 using Intervention Image
                     $manager = new ImageManager(new Driver());
                     $image = $manager->read($offer_image->getPathname());
-                    $image = $image->resize(372, 170);
+                    $image = $image->resize(1116, 510);
                     $image->toJpeg()->save($full_path);
                 }
 
@@ -140,7 +140,7 @@ class ExclusiveOffersController extends Controller
                     // Resize image to 372x170 using Intervention Image
                     $manager = new ImageManager(new Driver());
                     $image = $manager->read($offer_image->getPathname());
-                    $image = $image->resize(372, 170);
+                    $image = $image->resize(1116, 510);
                     $image->toJpeg()->save($full_path);
                 }
 
