@@ -97,7 +97,7 @@ class FrontendController extends Controller
 
     public function TeamList()
     {
-        $team = OurTeam::where('status', 'active')->latest()->get();
+        $team = OurTeam::where('status', 'active')->orderBy('id')->get();
         $top_level_team = $team->filter(function ($item) {
             return $item->type == 'top_level';
         });
