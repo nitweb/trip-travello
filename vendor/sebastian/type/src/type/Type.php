@@ -10,6 +10,7 @@
 namespace SebastianBergmann\Type;
 
 use function gettype;
+use function is_object;
 use function strtolower;
 
 /**
@@ -31,7 +32,7 @@ abstract class Type
 
         $typeName = gettype($value);
 
-        if ($typeName === 'object') {
+        if (is_object($value)) {
             return new ObjectType(TypeName::fromQualifiedName($value::class), $allowsNull);
         }
 
@@ -50,17 +51,18 @@ abstract class Type
     public static function fromName(string $typeName, bool $allowsNull): self
     {
         return match (strtolower($typeName)) {
-            'callable'     => new CallableType($allowsNull),
-            'true'         => new TrueType,
-            'false'        => new FalseType,
-            'iterable'     => new IterableType($allowsNull),
-            'never'        => new NeverType,
-            'null'         => new NullType,
-            'object'       => new GenericObjectType($allowsNull),
-            'unknown type' => new UnknownType,
-            'void'         => new VoidType,
+            'callable'                                                                                                         => new CallableType($allowsNull),
+            'true'                                                                                                             => new TrueType,
+            'false'                                                                                                            => new FalseType,
+            'iterable'                                                                                                         => new IterableType($allowsNull),
+            'never'                                                                                                            => new NeverType,
+            'null'                                                                                                             => new NullType,
+            'object'                                                                                                           => new GenericObjectType($allowsNull),
+            'unknown type'                                                                                                     => new UnknownType,
+            'void'                                                                                                             => new VoidType,
             'array', 'bool', 'boolean', 'double', 'float', 'int', 'integer', 'real', 'resource', 'resource (closed)', 'string' => new SimpleType($typeName, $allowsNull),
-            'mixed' => new MixedType,
+            'mixed'                                                                                                            => new MixedType,
+            /** @phpstan-ignore argument.type */
             default => new ObjectType(TypeName::fromQualifiedName($typeName), $allowsNull),
         };
     }

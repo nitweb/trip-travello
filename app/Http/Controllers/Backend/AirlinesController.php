@@ -35,7 +35,7 @@ class AirlinesController extends Controller
             [
                 'airline_name' => 'required|max:100|unique:airlines,airline_name',
                 'airline_description' => 'required',
-                'airline_logo' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+                'airline_logo' => 'required|image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:1024',
             ],
             [
                 'airline_name.required' => 'Airline name is required',
@@ -114,7 +114,7 @@ class AirlinesController extends Controller
                 'id' => 'required|integer',
                 'airline_name' => 'required|max:100|unique:airlines,airline_name',
                 'airline_description' => 'required',
-                'airline_logo' => 'image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+                'airline_logo' => 'image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:1024',
                 'status' => 'required',
             ],
             [

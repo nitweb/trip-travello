@@ -36,7 +36,7 @@ class ExclusiveOffersController extends Controller
         $validator = Validator::make(
             $request->all(),
             [
-                'offer_image' => 'required|image|max:1024',
+                'offer_image' => 'required|image:allow_svg|max:1024',
             ],
             [
                 'offer_image.required' => 'Image is required',
@@ -106,7 +106,7 @@ class ExclusiveOffersController extends Controller
             [
                 'id' => 'required|integer',
                 'status' => 'required',
-                'offer_image' => 'image|max:1024',
+                'offer_image' => 'image:allow_svg|max:1024',
             ],
             [
                 'id.required' => 'ID is required',

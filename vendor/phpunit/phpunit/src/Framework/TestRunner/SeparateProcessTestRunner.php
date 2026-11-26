@@ -10,32 +10,25 @@
 namespace PHPUnit\Framework;
 
 use function assert;
+use function bin2hex;
 use function defined;
-use function file_get_contents;
 use function get_include_path;
 use function hrtime;
-use function is_file;
-use function restore_error_handler;
+use function random_bytes;
 use function serialize;
-use function set_error_handler;
+use function sprintf;
 use function sys_get_temp_dir;
 use function tempnam;
-use function trim;
 use function unlink;
-use function unserialize;
 use function var_export;
-use ErrorException;
-use PHPUnit\Event\Code\TestMethodBuilder;
-use PHPUnit\Event\Code\ThrowableBuilder;
-use PHPUnit\Event\Facade;
+use PHPUnit\Event\Facade as EventFacade;
 use PHPUnit\Event\NoPreviousThrowableException;
 use PHPUnit\Runner\CodeCoverage;
-use PHPUnit\TestRunner\TestResult\PassedTests;
 use PHPUnit\TextUI\Configuration\Registry as ConfigurationRegistry;
+use PHPUnit\TextUI\Configuration\SourceMapper;
 use PHPUnit\Util\GlobalState;
 use PHPUnit\Util\PHP\Job;
 use PHPUnit\Util\PHP\JobRunnerRegistry;
-use PHPUnit\Util\PHP\PhpProcessException;
 use ReflectionClass;
 use SebastianBergmann\Template\InvalidArgumentException;
 use SebastianBergmann\Template\Template;
@@ -45,8 +38,10 @@ use SebastianBergmann\Template\Template;
  *
  * @internal This class is not covered by the backward compatibility promise for PHPUnit
  */
-final class SeparateProcessTestRunner implements IsolatedTestRunner
+final class SeparateProcessTestRunner
 {
+    private static ?string $sourceMapFile = null;
+
     /**
      * @throws \PHPUnit\Runner\Exception
      * @throws \PHPUnit\Util\Exception
@@ -55,7 +50,7 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
      * @throws NoPreviousThrowableException
      * @throws ProcessIsolationException
      */
-    public function run(TestCase $test, bool $runEntireClass, bool $preserveGlobalState): void
+    public function run(TestCase $test, bool $runEntireClass, bool $preserveGlobalState, bool $requiresXdebug): void
     {
         $class = new ReflectionClass($test);
 
@@ -80,10 +75,22 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
         }
 
         if ($preserveGlobalState) {
-            $constants     = GlobalState::getConstantsAsString();
-            $globals       = GlobalState::getGlobalsAsString();
-            $includedFiles = GlobalState::getIncludedFilesAsString();
-            $iniSettings   = GlobalState::getIniSettingsAsString();
+            $constants         = GlobalState::getConstantsAsString();
+            $globalStateResult = GlobalState::exportGlobals();
+            $globals           = $globalStateResult->globalsString();
+            $includedFiles     = GlobalState::getIncludedFilesAsString();
+            $iniSettings       = GlobalState::getIniSettingsAsString();
+
+            foreach ($globalStateResult->skippedGlobals() as $skipped) {
+                EventFacade::emitter()->testTriggeredPhpunitWarning(
+                    $test->valueObjectForEvents(),
+                    sprintf(
+                        'Global variable %s was not preserved because it %s',
+                        $skipped['name'],
+                        $skipped['reason'],
+                    ),
+                );
+            }
         }
 
         $coverage = CodeCoverage::instance()->isActive() ? 'true' : 'false';
@@ -112,7 +119,9 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
         $includePath             = "'." . $includePath . ".'";
         $offset                  = hrtime();
         $serializedConfiguration = $this->saveConfigurationForChildProcess();
-        $processResultFile       = tempnam(sys_get_temp_dir(), 'phpunit_');
+        $processResultFile       = $this->pathForCachedSourceMap();
+        $processResultNonce      = bin2hex(random_bytes(16));
+        $sourceMapFile           = $this->sourceMapFileForChildProcess();
 
         $file = $class->getFileName();
 
@@ -138,6 +147,8 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
             'offsetNanoseconds'              => (string) $offset[1],
             'serializedConfiguration'        => $serializedConfiguration,
             'processResultFile'              => $processResultFile,
+            'processResultNonce'             => $processResultNonce,
+            'sourceMapFile'                  => $sourceMapFile,
         ];
 
         if (!$runEntireClass) {
@@ -150,118 +161,44 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
 
         assert($code !== '');
 
-        $this->runTestJob($code, $test, $processResultFile);
+        JobRunnerRegistry::runTestJob(new Job($code, requiresXdebug: $requiresXdebug), $processResultFile, $test, $processResultNonce);
 
         @unlink($serializedConfiguration);
     }
 
-    /**
-     * @param non-empty-string $code
-     *
-     * @throws Exception
-     * @throws NoPreviousThrowableException
-     * @throws PhpProcessException
-     */
-    private function runTestJob(string $code, Test $test, string $processResultFile): void
+    private function sourceMapFileForChildProcess(): string
     {
-        $result = JobRunnerRegistry::run(new Job($code));
-
-        $processResult = '';
-
-        if (is_file($processResultFile)) {
-            $processResult = file_get_contents($processResultFile);
-
-            assert($processResult !== false);
-
-            @unlink($processResultFile);
+        if (self::$sourceMapFile !== null) {
+            return self::$sourceMapFile;
         }
 
-        $this->processChildResult(
-            $test,
-            $processResult,
-            $result->stderr(),
-        );
-    }
+        if (!ConfigurationRegistry::get()->source()->notEmpty()) {
+            self::$sourceMapFile = '';
 
-    /**
-     * @throws Exception
-     * @throws NoPreviousThrowableException
-     */
-    private function processChildResult(Test $test, string $stdout, string $stderr): void
-    {
-        if (!empty($stderr)) {
-            $exception = new Exception(trim($stderr));
-
-            assert($test instanceof TestCase);
-
-            Facade::emitter()->testErrored(
-                TestMethodBuilder::fromTestCase($test),
-                ThrowableBuilder::from($exception),
-            );
-
-            return;
+            return self::$sourceMapFile;
         }
 
-        set_error_handler(
-            /**
-             * @throws ErrorException
-             */
-            static function (int $errno, string $errstr, string $errfile, int $errline): never
-            {
-                throw new ErrorException($errstr, $errno, $errno, $errfile, $errline);
-            },
-        );
+        $path = $this->pathForCachedSourceMap();
 
-        try {
-            $childResult = unserialize($stdout);
+        if ($path === false) {
+            // @codeCoverageIgnoreStart
+            self::$sourceMapFile = '';
 
-            restore_error_handler();
-
-            if ($childResult === false) {
-                $exception = new AssertionFailedError('Test was run in child process and ended unexpectedly');
-
-                assert($test instanceof TestCase);
-
-                Facade::emitter()->testErrored(
-                    TestMethodBuilder::fromTestCase($test),
-                    ThrowableBuilder::from($exception),
-                );
-
-                Facade::emitter()->testFinished(
-                    TestMethodBuilder::fromTestCase($test),
-                    0,
-                );
-            }
-        } catch (ErrorException $e) {
-            restore_error_handler();
-
-            $childResult = false;
-
-            $exception = new Exception(trim($stdout), 0, $e);
-
-            assert($test instanceof TestCase);
-
-            Facade::emitter()->testErrored(
-                TestMethodBuilder::fromTestCase($test),
-                ThrowableBuilder::from($exception),
-            );
+            return self::$sourceMapFile;
+            // @codeCoverageIgnoreEnd
         }
 
-        if ($childResult !== false) {
-            Facade::instance()->forward($childResult['events']);
-            PassedTests::instance()->import($childResult['passedTests']);
+        if (!SourceMapper::saveTo($path, ConfigurationRegistry::get()->source())) {
+            // @codeCoverageIgnoreStart
+            self::$sourceMapFile = '';
 
-            assert($test instanceof TestCase);
-
-            $test->setResult($childResult['testResult']);
-            $test->addToAssertionCount($childResult['numAssertions']);
-
-            if (CodeCoverage::instance()->isActive() && $childResult['codeCoverage'] instanceof \SebastianBergmann\CodeCoverage\CodeCoverage) {
-                CodeCoverage::instance()->codeCoverage()->merge(
-                    $childResult['codeCoverage'],
-                );
-            }
+            return self::$sourceMapFile;
+            // @codeCoverageIgnoreEnd
         }
+
+        self::$sourceMapFile = $path;
+
+        return self::$sourceMapFile;
     }
 
     /**
@@ -269,16 +206,25 @@ final class SeparateProcessTestRunner implements IsolatedTestRunner
      */
     private function saveConfigurationForChildProcess(): string
     {
-        $path = tempnam(sys_get_temp_dir(), 'phpunit_');
+        $path = $this->pathForCachedSourceMap();
 
         if ($path === false) {
+            // @codeCoverageIgnoreStart
             throw new ProcessIsolationException;
+            // @codeCoverageIgnoreEnd
         }
 
         if (!ConfigurationRegistry::saveTo($path)) {
+            // @codeCoverageIgnoreStart
             throw new ProcessIsolationException;
+            // @codeCoverageIgnoreEnd
         }
 
         return $path;
+    }
+
+    private function pathForCachedSourceMap(): false|string
+    {
+        return tempnam(sys_get_temp_dir(), 'phpunit_');
     }
 }
