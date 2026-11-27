@@ -25,7 +25,8 @@
                                                 <th>Phone</th>
                                                 <th>Email</th>
                                                 <th>Address</th>
-                                                <th>Bookings</th>
+                                                <th>Flight Bookings</th>
+                                                <th>Hotel Bookings</th>
                                                 <th>Registered</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
@@ -35,16 +36,14 @@
                                             @foreach ($customers as $key => $item)
                                                 <tr>
                                                     <td>{{ $customers->count() - $key }}</td>
-                                                    <td><img src="{{ $item->avatar_url }}" alt="{{ $item->name }}" loading="lazy" style="width: 44px; height: 44px; object-fit: cover; border-radius: 50%; border: 1px solid #e3e6ea;"></td>
+                                                    <td><img src="{{ $item->avatar_url }}" class="admin-list-thumb" alt="{{ $item->name }}" loading="lazy"></td>
                                                     <td>{{ $item->name }}</td>
                                                     <td>{{ $item->phone ?? '-' }}</td>
                                                     <td>{{ $item->email }}</td>
                                                     <td>{{ $item->address ?? '-' }}</td>
-                                                    <td class="text-nowrap">
-                                                        <span title="Flight bookings"><i class="fas fa-plane text-muted"></i> {{ $item->flight_bookings_count }}</span><br>
-                                                        <span title="Hotel bookings"><i class="fas fa-hotel text-muted"></i> {{ $item->hotel_bookings_count }}</span>
-                                                    </td>
-                                                    <td class="text-nowrap">{{ optional($item->created_at)->format('d M Y') }}</td>
+                                                    <td>{{ $item->flight_bookings_count }}</td>
+                                                    <td>{{ $item->hotel_bookings_count }}</td>
+                                                    <td>{{ optional($item->created_at)->format('d M Y') }}</td>
                                                     <td>
                                                         <div class="badges">
                                                             @if ($item->status == 'active')
