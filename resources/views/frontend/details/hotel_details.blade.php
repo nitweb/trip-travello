@@ -9,7 +9,7 @@
 
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg-7 py-0" style="background-image:  url({{ asset($hotel->image) }});">
+    <section class="breadcrumb-area py-0" style="background-image: linear-gradient(135deg, #0d233e 0%, #1a3d6b 60%, #d91213 140%);">
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row">
@@ -67,6 +67,14 @@
                         <div class="single-content-wrap padding-top-60px">
 
                             <div id="description" class="page-scroll">
+
+                                @if ($hotel->image)
+                                    <div class="detail-banner-image mb-4">
+                                        <a data-fancybox="hotel-banner" data-src="{{ asset($hotel->image) }}" data-caption="{{ $hotel->name }}">
+                                            <img src="{{ asset($hotel->image) }}" alt="{{ $hotel->name }}" />
+                                        </a>
+                                    </div>
+                                @endif
 
                                 <div class="single-content-item pb-4">
                                     <h3 class="title font-size-26">{{ $hotel->name }}</h3>

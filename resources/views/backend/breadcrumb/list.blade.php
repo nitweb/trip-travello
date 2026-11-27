@@ -1,0 +1,59 @@
+@extends('backend.admin.master')
+
+@section('admin_title', $title)
+
+@section('admin_content')
+    <div class="main-content">
+        <section class="section">
+            <div class="section-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <h4>{{ $title }}</h4>
+                            </div>
+                            <div class="card-body">
+                                @include('widgets.errors')
+                                @include('widgets.success')
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover" style="width:100%;">
+                                        <thead>
+                                            <tr>
+                                                <th>SN</th>
+                                                <th>Page</th>
+                                                <th>Image</th>
+                                                <th>Title</th>
+                                                <th>Subtitle</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($breadcrumbs as $key => $item)
+                                                <tr>
+                                                    <td>{{ $key + 1 }}</td>
+                                                    <td>{{ $item->page_name }}</td>
+                                                    <td>
+                                                        @if ($item->image)
+                                                            <div style="background-image: url({{ asset($item->image) }}); background-size: cover; background-position: center; width: 120px; height: 60px; border-radius: 4px;"></div>
+                                                        @else
+                                                            <span class="text-muted">Default</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>{{ $item->title }}</td>
+                                                    <td>{{ $item->subtitle }}</td>
+                                                    <td>
+                                                        <a href="{{ route('admin.breadcrumb.edit', $item->id) }}" class="btn btn-outline-primary" title="Edit"><i class="far fa-edit"></i></a>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+@endsection

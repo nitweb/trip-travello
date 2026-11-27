@@ -166,7 +166,6 @@ class UserController extends Controller
         try {
             // Perform logout
             Auth::guard('web')->logout();
-            $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             // Redirect to the frontend.index route

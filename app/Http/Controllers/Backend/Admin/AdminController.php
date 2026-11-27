@@ -49,9 +49,7 @@ class AdminController extends Controller
 
     public function AdminLogout(Request $request)
     {
-        Auth::guard('web')->logout();
-
-        $request->session()->invalidate();
+        Auth::guard('admin')->logout();
 
         $request->session()->regenerateToken();
 
@@ -61,7 +59,7 @@ class AdminController extends Controller
     public function AdminProfile()
     {
         $title = 'Admin Profile';
-        $admin_profile = Auth::user(); // Assuming the logged-in user is the admin
+        $admin_profile = Auth::guard('admin')->user(); // Assuming the logged-in user is the admin
         return view('backend.admin.profile', compact('title', 'admin_profile'));
     } // End Method
 

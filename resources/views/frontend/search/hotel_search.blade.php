@@ -5,7 +5,8 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg-7">
+    @php $bc = breadcrumb('hotel_search'); @endphp
+    <section class="breadcrumb-area bread-bg-7" {!! breadcrumbStyle($bc) !!}>
 
         <div class="breadcrumb-wrap">
 
@@ -18,7 +19,10 @@
                         <div class="search-result-content">
 
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Hotel Search Result</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Hotel Search Result' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
 
                             <div class="search-fields-container margin-top-30px">

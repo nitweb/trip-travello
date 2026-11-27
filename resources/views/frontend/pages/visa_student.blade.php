@@ -5,14 +5,18 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg">
+    @php $bc = breadcrumb('visa_student'); @endphp
+    <section class="breadcrumb-area bread-bg" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-12">
                         <div class="search-result-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Student Visa Search Result</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Student Visa Search Result' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
                             <div class="search-fields-container margin-top-30px">
                                 <div class="contact-form-action">

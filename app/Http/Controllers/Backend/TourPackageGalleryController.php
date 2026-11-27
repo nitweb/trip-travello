@@ -27,7 +27,7 @@ class TourPackageGalleryController extends Controller
         $title = 'Tour Package Gallery Add';
 
         // Fetch all tour packages
-        $tourPackages = \App\Models\TourPackage::all();
+        $tourPackages = \App\Models\TourPackage::orderBy('id', 'asc')->get();
 
         return view('backend.tour_package.gallery.add', compact('title', 'tourPackages'));
     } // End Method
@@ -74,7 +74,7 @@ class TourPackageGalleryController extends Controller
 
         $tour_gallery = TourPackageGallery::findOrFail($id);
 
-        $tourPackages = \App\Models\TourPackage::all();
+        $tourPackages = \App\Models\TourPackage::orderBy('id', 'asc')->get();
 
         return view('backend.tour_package.gallery.edit', compact('title', 'tour_gallery', 'tourPackages'));
     } // End Method

@@ -51,7 +51,7 @@
                                         <tbody>
                                             @foreach ($tour_packages as $key => $item)
                                                 <tr>
-                                                    <td>{{ $tour_packages->count() - $key }}</td>
+                                                    <td>{{ $key + 1 }}</td>
                                                     <td>
                                                         <div class="table_slider_list_image" style="background-image: url({{ asset($item->image) }});"></div>
                                                     </td>

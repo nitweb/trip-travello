@@ -5,14 +5,18 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg-6">
+    @php $bc = breadcrumb('flight'); @endphp
+    <section class="breadcrumb-area bread-bg-6" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-12">
                         <div class="search-result-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Flight Search Result</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Flight Search Result' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
 
 

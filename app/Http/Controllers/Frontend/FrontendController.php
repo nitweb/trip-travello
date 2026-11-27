@@ -313,7 +313,7 @@ class FrontendController extends Controller
 
     public function TourPackage()
     {
-        $tour_package = TourPackage::where('status', 'active')->latest()->get();
+        $tour_package = TourPackage::where('status', 'active')->orderBy('id', 'asc')->get();
 
         return view('frontend.pages.tour_package', compact('tour_package'));
     }

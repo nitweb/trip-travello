@@ -4,6 +4,7 @@ use App\Http\Controllers\Backend\AboutUsController;
 use App\Http\Controllers\Backend\Admin\AdminController;
 use App\Http\Controllers\Backend\AirlinesController;
 use App\Http\Controllers\Backend\BannerVideoController;
+use App\Http\Controllers\Backend\BreadcrumbController;
 use App\Http\Controllers\Backend\ContactController;
 use App\Http\Controllers\Backend\ExclusiveOffersController;
 use App\Http\Controllers\Backend\FlightBookingController;
@@ -117,7 +118,7 @@ Route::group(
 Route::group(
     [
         'prefix' => 'admin',
-        'middleware' => ['auth', RoleMiddleware::class . ':admin'],
+        'middleware' => [RoleMiddleware::class . ':admin'],
         'as' => 'admin.',
     ],
     function () {
@@ -382,6 +383,20 @@ Route::group(
             },
         );
 
+        // Breadcrumb All Routes
+        Route::group(
+            [
+                'prefix' => 'breadcrumb',
+                'controller' => BreadcrumbController::class,
+                'as' => 'breadcrumb.',
+            ],
+            function () {
+                Route::get('/list', 'BreadcrumbList')->name('list');
+                Route::get('/edit/{id}', 'BreadcrumbEdit')->name('edit');
+                Route::post('/update', 'BreadcrumbUpdate')->name('update');
+            },
+        );
+
         // Popup Image All Routes
         Route::group(
             [
@@ -504,7 +519,7 @@ Route::post('/countries/search', [CountryController::class, 'search'])->name('co
 require __DIR__ . '/auth.php';
 
 Route::get('admin/login', function () {
-    if (Auth::check()) {
+    if (Auth::guard('admin')->check()) {
         return redirect('admin/dashboard');
     }
     return view('auth.login'); // Adjust the view name based on your setup

@@ -60,9 +60,13 @@
     {{-- ############### End: FOOTER SECTION ############### --}}
 
     <!-- start back-to-top -->
-    <div id="back-to-top">
-        <i class="la la-angle-up" title="Go top"></i>
-    </div>
+    <button type="button" id="tt-back-to-top" aria-label="Back to top" title="Back to top">
+        <svg class="tt-btt-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="tt-btt-track" cx="24" cy="24" r="21" />
+            <circle class="tt-btt-progress" cx="24" cy="24" r="21" />
+        </svg>
+        <i class="la la-angle-up"></i>
+    </button>
     <!-- end back-to-top -->
 
     {{-- ############### Sing Up ############### --}}
@@ -370,6 +374,143 @@
                 }
             });
         })
+    </script>
+
+    <style>
+        /* Detail banner image (Hotel / Umrah Hajj) */
+        .detail-banner-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(13, 35, 62, 0.12);
+        }
+
+        .detail-banner-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .detail-banner-image a {
+            cursor: zoom-in;
+        }
+
+        .detail-banner-image:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Back to top */
+        #tt-back-to-top {
+            position: fixed;
+            right: 26px;
+            bottom: 20px;
+            z-index: 99998;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: #d91213;
+            font-size: 20px;
+            line-height: 48px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(13, 35, 62, 0.18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background-color 0.3s, color 0.3s;
+        }
+
+        #tt-back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #tt-back-to-top:hover {
+            background: #d91213;
+            color: #fff;
+        }
+
+        #tt-back-to-top i {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+
+        #tt-back-to-top:hover i {
+            transform: translateY(-3px);
+        }
+
+        #tt-back-to-top .tt-btt-ring {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        #tt-back-to-top .tt-btt-track {
+            fill: none;
+            stroke: rgba(217, 18, 19, 0.12);
+            stroke-width: 3;
+        }
+
+        #tt-back-to-top .tt-btt-progress {
+            fill: none;
+            stroke: #d91213;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 131.95;
+            stroke-dashoffset: 131.95;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        #tt-back-to-top:hover .tt-btt-progress {
+            stroke: #fff;
+        }
+
+        /* Move Crisp launcher up so back-to-top sits below it */
+        .crisp-client .cc-1brb6 .cc-1m2mf,
+        .crisp-client .cc-tlyw .cc-kxkl .cc-nsge,
+        #crisp-chatbox > div > a {
+            bottom: 80px !important;
+        }
+
+        @media (max-width: 575px) {
+            #tt-back-to-top {
+                right: 20px;
+                bottom: 14px;
+                width: 44px;
+                height: 44px;
+                line-height: 44px;
+            }
+        }
+    </style>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('tt-back-to-top');
+            if (!btn) return;
+            var ring = btn.querySelector('.tt-btt-progress');
+            var len = 131.95;
+
+            function onScroll() {
+                var top = window.pageYOffset || document.documentElement.scrollTop;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                btn.classList.toggle('show', top > 300);
+                if (ring && max > 0) ring.style.strokeDashoffset = len - (len * Math.min(top / max, 1));
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+            btn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
     </script>
 
 </body>

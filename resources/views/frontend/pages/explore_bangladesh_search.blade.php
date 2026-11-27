@@ -4,7 +4,8 @@
 
 @section('frontend_content')
 
-    <section class="breadcrumb-area bread-bg-7">
+    @php $bc = breadcrumb('explore_bangladesh'); @endphp
+    <section class="breadcrumb-area bread-bg-7" {!! breadcrumbStyle($bc) !!}>
 
         <div class="breadcrumb-wrap">
             <div class="container">
@@ -13,7 +14,10 @@
                     <div class="col-lg-6">
                         <div class="breadcrumb-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Hotel List</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Hotel List' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -23,7 +27,7 @@
                             <ul class="list-items">
                                 <li><a href="{{ route('frontend.index') }}">Home</a></li>
                                 <li>Hotel</li>
-                                <li>Hotel List</li>
+                                <li>{{ $bc->title ?? 'Hotel List' }}</li>
                             </ul>
                         </div>
                     </div>

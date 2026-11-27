@@ -5,14 +5,18 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area" style="background-image: url('{{ asset('/frontend/images/about_us_cover.webp') }}');">
+    @php $bc = breadcrumb('about_us'); @endphp
+    <section class="breadcrumb-area" {!! breadcrumbStyle($bc, '/frontend/images/about_us_cover.webp') !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
                         <div class="breadcrumb-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">About Us</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'About Us' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -20,7 +24,7 @@
                         <div class="breadcrumb-list text-end">
                             <ul class="list-items">
                                 <li><a href="{{ route('frontend.index') }}">Home</a></li>
-                                <li>About Us</li>
+                                <li>{{ $bc->title ?? 'About Us' }}</li>
                             </ul>
                         </div>
                     </div>

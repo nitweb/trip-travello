@@ -5,14 +5,18 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area bread-bg-5">
+    @php $bc = breadcrumb('our_team'); @endphp
+    <section class="breadcrumb-area bread-bg-5" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-6">
                         <div class="breadcrumb-content">
                             <div class="section-heading">
-                                <h2 class="sec__title text-white">Our Team</h2>
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Our Team' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -20,7 +24,7 @@
                         <div class="breadcrumb-list text-end">
                             <ul class="list-items">
                                 <li><a href="{{ route('frontend.index') }}">Home</a></li>
-                                <li>Our Team</li>
+                                <li>{{ $bc->title ?? 'Our Team' }}</li>
                             </ul>
                         </div>
                     </div>

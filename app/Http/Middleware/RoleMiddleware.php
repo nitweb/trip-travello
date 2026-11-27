@@ -16,9 +16,17 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, $role)
     {
-        if (!Auth::check() || Auth::user()->role !== $role) {
+        $guard = $role === 'admin' ? 'admin' : 'web';
+
+        if (!Auth::guard($guard)->check()) {
+            return redirect()->route('login');
+        }
+
+        if (Auth::guard($guard)->user()->role !== $role) {
             abort(403, 'Unauthorized');
         }
+
+        Auth::shouldUse($guard);
 
         return $next($request);
     }

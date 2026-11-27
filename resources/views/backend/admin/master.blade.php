@@ -91,6 +91,27 @@
     <script src="{{ asset('/backend/assets/js/custom.js') }}"></script>
 
     {{-- Footer Script --}}
+    <script>
+        // Universal modal close handler (supports Bootstrap 4 & 5 attributes)
+        $(document).on('click', '[data-dismiss="modal"], [data-bs-dismiss="modal"]', function(e) {
+            var modalEl = $(this).closest('.modal')[0];
+            if (!modalEl) return;
+            e.preventDefault();
+            if (window.bootstrap && bootstrap.Modal && bootstrap.Modal.getInstance(modalEl)) {
+                bootstrap.Modal.getInstance(modalEl).hide();
+            } else if (typeof $.fn.modal === 'function') {
+                $(modalEl).modal('hide');
+            }
+            setTimeout(function() {
+                if ($(modalEl).hasClass('show')) {
+                    $(modalEl).removeClass('show').hide().attr('aria-hidden', 'true');
+                    $('.modal-backdrop').remove();
+                    $('body').removeClass('modal-open').css({ overflow: '', paddingRight: '' });
+                }
+            }, 400);
+        });
+    </script>
+
     @yield('footer_script')
 
 </body>

@@ -934,3 +934,28 @@ if (!function_exists('icons')) {
         }
     }
 }
+
+if (!function_exists('breadcrumb')) {
+    function breadcrumb($key)
+    {
+        static $cache = [];
+        if (!array_key_exists($key, $cache)) {
+            try {
+                $cache[$key] = \App\Models\Breadcrumb::where('page_key', $key)->first();
+            } catch (\Throwable $e) {
+                $cache[$key] = null;
+            }
+        }
+        return $cache[$key];
+    }
+}
+
+if (!function_exists('breadcrumbStyle')) {
+    function breadcrumbStyle($bc, $default = null)
+    {
+        if ($bc && $bc->image) {
+            return 'style="background-image: url(\'' . asset($bc->image) . '\');"';
+        }
+        return $default ? 'style="background-image: url(\'' . asset($default) . '\');"' : '';
+    }
+}
