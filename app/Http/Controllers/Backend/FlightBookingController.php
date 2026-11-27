@@ -15,7 +15,7 @@ class FlightBookingController extends Controller
     {
         $title = 'Flight Booking List';
 
-        $flight_bookings = FlightBooking::latest()->get();
+        $flight_bookings = FlightBooking::with('user')->latest()->get();
 
         return view('backend.flight_booking.list', compact('title', 'flight_bookings'));
     } // End Method

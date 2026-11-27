@@ -154,6 +154,7 @@ class UserController extends Controller
             $credentials = [
                 'email' => $request->email,
                 'password' => $request->password,
+                'status' => 'active',
             ];
 
             if (Auth::attempt($credentials)) {
@@ -342,6 +343,7 @@ class UserController extends Controller
             $credentials = [
                 'phone' => $request->phone,
                 'password' => $request->password,
+                'status' => 'active',
             ];
 
             if (Auth::attempt($credentials)) {

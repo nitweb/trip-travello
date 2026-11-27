@@ -19,26 +19,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Murecho:wght@100..900&display=swap" rel="stylesheet">
 
     <!-- Template CSS Files -->
-    <link rel="stylesheet" href="{{ asset('/frontend/css/bootstrap.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/select2.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/line-awesome.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/owl.carousel.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/owl.theme.default.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/jquery.fancybox.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/daterangepicker.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/animate.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/animated-headline.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/jquery-ui.css') }}" />
-    <link rel="stylesheet" href="{{ asset('/frontend/css/flag-icon.min.css') }}" />
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    <link href=" https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.min.css " rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('/frontend/css/style.css') }}" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('/frontend/css/bootstrap.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/select2.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/line-awesome.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/owl.carousel.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/owl.theme.default.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/jquery.fancybox.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/daterangepicker.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/animate.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/animated-headline.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/jquery-ui.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="{{ asset('/frontend/css/flag-icon.min.css') }}?v={{ time() }}" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper@11.1.14/swiper-bundle.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('/frontend/css/style.css') }}?v={{ time() }}" />
+    <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}?v={{ time() }}"></script>
 
     <!-- Parsley CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/parsleyjs/src/parsley.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/src/parsley.css">
     <!-- Parsley JS -->
-    <script src="https://cdn.jsdelivr.net/npm/parsleyjs/dist/parsley.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/parsleyjs@2.9.2/dist/parsley.min.js"></script>
     <!-- Crisp Chat: own launcher shows instantly, Crisp loads in background -->
     <link rel="preconnect" href="https://client.crisp.chat" crossorigin>
     <link rel="preload" href="https://client.crisp.chat/l.js" as="script">
@@ -276,7 +276,7 @@
                                                 <label for="rememberchb">Remember me</label>
                                             </div>
                                             <p class="forgot-password">
-                                                <a href="recover.html">Forgot Password?</a>
+                                                <a href="{{ route('password.request') }}">Forgot Password?</a>
                                             </p>
                                         </div>
                                     </div>
@@ -301,43 +301,26 @@
     {{-- ############### End: Login ############### --}}
 
     <!-- Template JS Files -->
-    <script src="{{ asset('/frontend/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="{{ asset('/frontend/js/acmeticker.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/jquery-ui.js') }}"></script>
-    <script src="{{ asset('/frontend/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/select2.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/moment.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/daterangepicker.js') }}"></script>
-    <script src="{{ asset('/frontend/js/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/jquery.fancybox.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/jquery.countTo.min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/animated-headline.js') }}"></script>
-    <script src="{{ asset('/frontend/js/jquery.ripples-min.js') }}"></script>
-    <script src="{{ asset('/frontend/js/quantity-input.js') }}"></script>
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <script src=" https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.all.min.js "></script>
-    <script src="{{ asset('/frontend/js/main.js') }}"></script>
+    <script src="{{ asset('/frontend/js/acmeticker.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/jquery-ui.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/bootstrap.bundle.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/select2.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/moment.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/daterangepicker.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/owl.carousel.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/jquery.fancybox.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/jquery.countTo.min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/animated-headline.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/jquery.ripples-min.js') }}?v={{ time() }}" defer></script>
+    <script src="{{ asset('/frontend/js/quantity-input.js') }}?v={{ time() }}" defer></script>
+    <script src="https://unpkg.com/swiper@11.1.14/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.15.10/dist/sweetalert2.all.min.js" defer></script>
+    <script src="{{ asset('/frontend/js/main.js') }}?v={{ time() }}" defer></script>
 
-    <script src="{{ asset('/frontend/js/customs/custom_sweet_alert.js') }}"></script>
+    <script src="{{ asset('/frontend/js/customs/custom_sweet_alert.js') }}?v={{ time() }}" defer></script>
 
-    <script src="{{ asset('/frontend/js/customs/tour_package_gallery.js') }}"></script>
+    <script src="{{ asset('/frontend/js/customs/tour_package_gallery.js') }}?v={{ time() }}" defer></script>
 
-    <!--Start of Tawk.to Script-->
-    {{-- <script type="text/javascript">
-        var Tawk_API = Tawk_API || {},
-            Tawk_LoadStart = new Date();
-        (function() {
-            var s1 = document.createElement("script"),
-                s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/678b688c3a8427326070f461/1ihs90pd2';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
-    </script> --}}
-    <!--End of Tawk.to Script-->
 
 
     @php
@@ -345,8 +328,8 @@
     @endphp
 
     <script type="text/javascript">
-        $(document).ready(function() {
-            if (!sessionStorage.getItem('popState')) {
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('imagePopup') && !sessionStorage.getItem('popState')) {
                 $('#imagePopup').modal('show');
                 sessionStorage.setItem('popState', 'shown');
             }
@@ -390,6 +373,7 @@
     </style>
 
     <!-- Image Popup Modal -->
+    @if ($popup_image && $popup_image->popup_image)
     <div class="modal fade" id="imagePopup" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content custom_popup_image_content">
@@ -402,11 +386,13 @@
             </div>
         </div>
     </div>
+    @endif
 
     {{-- News Ticker --}}
     <script type="text/javascript">
-        jQuery(document).ready(function($) {
-            $('.my-news-ticker').AcmeTicker({
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!jQuery.fn.AcmeTicker) return;
+            jQuery('.my-news-ticker').AcmeTicker({
                 type: 'marquee',
                 /*horizontal/horizontal/Marquee/type*/
                 direction: 'left',
@@ -417,7 +403,7 @@
                 /*For marquee 0.05*/
                 /*For typewriter 50*/
                 controls: {
-                    toggle: $('.acme-news-ticker-pause'),
+                    toggle: jQuery('.acme-news-ticker-pause'),
                     /*Can be used for horizontal/horizontal/typewriter*/
                     /*not work for marquee*/
                 }

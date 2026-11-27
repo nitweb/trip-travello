@@ -39,6 +39,8 @@
                                             <tr>
                                                 <th>SN</th>
                                                 <th>User Name</th>
+                                                <th>User Phone</th>
+                                                <th>User Email</th>
                                                 <th>Hotel Name</th>
                                                 <th>Room Type</th>
                                                 <th>Check In Date</th>
@@ -54,9 +56,17 @@
                                             @foreach ($hotel_bookings as $key => $item)
                                                 <tr>
                                                     <td>{{ $hotel_bookings->count() - $key }}</td>
-                                                    <td>{{ $item->user->name }}</td>
-                                                    <td>{{ $item->hotel->name }}</td>
-                                                    <td>{{ $item->room->room_type }}</td>
+                                                    <td>
+                                                        @if ($item->user)
+                                                            <a href="{{ route('admin.customer.show', $item->user->id) }}">{{ $item->user->name }}</a>
+                                                        @else
+                                                            <span class="text-muted">Deleted user</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>{{ $item->user->phone ?? '-' }}</td>
+                                                    <td>{{ $item->user->email ?? '-' }}</td>
+                                                    <td>{{ $item->hotel->name ?? '-' }}</td>
+                                                    <td>{{ $item->room->room_type ?? '-' }}</td>
                                                     <td>{{ $item->check_in_date }}</td>
                                                     <td>{{ $item->check_out_date }}</td>
                                                     <td>{{ $item->adults + $item->children + $item->infants }}</td>

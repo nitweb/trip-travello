@@ -155,10 +155,7 @@ final class SignalRegistry
                 $autoloader = [null, $autoloader];
             }
 
-            // Before PHP 8.4, all closures are named "{closure}" in stack frames, so they cannot be told apart
-            if (!str_ends_with($autoloader[1], '{closure}')) {
-                $autoloaders[$autoloader[1]][] = $autoloader[0];
-            }
+            $autoloaders[$autoloader[1]][] = $autoloader[0];
         }
 
         foreach (debug_backtrace(\DEBUG_BACKTRACE_PROVIDE_OBJECT | \DEBUG_BACKTRACE_IGNORE_ARGS) as $frame) {

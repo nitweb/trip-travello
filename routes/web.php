@@ -9,6 +9,7 @@ use App\Http\Controllers\Backend\BreadcrumbController;
 use App\Http\Controllers\Backend\CacheController;
 use App\Http\Controllers\Backend\SiteAnalyticsController;
 use App\Http\Controllers\Backend\ContactController;
+use App\Http\Controllers\Backend\CustomerController;
 use App\Http\Controllers\Backend\ExclusiveOffersController;
 use App\Http\Controllers\Backend\FlightBookingController;
 use App\Http\Controllers\Backend\HotelBookingController;
@@ -130,6 +131,19 @@ Route::group(
         Route::get('/analytics', [SiteAnalyticsController::class, 'index'])->name('analytics.index');
         Route::get('/analytics/{type}', [SiteAnalyticsController::class, 'all'])->name('analytics.all');
 
+        // Customer All Routes
+        Route::group(
+            [
+                'prefix' => 'customer',
+                'controller' => CustomerController::class,
+                'as' => 'customer.',
+            ],
+            function () {
+                Route::get('/list', 'CustomerList')->name('list');
+                Route::get('/show/{id}', 'CustomerShow')->name('show');
+                Route::get('/delete/{id}', 'CustomerDelete')->name('delete');
+            },
+        );
         // Hotel All Routes
         Route::group(
             [

@@ -35,6 +35,9 @@
                                         <thead>
                                             <tr>
                                                 <th>SL</th>
+                                                <th>User Name</th>
+                                                <th>User Phone</th>
+                                                <th>User Email</th>
                                                 <th>Flying From</th>
                                                 <th>Flying To</th>
                                                 <th>Departing</th>
@@ -50,10 +53,19 @@
                                             @foreach ($flight_bookings as $key => $item)
                                                 <tr>
                                                     <td>{{ $flight_bookings->count() - $key }}</td>
+                                                    <td>
+                                                        @if ($item->user)
+                                                            <a href="{{ route('admin.customer.show', $item->user->id) }}">{{ $item->user->name }}</a>
+                                                        @else
+                                                            <span class="text-muted">Deleted user</span>
+                                                        @endif
+                                                    </td>
+                                                    <td>{{ $item->user->phone ?? '-' }}</td>
+                                                    <td>{{ $item->user->email ?? '-' }}</td>
                                                     <td>{{ $item->flying_from }}</td>
                                                     <td>{{ $item->flying_to }}</td>
                                                     <td>{{ $item->departing }}</td>
-                                                    <td>{{ $item->returning }}</td>
+                                                    <td>{{ $item->returning ?: '-' }}</td>
                                                     <td>{{ $item->passengers }}</td>
                                                     <td>{{ ucfirst($item->coach) }}</td>
                                                     <td>
@@ -68,16 +80,12 @@
                                                         </div>
                                                     </td>
                                                     <td>
-                                                        <div class="table_actions">
-
-                                                            <a href="#" class="btn btn-outline-primary statusBtn" data-bs-toggle="modal" data-bs-target="#visaStatusModal" data-id="{{ $item->id }}">
-                                                                <i class="fas fa-eye"></i> Status
-                                                            </a>
-
-                                                            <a href="{{ route('admin.flight_booking.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm">
-                                                                <i class="fas fa-trash"></i> Delete
-                                                            </a>
-
+                                                        <div class="table_actions d-flex gap-2">
+                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#visaStatusModal" data-id="{{ $item->id }}"><i class="fas fa-eye"></i></a>
+                                                            @if ($item->user)
+                                                                <a href="{{ route('admin.customer.show', $item->user->id) }}" class="btn btn-outline-primary" title="Customer"><i class="fas fa-user"></i></a>
+                                                            @endif
+                                                            <a href="{{ route('admin.flight_booking.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm" title="Delete"><i class="fas fa-trash"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -150,24 +158,4 @@
 
 
 
-<script>
-    document.getElementById('selectAll').addEventListener('change', function() {
-        let checkboxes = document.querySelectorAll('.selectItem');
-        checkboxes.forEach((checkbox) => {
-            checkbox.checked = this.checked;
-        });
-        toggleDeleteButton();
-    });
-
-    document.querySelectorAll('.selectItem').forEach((checkbox) => {
-        checkbox.addEventListener('change', function() {
-            toggleDeleteButton();
-        });
-    });
-
-    function toggleDeleteButton() {
-        let selectedItems = document.querySelectorAll('.selectItem:checked').length;
-        document.getElementById('deleteSelectedButton').disabled = selectedItems === 0;
-    }
-</script>
 @endsection

@@ -18,7 +18,7 @@ class HotelBookingController extends Controller
     public function HotelBookingList()
     {
         $title = 'Hotel Bookings List';
-        $hotel_bookings = HotelBooking::with(['hotel', 'room'])->get();
+        $hotel_bookings = HotelBooking::with(['hotel', 'room', 'user'])->latest()->get();
         return view('backend.hotels.hotel_booking.list', compact('hotel_bookings', 'title'));
     }
 

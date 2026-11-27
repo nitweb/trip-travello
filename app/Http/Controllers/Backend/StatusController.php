@@ -10,6 +10,7 @@ class StatusController extends Controller
 {
     protected array $modules = [
         'airlines'         => [\App\Models\Airlines::class, 'global'],
+        'customer'         => [\App\Models\User::class, 'global'],
         'exclusive_offers' => [\App\Models\ExclusiveOffers::class, 'global'],
         'hotel'            => [\App\Models\Hotel::class, 'global'],
         'hotel_booking'    => [\App\Models\HotelBooking::class, 'booking'],

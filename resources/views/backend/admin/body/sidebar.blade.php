@@ -20,6 +20,13 @@
                 </a>
             </li>
 
+            <li class="dropdown {{ request()->routeIs('admin.customer.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.customer.list') }}" class="nav-link">
+                    <i data-feather="users"></i>
+                    <span>Customers</span>
+                </a>
+            </li>
+
             <li class="dropdown {{ request()->routeIs('admin.news_ticker.*') ? 'active' : '' }}">
                 <a href="#" class="menu-toggle nav-link has-dropdown">
                     <i data-feather="list"></i>
