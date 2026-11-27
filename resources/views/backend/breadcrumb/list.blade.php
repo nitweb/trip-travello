@@ -16,7 +16,11 @@
                                 @include('widgets.errors')
                                 @include('widgets.success')
                                 <div class="table-responsive">
-                                    <table class="table table-striped table-hover" style="width:100%;">
+                                    <style>
+                                        .breadcrumb-table td { vertical-align: middle; padding-top: 12px; padding-bottom: 12px; }
+                                        .breadcrumb-table .bc-thumb { width: 120px; height: 60px; margin: 4px 0; border-radius: 4px; background-size: cover; background-position: center; }
+                                    </style>
+                                    <table class="table table-striped table-hover breadcrumb-table" style="width:100%;">
                                         <thead>
                                             <tr>
                                                 <th>SN</th>
@@ -34,7 +38,7 @@
                                                     <td>{{ $item->page_name }}</td>
                                                     <td>
                                                         @if ($item->image)
-                                                            <div style="background-image: url({{ asset($item->image) }}); background-size: cover; background-position: center; width: 120px; height: 60px; border-radius: 4px;"></div>
+                                                            <div class="bc-thumb" style="background-image: url({{ asset($item->image) }});"></div>
                                                         @else
                                                             <span class="text-muted">Default</span>
                                                         @endif

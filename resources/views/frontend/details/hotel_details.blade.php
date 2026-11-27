@@ -9,7 +9,7 @@
 
 
     {{-- ############### Breadcrumb Area ############### --}}
-    @php $bc = breadcrumb('hotel_details'); @endphp
+    @php $bc = null; @endphp
     @php
         $coverStyle = $hotel->cover_image ? 'style="background-image: url(\'' . asset($hotel->cover_image) . '\');"' : breadcrumbStyle($bc);
     @endphp

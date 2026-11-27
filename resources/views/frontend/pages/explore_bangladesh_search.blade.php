@@ -4,7 +4,7 @@
 
 @section('frontend_content')
 
-    @php $bc = breadcrumb('explore_bangladesh'); @endphp
+    @php $bc = breadcrumb('hotel'); @endphp
     <section class="breadcrumb-area bread-bg-7" {!! breadcrumbStyle($bc) !!}>
 
         <div class="breadcrumb-wrap">

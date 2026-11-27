@@ -41,7 +41,7 @@
         }
     </style>
 
-    <section class="breadcrumb-area bread-bg-7" style="background-image:  url({{ asset($visa != null ? $visa->cover_image : '') }});">
+    <section class="breadcrumb-area bread-bg-7 bread-compact" style="background-size: cover; background-position: center; background-image: url({{ asset($visa != null ? $visa->cover_image : '') }});">
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">

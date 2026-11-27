@@ -15,6 +15,13 @@ class BreadcrumbController extends Controller
     {
         $title = 'Breadcrumb List';
         $breadcrumbs = Breadcrumb::orderBy('id')->get();
+        $hotelSearch = $breadcrumbs->firstWhere('page_key', 'hotel_search');
+        if ($hotelSearch) {
+            $breadcrumbs = $breadcrumbs->reject(fn ($b) => $b->page_key === 'hotel_search')->values();
+            $index = $breadcrumbs->search(fn ($b) => $b->page_key === 'hotel');
+            $index = $index === false ? $breadcrumbs->count() : $index + 1;
+            $breadcrumbs->splice($index, 0, [$hotelSearch]);
+        }
         return view('backend.breadcrumb.list', compact('title', 'breadcrumbs'));
     } // End Method
 

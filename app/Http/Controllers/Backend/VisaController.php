@@ -85,7 +85,7 @@ class VisaController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $cover_image->getClientOriginalExtension();
                 $image = $manager->read($cover_image);
-                $image->resize(1600, 300);
+                $image->cover(1600, 238);
                 $image->toJpeg(80)->save(base_path('public/uploads/visa/' . $name_gen));
                 $data->cover_image = 'uploads/visa/' . $name_gen;
             }
@@ -191,7 +191,7 @@ class VisaController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $cover_image->getClientOriginalExtension();
                 $image = $manager->read($cover_image);
-                $image->resize(1600, 300);
+                $image->cover(1600, 238);
                 $image->toJpeg(80)->save(base_path('public/uploads/visa/' . $name_gen));
                 $data->cover_image = 'uploads/visa/' . $name_gen;
             }

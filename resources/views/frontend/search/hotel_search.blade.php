@@ -5,7 +5,7 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    @php $bc = breadcrumb('hotel_search'); @endphp
+    @php $bc = breadcrumb('hotel'); @endphp
     <section class="breadcrumb-area bread-bg-7" {!! breadcrumbStyle($bc) !!}>
 
         <div class="breadcrumb-wrap">

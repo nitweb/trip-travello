@@ -5,7 +5,7 @@
 @section('frontend_content')
 
     {{-- ############### Breadcrumb Area ############### --}}
-    @php $bc = breadcrumb('visa_work_permit'); @endphp
+    @php $bc = breadcrumb('visa'); @endphp
     <section class="breadcrumb-area bread-bg" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
