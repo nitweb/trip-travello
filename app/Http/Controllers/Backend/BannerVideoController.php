@@ -11,15 +11,6 @@ use Illuminate\Support\Facades\Validator;
 
 class BannerVideoController extends Controller
 {
-    public function BannerVideoList()
-    {
-        $title = 'Banner Video List';
-
-        $banner_video = BannerVideo::get()->first();
-
-        return view('backend.banner_video.list', compact('title', 'banner_video'));
-    } // End Method
-
     public function BannerVideoEdit($id)
     {
         $title = 'Banner Video Edit';
