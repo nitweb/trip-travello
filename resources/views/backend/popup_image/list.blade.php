@@ -46,7 +46,7 @@
                                                 <tr>
                                                     <td>{{ $popup_image->count() - $key }}</td>
                                                     <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->popup_image) }});width: 150px; height: 150px;"></div>
+                                                        <img src="{{ asset($item->popup_image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>
                                                         <div class="badges">

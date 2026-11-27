@@ -44,7 +44,7 @@
                                             @foreach ($what_we_do as $key => $item)
                                                 <tr>
                                                     <td>
-                                                        <div class="table_about_us_list_image" style="background-image: url({{ asset($item->about_us_image) }});"></div>
+                                                        <img src="{{ asset($item->about_us_image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>{!! $item->description !!}</td>
                                                     <td>

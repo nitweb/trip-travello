@@ -53,7 +53,7 @@
                                                 <tr>
                                                     <td>{{ $key + 1 }}</td>
                                                     <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->image) }});"></div>
+                                                        <img src="{{ asset($item->image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>{{ $item->name }}</td>
                                                     <td>{{ $item->address }}</td>

@@ -48,7 +48,7 @@
                                                 <tr>
                                                     <td>{{ $exclusive_offers->count() - $key }}</td>
                                                     <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->offer_image) }});"></div>
+                                                        <img src="{{ asset($item->offer_image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>{{ $item->offer_link }}</td>
                                                     <td>

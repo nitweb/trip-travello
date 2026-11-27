@@ -58,7 +58,7 @@
                                                             <td>
                                                                 <div class="d-flex flex-wrap gap-2">
                                                                     @foreach ($galleries as $gallery)
-                                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($gallery->large_image) }}); width: 60px; height: 60px; background-size: cover; background-position: center; border-radius: 5px; border: 1px solid #eee;"></div>
+                                                                        <img src="{{ asset($gallery->large_image) }}" class="admin-list-thumb admin-list-thumb-sm" alt="image" loading="lazy">
                                                                     @endforeach
                                                                 </div>
                                                             </td>

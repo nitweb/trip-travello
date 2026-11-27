@@ -46,8 +46,7 @@
                                                 <tr>
                                                     <td>{{ $visas->count() - $key }}</td>
                                                     <td>
-                                                        <div class="table_slider_list_image" style="background-image: url({{ asset($item->cover_image) }});">
-                                                        </div>
+                                                        <img src="{{ asset($item->cover_image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>{{ $item->country_name }}</td>
                                                     <td>

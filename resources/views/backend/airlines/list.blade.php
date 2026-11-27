@@ -49,7 +49,7 @@
                                                 <tr>
                                                     <td>{{ $airlines->count() - $key }}</td>
                                                     <td>
-                                                        <div class="table_image_round" style="background-image: url({{ asset($item->airline_logo) }});"></div>
+                                                        <img src="{{ asset($item->airline_logo) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                     </td>
                                                     <td>{{ $item->airline_name }}</td>
                                                     <td>{!! \Illuminate\Support\Str::limit(strip_tags($item->airline_description), 200) !!}</td>

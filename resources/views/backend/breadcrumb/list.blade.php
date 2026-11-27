@@ -38,7 +38,7 @@
                                                     <td>{{ $item->page_name }}</td>
                                                     <td>
                                                         @if ($item->image)
-                                                            <div class="bc-thumb" style="background-image: url({{ asset($item->image) }});"></div>
+                                                            <img src="{{ asset($item->image) }}" class="admin-list-thumb" alt="image" loading="lazy">
                                                         @else
                                                             <span class="text-muted">Default</span>
                                                         @endif
