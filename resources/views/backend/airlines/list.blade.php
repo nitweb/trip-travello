@@ -64,7 +64,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="table_actions d-flex gap-2">
-                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#globalStatusModal" data-id="{{ $item->id }}" data-module="airlines" data-status="{{ $item->status }}"><i class="fas fa-eye"></i></a>
+                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#globalStatusModal" data-id="{{ $item->id }}" data-module="airlines" data-status="{{ $item->status }}"><i class="fas fa-toggle-on"></i></a>
                                                             <a href="{{ route('admin.airlines.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
                                                             <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.airlines.delete', $item->id) }}" data-id="{{ $item->id }}" data-name="{{ $item->airline_name }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
                                                         </div>

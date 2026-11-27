@@ -73,7 +73,7 @@
                                                             <div class="table_actions">
 
                                                                 <a href="#" class="btn btn-outline-primary statusBtn" data-bs-toggle="modal" data-bs-target="#visaStatusModal" data-id="{{ $item->id }}">
-                                                                    <i class="fas fa-eye"></i> Status
+                                                                    <i class="fas fa-toggle-on"></i> Status
                                                                 </a>
 
                                                                 <a href="{{ route('admin.visa.confirmation.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm">
