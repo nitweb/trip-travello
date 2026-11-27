@@ -47,7 +47,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-12">
-                                            <label class="col-form-label">Gallery Images</label>
+                                            <label class="col-form-label">Gallery Images [1200px by 560px]</label>
                                             <input type="file" name="large_image[]" accept="image/*" class="form-control" required data-parsley-required-message="Large image is required*" multiple onchange="previewImages(event)">
                                             <small class="form-text text-muted">You can select multiple images at once. Recommended size: 1200x560.</small>
                                             <div id="image-preview" class="mt-3 d-flex flex-wrap"></div>

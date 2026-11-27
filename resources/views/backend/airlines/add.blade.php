@@ -34,7 +34,7 @@
                                     <div class="form-group row">
 
                                         <div class="col-md-12 mb-4">
-                                            <label class="col-form-label">Airline Logo [36px by 36x]</label>
+                                            <label class="col-form-label">Airline Logo [36px by 36px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="airline_logo" id="image-upload" data-parsley-required-message="Airline Logo is required*" required />

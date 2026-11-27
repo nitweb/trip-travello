@@ -43,7 +43,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-12">
-                                            <label class="col-form-label">Header Logo</label>
+                                            <label class="col-form-label">Header Logo [300px by 100px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="header_logo" id="image-upload" />
@@ -54,7 +54,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-12">
-                                            <label class="col-form-label">Footer Logo</label>
+                                            <label class="col-form-label">Footer Logo [300px by 100px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload-footer" id="image-label">Choose File</label>
                                                 <input type="file" name="footer_logo" id="image-upload-footer" />

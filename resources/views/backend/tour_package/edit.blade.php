@@ -36,7 +36,7 @@
                                     <div class="form-group row mb-4">
 
                                         <div class="col-md-12 mb-4">
-                                            <label class="col-form-label">Image [376px by 300px]</label>
+                                            <label class="col-form-label">Image [1080px by 1080px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="image" id="image-upload" />

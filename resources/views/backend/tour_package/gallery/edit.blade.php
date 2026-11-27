@@ -82,6 +82,7 @@
 
                                                                 <td>
                                                                     <input type="file" name="images[{{ $image->id }}]" class="form-control-file image-input" accept="image/*" data-preview="preview-image-{{ $image->id }}" data-noimage="no-image-{{ $image->id }}">
+                                                                    <small class="text-muted d-block">[1200px by 560px]</small>
                                                                 </td>
 
                                                                 <td>
