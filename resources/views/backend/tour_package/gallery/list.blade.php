@@ -65,7 +65,7 @@
                                                             <td>
                                                                 <div class="table_actions d-flex gap-2">
                                                                     <a href="{{ route('admin.tour_gallery.edit', $galleries->first()->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
-                                                                    <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.tour_gallery.delete', $galleries->first()->id) }}" data-bs-toggle="modal" data-bs-target="#tour_gallery_delete_modal" data-id="{{ $galleries->first()->id }}" data-name="{{ $packageName }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
+                                                                    <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.tour_gallery.delete', $galleries->first()->id) }}" data-id="{{ $galleries->first()->id }}" data-name="{{ $packageName }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
                                                                 </div>
                                                             </td>
                                                         </tr>

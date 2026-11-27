@@ -112,6 +112,38 @@
         });
     </script>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+    <script>
+        // Global delete confirmation
+        function confirmDelete(onConfirm) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then(function (result) {
+                if (result.isConfirmed) onConfirm();
+            });
+        }
+
+        $(document).on('click', '[data-del], a.delete-confirm', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var url = $(this).attr('data-del') || $(this).attr('href');
+            confirmDelete(function () { window.location.href = url; });
+        });
+
+        $(document).on('click', '.delete-selected-confirm', function (e) {
+            e.preventDefault();
+            var form = $(this).closest('form')[0];
+            confirmDelete(function () { form.submit(); });
+        });
+    </script>
+
     @yield('footer_script')
 
 </body>

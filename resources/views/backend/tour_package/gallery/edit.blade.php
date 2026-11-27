@@ -98,7 +98,7 @@
                                                                 </td>
 
                                                                 <td>
-                                                                    <a href="{{ route('admin.tour_gallery.delete_single', $image->id) }}" class="btn btn-outline-danger" title="Edit">
+                                                                    <a href="{{ route('admin.tour_gallery.delete_single', $image->id) }}" class="btn btn-outline-danger delete-confirm" title="Edit">
                                                                         <i class="far fa-trash-alt"></i>
                                                                     </a>
                                                                 </td>

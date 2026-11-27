@@ -76,7 +76,7 @@
                                                                     <i class="fas fa-eye"></i> Status
                                                                 </a>
 
-                                                                <a href="{{ route('admin.tour.package.confirmation.delete', $item->id) }}" class="btn btn-outline-danger">
+                                                                <a href="{{ route('admin.tour.package.confirmation.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm">
                                                                     <i class="fas fa-trash"></i> Delete
                                                                 </a>
 
@@ -87,7 +87,7 @@
                                             </tbody>
                                         </table>
 
-                                        <button type="submit" class="btn btn-outline-danger" id="deleteSelectedButton" disabled>Delete Selected</button>
+                                        <button type="submit" class="btn btn-outline-danger delete-selected-confirm" id="deleteSelectedButton" disabled>Delete Selected</button>
                                     </form>
                                 </div>
 

@@ -59,7 +59,7 @@
                                                                     <i class="fas fa-eye"></i> View Message
                                                                 </a>
 
-                                                                <a href="{{ route('admin.contact.delete', $item->id) }}" class="btn btn-outline-danger">
+                                                                <a href="{{ route('admin.contact.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm">
                                                                     <i class="fas fa-trash"></i> Delete
                                                                 </a>
                                                             </div>
@@ -69,7 +69,7 @@
                                             </tbody>
                                         </table>
 
-                                        <button type="submit" class="btn btn-outline-danger" id="deleteSelectedButton" disabled>Delete Selected</button>
+                                        <button type="submit" class="btn btn-outline-danger delete-selected-confirm" id="deleteSelectedButton" disabled>Delete Selected</button>
                                     </form>
                                 </div>
 
