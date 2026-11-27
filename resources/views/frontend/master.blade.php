@@ -39,9 +39,70 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/parsleyjs/src/parsley.css">
     <!-- Parsley JS -->
     <script src="https://cdn.jsdelivr.net/npm/parsleyjs/dist/parsley.min.js"></script>
+    <!-- Crisp Chat: own launcher shows instantly, Crisp loads in background -->
+    <link rel="preconnect" href="https://client.crisp.chat" crossorigin>
+    <link rel="preload" href="https://client.crisp.chat/l.js" as="script">
+    <script>
+        window.$crisp = [];
+        window.CRISP_WEBSITE_ID = "e6eff259-18f7-4f6a-8894-436ebb272d42";
+        // Hide Crisp default launcher; our button is used instead
+        $crisp.push(["do", "chat:hide"]);
+        $crisp.push(["on", "chat:opened", function() {
+            var b = document.getElementById('tt-chat-btn');
+            if (b) { b.classList.remove('is-loading'); b.style.display = 'none'; }
+        }]);
+        $crisp.push(["on", "chat:closed", function() {
+            $crisp.push(["do", "chat:hide"]);
+            var b = document.getElementById('tt-chat-btn');
+            if (b) b.style.display = '';
+        }]);
+        $crisp.push(["on", "session:loaded", function() {
+            var b = document.getElementById('tt-chat-btn');
+            if (b) b.classList.remove('is-loading');
+        }]);
+        function ttOpenChat() {
+            var b = document.getElementById('tt-chat-btn');
+            if (b && !window.$crisp.is) b.classList.add('is-loading');
+            $crisp.push(["do", "chat:show"]);
+            $crisp.push(["do", "chat:open"]);
+        }
+    </script>
+    <script src="https://client.crisp.chat/l.js" async></script>
+    <style>
+        #tt-chat-btn {
+            position: fixed;
+            right: 24px;
+            bottom: 80px;
+            z-index: 2147483000;
+            width: 54px;
+            height: 54px;
+            border: 0;
+            border-radius: 50%;
+            background: #1972f5;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+            cursor: pointer;
+            transition: transform .2s;
+        }
+        #tt-chat-btn:hover { transform: scale(1.06); }
+        #tt-chat-btn svg { width: 26px; height: 26px; }
+        #tt-chat-btn.is-loading svg { animation: ttChatPulse 1s infinite; }
+        @keyframes ttChatPulse { 50% { opacity: .4; } }
+        @media (max-width: 575px) {
+            #tt-chat-btn { right: 15px; bottom: 70px; width: 50px; height: 50px; }
+        }
+    </style>
 </head>
 
 <body>
+
+    {{-- Instant chat launcher (opens Crisp) --}}
+    <button type="button" id="tt-chat-btn" onclick="ttOpenChat()" aria-label="Chat with us">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-6l-2 3-2-3H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+    </button>
 
     {{-- ############### PRELOADER ############### --}}
     @include('frontend.body.preload')
@@ -278,38 +339,6 @@
     </script> --}}
     <!--End of Tawk.to Script-->
 
-
-    <script type="text/javascript">
-        window.$crisp = [];
-        window.CRISP_WEBSITE_ID = "e6eff259-18f7-4f6a-8894-436ebb272d42";
-        (function() {
-            d = document;
-            s = d.createElement("script");
-            s.src = "https://client.crisp.chat/l.js";
-            s.async = 1;
-            d.getElementsByTagName("head")[0].appendChild(s);
-        })();
-
-        // Keep Crisp launcher above back-to-top (fallback for changing Crisp class names)
-        (function() {
-            function liftCrispLauncher() {
-                var offset = window.innerWidth <= 575 ? 70 : 80;
-                document.querySelectorAll('.crisp-client a, .crisp-client [role="button"]').forEach(function(el) {
-                    var cs = window.getComputedStyle(el);
-                    var rect = el.getBoundingClientRect();
-                    if (cs.position === 'fixed' && rect.height > 0 && rect.height < 100 && parseInt(cs.bottom, 10) < offset) {
-                        el.style.setProperty('bottom', offset + 'px', 'important');
-                    }
-                });
-            }
-            var tries = 0;
-            var timer = setInterval(function() {
-                liftCrispLauncher();
-                if (++tries > 40) clearInterval(timer);
-            }, 500);
-            window.addEventListener('resize', liftCrispLauncher);
-        })();
-    </script>
 
     @php
         $popup_image = App\Models\PopUpImage::first();
