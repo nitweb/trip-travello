@@ -24,7 +24,6 @@ use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
 use App\Models\Visa;
 use App\Models\VisaConfirmation;
-use GrahamCampbell\ResultType\Success;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -172,20 +171,8 @@ class FrontendController extends Controller
         return view('frontend.pages.confirm_hotel_booking', compact('hotel', 'rooms', 'hotel_booking', 'total_price', 'adults', 'check_in_date', 'check_out_date', 'children', 'infants', 'duration', 'room_id'));
     } // End Method
 
-    public function ExploreBangladesh()
-    {
-        return view('frontend.pages.explore_bangladesh_search');
-    } // End Method
 
-    public function Airline()
-    {
-        return view('frontend.pages_flight.airline');
-    } // End Method
 
-    public function FlightDetails()
-    {
-        return view('frontend.details.flight_details');
-    } // End Method
 
     public function FrontendHotelBookingStore(Request $request)
     {

@@ -19,7 +19,7 @@
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('/backend/assets/css/custom.css') }}">
     {{-- Favicon --}}
-    <link rel='shortcut icon' type='image/x-icon' href='{{ asset('/backend/assets/img/favicon.ico') }}' />
+    <link rel='shortcut icon' type='image/x-icon' href='{{ asset('/favicon.svg') }}' />
 </head>
 
 <body>

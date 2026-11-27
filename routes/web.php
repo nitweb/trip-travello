@@ -25,28 +25,14 @@ use App\Http\Controllers\Backend\VisaController;
 
 use App\Http\Controllers\Frontend\FlightSearchController;
 
-use App\Http\Controllers\Frontend\CountryController;
-
 use App\Http\Controllers\Frontend\FrontendController;
 use App\Http\Controllers\Frontend\HotelSearchController;
 use App\Http\Controllers\Frontend\UserController;
-use App\Http\Controllers\Frontend\VisaSearchController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-use Illuminate\Support\Facades\Artisan;
 
-Route::get('/clear-cache', function () {
-
-    Artisan::call('cache:clear');
-    Artisan::call('config:clear');
-    Artisan::call('route:clear');
-    Artisan::call('view:clear');
-
-    return redirect()->route('frontend.index');
-});
 
 // ############################## Routes for frontend ##############################
 Route::group(
@@ -77,8 +63,7 @@ Route::group(
                 Route::get('/visa', 'Visa')->name('visa');
                 Route::get('/confirm-hotel-booking/{id}', 'ConfirmHotelBooking')->name('confirm.hotel.booking');
 
-                Route::get('/explore/bangladesh', 'ExploreBangladesh')->name('explore.bangladesh');
-                Route::get('/flight/details', 'FlightDetails')->name('flight.details');
+                Route::redirect('/explore/bangladesh', '/hotel', 301)->name('explore.bangladesh');
                 //Visa
                 Route::get('/visa/{country_name}-{visa_type}', 'VisaDetails')->name('visa.details');
                 Route::post('/visa/confirmation/store', 'VisaConfirmationStore')->name('visa.confirmation.store');
@@ -194,7 +179,6 @@ Route::group(
                 Route::post('/update', 'HotelBookingUpdate')->name('update');
                 Route::get('/delete/{id}', 'HotelBookingDelete')->name('delete');
                 Route::post('/get-rooms-by-hotel', 'GetRoomsByHotel')->name('get-rooms-by-hotel');
-                // Route::post('/show-total-price', 'ShowTotalPrice')->name('show-total-price');
             },
         );
 
@@ -322,7 +306,7 @@ Route::group(
             },
         );
 
-        // Career All Routes
+        // Flight Booking All Routes
         Route::group(
             [
                 'prefix' => 'flight_booking',
@@ -331,9 +315,6 @@ Route::group(
             ],
             function () {
                 Route::get('/list', 'FlightBookingList')->name('list');
-                // Route::get('/add', 'CareerAdd')->name('add');
-                Route::post('/store', 'FlightBookingStore')->name('store');
-                // Route::get('/edit/{id}', 'CareerEdit')->name('edit');
                 Route::post('/update', 'FlightBookingUpdate')->name('update');
                 Route::get('/delete/{id}', 'FlightBookingDelete')->name('delete');
             },
@@ -467,7 +448,6 @@ Route::group(
                 'as' => 'banner_video.',
             ],
             function () {
-                // Route::get('/list', 'BannerVideoList')->name('list');
                 Route::get('/edit/{id}', 'BannerVideoEdit')->name('edit');
                 Route::post('/update', 'BannerVideoUpdate')->name('update');
             },
@@ -497,7 +477,6 @@ Route::middleware('auth')->group(function () {
     // User All Routes
     Route::controller(UserController::class)->group(function () {
         Route::get('/user/profile', 'UserProfile')->name('user.profile');
-        Route::post('/user/profile/store', 'UserProfileStore')->name('user.profile.store');
         Route::post('/user/profile/update', 'UserProfileUpdate')->name('user.profile.update');
         Route::post('/user/password/update', 'UserPasswordUpdate')->name('user.password.update');
     });
@@ -509,7 +488,6 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::post('/admin/hotel-booking/show-total-price', [HotelBookingController::class, 'showTotalPrice'])->name('admin.hotel-booking.show-total-price');
-// ->middleware('auth');
 
 Route::post('/user/login', [UserController::class, 'UserLogin'])->name('user.login');
 Route::post('/hotel/booking/login', [UserController::class, 'HotelBookingLogin'])->name('hotel.booking.login');
@@ -520,21 +498,12 @@ Route::post('/frontend/user/registration/store', [UserController::class, 'Fronte
 
 Route::get('/hotels/search', [HotelSearchController::class, 'search'])->name('frontend.hotel.search');
 
-Route::get('/visa/search', [VisaSearchController::class, 'search'])->name('frontend.visa.search');
 
 Route::get('/flight/search', [FlightSearchController::class, 'search'])->name('frontend.flight.search');
 
 Route::post('/frontend/flight-booking/store', [FrontendController::class, 'FrontendFlightBookingStore'])->name('frontend.flight-booking.store');
 
-Route::get('/countries', [CountryController::class, 'index']);
 
-Route::post('/countries/search', [CountryController::class, 'search'])->name('countries.search');
 
 require __DIR__ . '/auth.php';
 
-Route::get('admin/login', function () {
-    if (Auth::guard('admin')->check()) {
-        return redirect('admin/dashboard');
-    }
-    return view('auth.login'); // Adjust the view name based on your setup
-})->name('login');

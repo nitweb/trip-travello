@@ -22,7 +22,7 @@
                             <div class="card-item mb-0">
                                 <div class="card-img">
                                     <a href="{{ route('frontend.hotels.available', ['city' => $city->city]) }}" class="d-block">
-                                        <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/placeholder_city_image.jpg') }}" alt="{{ $city->city }}" />
+                                        <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/bread-bg.jpg') }}" alt="{{ $city->city }}" />
                                     </a>
                                 </div>
                                 <div class="card-body">
@@ -119,7 +119,7 @@
                     @foreach ($hotelsByCity as $city)
                         <div class="swiper-slide">
                             <a href="{{ route('frontend.hotels.available', ['city' => $city->city]) }}">
-                                <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/placeholder_city_image.jpg') }}" alt="{{ $city->city }}" class="img-fluid">
+                                <img src="{{ $city->hotel_image ? asset($city->hotel_image) : asset('/frontend/images/bread-bg.jpg') }}" alt="{{ $city->city }}" class="img-fluid">
                                 <div class="slide-info text-center">
                                     <h3>{{ $city->city }}</h3>
                                     <p>{{ $city->hotel_count }} Hotels Available</p>
