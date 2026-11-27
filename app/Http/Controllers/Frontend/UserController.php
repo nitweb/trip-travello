@@ -3,7 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\FlightBooking;
+use App\Models\HotelBooking;
+use App\Models\TourPackageConfirmation;
+use App\Models\UmrahHajjConfirmation;
 use App\Models\User;
+use App\Models\VisaConfirmation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +26,27 @@ class UserController extends Controller
 
         $userData = User::find($id);
 
-        return view('frontend.user_dashboard.user_profile', compact('userData'));
+        // Bookings saved with user_id
+        $hotelBookings  = HotelBooking::with(['hotel', 'room'])->where('user_id', $id)->latest()->get();
+        $flightBookings = FlightBooking::where('user_id', $id)->latest()->get();
+
+        // Bookings saved with contact info (match by email or phone)
+        $byContact = function ($query) use ($userData) {
+            $query->where(function ($q) use ($userData) {
+                $q->where('user_email', $userData->email);
+                if ($userData->phone) {
+                    $q->orWhere('user_phone', $userData->phone);
+                }
+            });
+        };
+
+        $visaBookings      = VisaConfirmation::with('visa')->where($byContact)->latest()->get();
+        $umrahHajjBookings = UmrahHajjConfirmation::with('umrahHajj')->where($byContact)->latest()->get();
+        $tourBookings      = TourPackageConfirmation::with('tourPackage')->where($byContact)->latest()->get();
+
+        return view('frontend.user_dashboard.user_profile', compact(
+            'userData', 'hotelBookings', 'flightBookings', 'visaBookings', 'umrahHajjBookings', 'tourBookings'
+        ));
     } // End Method
 
     public function UserRegistrationStore(Request $request)
@@ -216,8 +241,13 @@ class UserController extends Controller
             }
 
             if ($request->file('thumbnail')) {
-                if (file_exists(base_path('public/' . $data->thumbnail))) {
-                    unlink(base_path('public/' . $data->thumbnail));
+                // Delete old image (never the shared default image)
+                $oldPath = base_path('public/' . $data->thumbnail);
+                if ($data->thumbnail && $data->thumbnail !== 'user_profile.jpg' && is_file($oldPath)) {
+                    @unlink($oldPath);
+                }
+                if (! is_dir(base_path('public/uploads/user_profile'))) {
+                    mkdir(base_path('public/uploads/user_profile'), 0755, true);
                 }
                 $thumbnail = $request->file('thumbnail');
                 $manager = new ImageManager(new Driver());
