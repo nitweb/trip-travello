@@ -59,7 +59,7 @@
                         </ul>
                     </div>
 
-                    <div class="tab-content search-fields-container" id="myTabContent">
+                    <div class="tab-content search-fields-container compact-search" id="myTabContent">
 
                         {{-- Flight Section --}}
                         <div class="tab-pane fade show active" id="flight" role="tabpanel" aria-labelledby="flight-tab">

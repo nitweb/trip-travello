@@ -42,6 +42,7 @@ class HotelController extends Controller
                 'stars' => 'nullable|integer|min:1|max:5',
                 'description' => 'nullable|string',
                 'image' => 'nullable|image|max:2048',
+                'cover_image' => 'nullable|image|max:2048',
             ],
             [
                 'name.required' => 'Name is required',
@@ -59,6 +60,8 @@ class HotelController extends Controller
                 'description.string' => 'Description must be a string',
                 'image.image' => 'Image must be an image',
                 'image.max' => 'Image must not be greater than 2MB',
+                'cover_image.image' => 'Cover image must be an image',
+                'cover_image.max' => 'Cover image must not be greater than 2MB',
             ],
         );
 
@@ -83,6 +86,14 @@ class HotelController extends Controller
                 $image->cover(786, 442);
                 $image->toJpeg(80)->save(base_path('public/uploads/hotels/' . $name_gen));
                 $data->image = 'uploads/hotels/' . $name_gen;
+            }
+
+            if ($request->file('cover_image')) {
+                $cover = $request->file('cover_image');
+                $manager = new ImageManager(new Driver());
+                $cover_name = hexdec(uniqid()) . '.jpg';
+                $manager->read($cover)->cover(1600, 238)->toJpeg(80)->save(base_path('public/uploads/hotels/' . $cover_name));
+                $data->cover_image = 'uploads/hotels/' . $cover_name;
             }
 
             $data->save();
@@ -129,6 +140,7 @@ class HotelController extends Controller
                 'stars' => 'nullable|integer|min:1|max:5',
                 'description' => 'nullable|string',
                 'image' => 'nullable|image|max:2048',
+                'cover_image' => 'nullable|image|max:2048',
             ],
             [
                 'id.required' => 'ID is required',
@@ -147,6 +159,8 @@ class HotelController extends Controller
                 'description.string' => 'Description must be a string',
                 'image.image' => 'Image must be an image',
                 'image.max' => 'Image must not be greater than 2MB',
+                'cover_image.image' => 'Cover image must be an image',
+                'cover_image.max' => 'Cover image must not be greater than 2MB',
                 'status.required' => 'Status is required',
             ],
         );
@@ -183,6 +197,17 @@ class HotelController extends Controller
                 $data->image = 'uploads/hotels/' . $name_gen;
             }
 
+            if ($request->file('cover_image')) {
+                if ($data->cover_image && file_exists(base_path('public/' . $data->cover_image))) {
+                    unlink(base_path('public/' . $data->cover_image));
+                }
+                $cover = $request->file('cover_image');
+                $manager = new ImageManager(new Driver());
+                $cover_name = hexdec(uniqid()) . '.jpg';
+                $manager->read($cover)->cover(1600, 238)->toJpeg(80)->save(base_path('public/uploads/hotels/' . $cover_name));
+                $data->cover_image = 'uploads/hotels/' . $cover_name;
+            }
+
             $data->save();
 
             DB::commit();
@@ -209,6 +234,9 @@ class HotelController extends Controller
             $hotel = Hotel::find($id);
             if (file_exists(base_path('public/' . $hotel->image))) {
                 unlink(base_path('public/' . $hotel->image));
+            }
+            if ($hotel->cover_image && file_exists(base_path('public/' . $hotel->cover_image))) {
+                unlink(base_path('public/' . $hotel->cover_image));
             }
             $hotel->delete();
 

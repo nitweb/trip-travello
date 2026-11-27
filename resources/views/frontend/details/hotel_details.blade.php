@@ -10,17 +10,34 @@
 
     {{-- ############### Breadcrumb Area ############### --}}
     @php $bc = breadcrumb('hotel_details'); @endphp
-    <section class="breadcrumb-area bread-bg" {!! breadcrumbStyle($bc) !!}>
+    @php
+        $coverStyle = $hotel->cover_image ? 'style="background-image: url(\'' . asset($hotel->cover_image) . '\');"' : breadcrumbStyle($bc);
+    @endphp
+    <section class="breadcrumb-area bread-bg" {!! $coverStyle !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-12">
                         <div class="breadcrumb-content">
-                            <div class="section-heading">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-content">
+                                        <div class="section-heading">
                                 <h2 class="sec__title text-white">{{ $bc->title ?? $hotel->name }}</h2>
                                 @if ($bc && $bc->subtitle)
                                     <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
                                 @endif
+                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-list text-end">
+                                        <ul class="list-items">
+                                            <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                            <li>{{ $bc->title ?? $hotel->name }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

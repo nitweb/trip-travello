@@ -426,6 +426,229 @@
     </script>
 
     <style>
+        /* Search form card (Flight / Hotel / Visa) */
+        .search-form-area {
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-form-area .search-fields-container {
+            background: #fff;
+            border: 1px solid #eef0f4;
+            border-top: 3px solid #d91213;
+            border-radius: 12px;
+            padding: 20px 24px 12px;
+            margin-top: -45px;
+            box-shadow: 0 15px 45px rgba(13, 35, 62, 0.12);
+        }
+
+        .search-fields-container.compact-search .label-text,
+        .search-form-area .search-fields-container .label-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0d233e;
+            margin-bottom: 4px;
+        }
+
+        .search-fields-container.compact-search .input-box,
+        .search-form-area .search-fields-container .input-box {
+            margin-bottom: 12px;
+        }
+
+        .search-fields-container.compact-search .form-control,
+        .search-form-area .search-fields-container .form-control,
+        .search-fields-container.compact-search .select-contain-select,
+        .search-form-area .search-fields-container .select-contain-select {
+            height: 42px;
+            min-height: 42px;
+            line-height: normal;
+            padding-top: 0;
+            padding-bottom: 0;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .search-fields-container.compact-search .contact-form-action .form-group .form-icon,
+        .search-form-area .search-fields-container .contact-form-action .form-group .form-icon {
+            top: 12px;
+            left: 14px;
+            font-size: 16px;
+            line-height: 18px;
+        }
+
+        .search-fields-container.compact-search .select-contain .dropdown-toggle,
+        .search-form-area .search-fields-container .select-contain .dropdown-toggle {
+            height: 42px;
+            padding: 0 36px 0 16px;
+            display: flex;
+            align-items: center;
+            border-radius: 6px;
+        }
+
+        .search-fields-container.compact-search .select-contain .dropdown-toggle::after,
+        .search-form-area .search-fields-container .select-contain .dropdown-toggle::after {
+            top: 50%;
+            transform: translateY(-50%);
+            right: 14px;
+        }
+
+        .search-fields-container.compact-search .select-contain,
+        .search-form-area .search-fields-container .select-contain {
+            height: 42px;
+        }
+
+        .search-fields-container.compact-search .theme-btn,
+        .search-form-area .search-fields-container .theme-btn {
+            height: 42px;
+            line-height: 42px;
+            padding: 0 26px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Select2 dropdowns: same height as inputs */
+        .search-fields-container.compact-search .select2-container-wrapper .select2-container--default,
+        .search-form-area .search-fields-container .select2-container-wrapper .select2-container--default,
+        .search-fields-container.compact-search .select2-container--default,
+        .search-form-area .search-fields-container .select2-container--default {
+            height: 42px !important;
+        }
+
+        .search-fields-container.compact-search .select2-container-wrapper .select2-container--default .selection .select2-selection--single,
+        .search-form-area .search-fields-container .select2-container-wrapper .select2-container--default .selection .select2-selection--single,
+        .search-fields-container.compact-search .select2-container--default .selection .select2-selection--single,
+        .search-form-area .search-fields-container .select2-container--default .selection .select2-selection--single {
+            height: 42px !important;
+            padding: 0 14px !important;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-fields-container.compact-search .select2-container--default .select2-selection--single .select2-selection__rendered,
+        .search-form-area .search-fields-container .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 40px;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .search-fields-container.compact-search .select2-container--default .select2-selection--single .select2-selection__arrow,
+        .search-form-area .search-fields-container .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px;
+            top: 0;
+            right: 10px;
+        }
+
+        @media (max-width: 767px) {
+            .search-form-area .search-fields-container {
+                padding: 20px 16px;
+                margin-top: -25px;
+            }
+        }
+
+        /* ===== Global compact forms (all frontend forms) ===== */
+        .contact-form-action .label-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0d233e;
+            margin-bottom: 4px;
+        }
+
+        .contact-form-action .input-box {
+            margin-bottom: 12px;
+        }
+
+        .contact-form-action input.form-control,
+        .contact-form-action select.form-control {
+            height: 42px;
+            min-height: 42px;
+            line-height: normal;
+            padding-top: 0;
+            padding-bottom: 0;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .contact-form-action textarea.form-control {
+            font-size: 14px;
+            border-radius: 6px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .contact-form-action .form-group .form-icon {
+            top: 12px;
+            left: 14px;
+            font-size: 16px;
+            line-height: 18px;
+        }
+
+        .contact-form-action .select-contain {
+            height: 42px;
+        }
+
+        .contact-form-action .select2-container-wrapper .select2-container--default,
+        .contact-form-action .select2-container--default {
+            height: 42px !important;
+        }
+
+        .contact-form-action .select2-container-wrapper .select2-container--default .selection .select2-selection--single,
+        .contact-form-action .select2-container--default .selection .select2-selection--single {
+            height: 42px !important;
+            padding: 0 14px !important;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-form-action .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 40px;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        .contact-form-action .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 40px;
+            top: 0;
+            right: 10px;
+        }
+
+        .contact-form-action .theme-btn {
+            height: 42px;
+            line-height: 42px;
+            padding: 0 26px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Remove curve at bottom of breadcrumb cover */
+        .bread-svg-box,
+        .bread-svg {
+            display: none !important;
+        }
+
+        /* Compact breadcrumb cover (1600x238) */
+        .breadcrumb-area.bread-compact {
+            min-height: 238px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb-area.bread-compact .breadcrumb-wrap {
+            width: 100%;
+        }
+
         /* Detail banner image (Hotel / Umrah Hajj) */
         .detail-banner-image {
             border-radius: 8px;

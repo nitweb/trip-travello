@@ -44,6 +44,14 @@
                                             </div>
                                         </div>
 
+                                        <div class="col-md-12 mb-4">
+                                            <label class="col-form-label">Cover Image (Details Page Breadcrumb) [1600px by 238px]</label>
+                                            <input type="file" class="form-control" name="cover_image" accept="image/*" />
+                                            @if ($hotel->cover_image)
+                                                <img src="{{ asset($hotel->cover_image) }}" alt="cover" class="mt-2" style="max-width: 320px; border-radius: 4px;" />
+                                            @endif
+                                        </div>
+
                                         <div class="col-md-4 mb-4">
                                             <label class="col-form-label">Name</label>
                                             <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ $hotel->name }}" data-parsley-required-message="Name is required*" required>

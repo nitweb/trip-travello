@@ -38,7 +38,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Background Image <small class="text-muted">(1920x500 recommended)</small></label>
+                                            <label class="col-form-label">Background Image <small class="text-muted">(1600px by 238px)</small></label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="image" id="image-upload" accept="image/*" />

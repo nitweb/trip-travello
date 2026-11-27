@@ -33,17 +33,32 @@
         .documents li {
             margin: 5px 0;
         }
+    
+        @media (min-width: 992px) {
+            .single-content-sidebar {
+                margin-top: -35px;
+            }
+        }
     </style>
 
-    <section class="breadcrumb-area bread-bg-7 py-0" style="background-image:  url({{ asset($visa != null ? $visa->cover_image : '') }});">
+    <section class="breadcrumb-area bread-bg-7" style="background-image:  url({{ asset($visa != null ? $visa->cover_image : '') }});">
         <div class="breadcrumb-wrap">
             <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="breadcrumb-btn">
-                            <div class="btn-box">
-
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="breadcrumb-content">
+                            <div class="section-heading">
+                                <h2 class="sec__title text-white">Visa Details</h2>
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="breadcrumb-list text-end">
+                            <ul class="list-items">
+                                <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                <li><a href="{{ route('frontend.visa') }}">Visa</a></li>
+                                <li>Visa Details</li>
+                            </ul>
                         </div>
                     </div>
                 </div>

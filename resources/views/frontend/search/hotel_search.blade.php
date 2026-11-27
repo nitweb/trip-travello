@@ -18,14 +18,54 @@
 
                         <div class="search-result-content">
 
-                            <div class="section-heading">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-content">
+                                        <div class="section-heading">
                                 <h2 class="sec__title text-white">{{ $bc->title ?? 'Hotel Search Result' }}</h2>
                                 @if ($bc && $bc->subtitle)
                                     <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
                                 @endif
                             </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-list text-end">
+                                        <ul class="list-items">
+                                            <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                            <li>{{ $bc->title ?? 'Hotel Search Result' }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
 
-                            <div class="search-fields-container margin-top-30px">
+                            
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bread-svg-box">
+            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
+            </svg>
+        </div>
+
+    </section>
+
+    {{-- ############### Search Form (outside cover) ############### --}}
+    <section class="search-form-area pt-0 pb-2">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="search-result-content">
+                        <div class="search-fields-container">
 
                                 <div class="contact-form-action">
 
@@ -92,23 +132,10 @@
                                 </div>
 
                             </div>
-
-                        </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
-        <div class="bread-svg-box">
-            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
-            </svg>
-        </div>
-
     </section>
 
     {{-- ############### Hotel Card Area ############### --}}

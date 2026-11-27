@@ -12,11 +12,25 @@
                 <div class="row align-items-center">
                     <div class="col-lg-12">
                         <div class="search-result-content">
-                            <div class="section-heading">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-content">
+                                        <div class="section-heading">
                                 <h2 class="sec__title text-white">{{ $bc->title ?? 'Tourist Visa Search Result' }}</h2>
                                 @if ($bc && $bc->subtitle)
                                     <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
                                 @endif
+                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-list text-end">
+                                        <ul class="list-items">
+                                            <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                            <li>{{ $bc->title ?? 'Tourist Visa Search Result' }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                             <div class="search-fields-container margin-top-30px">
                                 <div class="contact-form-action">

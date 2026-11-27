@@ -46,24 +46,24 @@ class BreadcrumbController extends Controller
             $data->subtitle = $request->subtitle;
 
             if ($request->boolean('remove_image') && $data->image) {
-                if (file_exists(public_path($data->image))) {
-                    @unlink(public_path($data->image));
+                if (file_exists(base_path('public/' . $data->image))) {
+                    @unlink(base_path('public/' . $data->image));
                 }
                 $data->image = null;
             }
 
             if ($request->file('image')) {
-                if ($data->image && file_exists(public_path($data->image))) {
-                    @unlink(public_path($data->image));
+                if ($data->image && file_exists(base_path('public/' . $data->image))) {
+                    @unlink(base_path('public/' . $data->image));
                 }
                 $file = $request->file('image');
-                $dir = public_path('uploads/breadcrumb');
+                $dir = base_path('public/uploads/breadcrumb');
                 if (!is_dir($dir)) {
-                    mkdir($dir, 0755, true);
+                    mkdir($dir, 0775, true);
                 }
                 $name_gen = hexdec(uniqid()) . '.jpg';
                 $manager = new ImageManager(new Driver());
-                $manager->read($file)->toJpeg(80)->save($dir . '/' . $name_gen);
+                $manager->read($file)->cover(1600, 238)->toJpeg(80)->save($dir . '/' . $name_gen);
                 $data->image = 'uploads/breadcrumb/' . $name_gen;
             }
 

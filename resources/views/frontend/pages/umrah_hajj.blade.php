@@ -33,6 +33,12 @@
         .documents li {
             margin: 5px 0;
         }
+
+        @media (min-width: 992px) {
+            .car-detail-area .single-content-sidebar {
+                margin-top: -35px;
+            }
+        }
     </style>
 
     @php $bc = breadcrumb('umrah_hajj'); @endphp
@@ -42,11 +48,25 @@
                 <div class="row align-items-center">
                     <div class="col-lg-12">
                         <div class="breadcrumb-content">
-                            <div class="section-heading">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-content">
+                                        <div class="section-heading">
                                 <h2 class="sec__title text-white">{{ $bc->title ?? 'Umrah & Hajj' }}</h2>
                                 @if ($bc && $bc->subtitle)
                                     <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
                                 @endif
+                            </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="breadcrumb-list text-end">
+                                        <ul class="list-items">
+                                            <li><a href="{{ route('frontend.index') }}">Home</a></li>
+                                            <li>{{ $bc->title ?? 'Umrah & Hajj' }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
