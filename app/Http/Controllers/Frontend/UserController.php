@@ -330,14 +330,38 @@ class UserController extends Controller
             ],
             [
                 'phone.required' => 'Phone is required',
-                'phone.unique' => 'Phone already exists',
                 'password.required' => 'Password is required',
             ],
         );
 
         try {
             if ($validator->fails()) {
+                if ($request->ajax()) {
+                    return response()->json(['status' => 'error', 'message' => $validator->errors()->first()], 422);
+                }
                 return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $user = User::where('phone', $request->phone)->first();
+
+            // Account removed by admin
+            if (!$user) {
+                return $this->loginFailed(
+                    $request,
+                    'Account Not Found',
+                    'We could not find an account for this phone number. If your account was deleted or you believe this is a mistake, you are no longer permitted to sign in. Please contact the administrator for assistance.',
+                    404,
+                );
+            }
+
+            // Account deactivated by admin (only reveal after the password is verified)
+            if ($user->status !== 'active' && Hash::check($request->password, $user->password)) {
+                return $this->loginFailed(
+                    $request,
+                    'Access Restricted',
+                    'Your account has been deactivated and you are restricted from signing in. Please contact the administrator to restore access.',
+                    403,
+                );
             }
 
             $credentials = [
@@ -347,31 +371,34 @@ class UserController extends Controller
             ];
 
             if (Auth::attempt($credentials)) {
+                if ($request->ajax()) {
+                    return response()->json(['status' => 'success', 'message' => 'User Login Successfully'], 200);
+                }
+
                 $notification = [
                     'message' => 'User Login Successfully',
                     'alert-type' => 'success',
                 ];
 
                 return redirect()->route('user.profile')->with($notification);
-            } else {
-                $notification = [
-                    'message' => 'Phone or Password is not valid',
-                    'alert-type' => 'error',
-                ];
-
-                return redirect()->back()->with($notification);
             }
+
+            return $this->loginFailed($request, 'Login Failed', 'Phone or Password is not valid', 401);
         } catch (\Exception $e) {
             Log::error('Error occurred while login user: ' . $e->getMessage());
 
-            $notification = [
-                'message' => 'Something Went Wrong!',
-                'alert-type' => 'error',
-            ];
-
-            return redirect()->back()->with($notification);
+            return $this->loginFailed($request, 'Error', 'Something Went Wrong!', 500);
         }
-    } // End Method
+    }
+
+    private function loginFailed(Request $request, string $title, string $message, int $code)
+    {
+        if ($request->ajax()) {
+            return response()->json(['status' => 'error', 'title' => $title, 'message' => $message], $code);
+        }
+
+        return redirect()->back()->with(['message' => $message, 'alert-type' => 'error']);
+    }
 
     public function FrontendUserRegister()
     {

@@ -61,17 +61,15 @@ $('.userLoginForm').submit(function (e) {
             });
         },
         error: function (xhr) {
-            let errorMessage = xhr.responseJSON && xhr.responseJSON.message
-                ? xhr.responseJSON.message
-                : "An unexpected error occurred.";
+            let res = xhr.responseJSON || {};
+            let restricted = xhr.status === 403 || xhr.status === 404;
             Swal.fire({
-                title: "Error!",
-                text: errorMessage,
-                icon: "error",
-                timer: 2000,
-                showConfirmButton: false
-            }).then(() => {
-                location.reload();
+                title: res.title || "Error!",
+                text: res.message || "An unexpected error occurred.",
+                icon: restricted ? "warning" : "error",
+                confirmButtonText: "OK",
+                confirmButtonColor: "#8b0a0a",
+                allowOutsideClick: false
             });
         }
     });
