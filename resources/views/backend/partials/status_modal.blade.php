@@ -5,7 +5,7 @@
 @endphp
 
 <div class="modal fade" id="globalStatusModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="globalStatusModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="globalStatusModalLabel">Update Status</h5>
@@ -18,7 +18,7 @@
                     <input type="hidden" name="module" id="globalStatusModule">
                     <div class="form-group mb-4">
                         <label>Status</label>
-                        <select class="form-control" name="status" id="globalStatusSelect" required>
+                        <select class="form-control selectric" name="status" id="globalStatusSelect" required>
                             <option value="">- SELECT STATUS -</option>
                             @foreach ($statusOptions as $statusKey => $statusName)
                                 <option value="{{ $statusKey }}">{{ $statusName }}</option>
@@ -37,5 +37,6 @@
         $('#globalStatusId').val($(this).data('id'));
         $('#globalStatusModule').val($(this).data('module'));
         $('#globalStatusSelect').val($(this).data('status'));
+        if ($.fn.selectric) { $('#globalStatusSelect').selectric('refresh'); }
     });
 </script>
