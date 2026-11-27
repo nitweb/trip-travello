@@ -144,6 +144,28 @@
         });
     </script>
 
+    <style>
+        .modal.modal-static-shake .modal-dialog {
+            animation: modalStaticPulse 0.3s ease-in-out;
+        }
+        @keyframes modalStaticPulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <script>
+        // Static modal: outside click -> zoom effect, no close
+        $(document).on('mousedown', '.modal[data-bs-backdrop="static"]', function (e) {
+            if (e.target !== this) return;
+            var $m = $(this);
+            $m.removeClass('modal-static-shake');
+            void this.offsetWidth;
+            $m.addClass('modal-static-shake');
+            setTimeout(function () { $m.removeClass('modal-static-shake'); }, 300);
+        });
+    </script>
+
     @yield('footer_script')
 
 </body>
