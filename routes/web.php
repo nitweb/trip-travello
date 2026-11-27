@@ -6,6 +6,8 @@ use App\Http\Controllers\Backend\AirlinesController;
 use App\Http\Controllers\Backend\StatusController;
 use App\Http\Controllers\Backend\BannerVideoController;
 use App\Http\Controllers\Backend\BreadcrumbController;
+use App\Http\Controllers\Backend\CacheController;
+use App\Http\Controllers\Backend\SiteAnalyticsController;
 use App\Http\Controllers\Backend\ContactController;
 use App\Http\Controllers\Backend\ExclusiveOffersController;
 use App\Http\Controllers\Backend\FlightBookingController;
@@ -134,6 +136,14 @@ Route::group(
             Route::post('/profile/update', 'AdminProfileUpdate')->name('profile.update');
             Route::post('/password/update', 'AdminPasswordUpdate')->name('password.update');
         });
+
+        // Clear Cache
+        Route::get('/cache', [CacheController::class, 'index'])->name('cache.index');
+        Route::post('/cache/clear', [CacheController::class, 'clear'])->name('cache.clear');
+
+        // Site Analytics
+        Route::get('/analytics', [SiteAnalyticsController::class, 'index'])->name('analytics.index');
+        Route::get('/analytics/{type}', [SiteAnalyticsController::class, 'all'])->name('analytics.all');
 
         // Hotel All Routes
         Route::group(

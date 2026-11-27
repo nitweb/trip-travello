@@ -163,6 +163,20 @@
                 </ul>
             </li>
 
+            <li class="{{ request()->routeIs('admin.cache.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.cache.index') }}" class="nav-link">
+                    <i data-feather="refresh-cw"></i>
+                    <span>Clear Cache</span>
+                </a>
+            </li>
+
+            <li class="{{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.analytics.index') }}" class="nav-link">
+                    <i data-feather="bar-chart-2"></i>
+                    <span>Site Analytics</span>
+                </a>
+            </li>
+
         </ul>
 
     </aside>
