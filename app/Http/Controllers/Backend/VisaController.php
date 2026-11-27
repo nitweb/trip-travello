@@ -142,7 +142,6 @@ class VisaController extends Controller
                 'visa_information' => 'required',
                 'cover_image' => 'image|max:2048',
                 'document_upload' => 'nullable|mimes:pdf|max:2048',
-                'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
@@ -180,7 +179,9 @@ class VisaController extends Controller
             $data->processing_fee_without_transfer = $request->processing_fee_without_transfer;
             $data->processing_fee_with_transfer = $request->processing_fee_with_transfer;
             $data->visa_information = $request->visa_information;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->file('cover_image')) {
                 if (file_exists(base_path('public/' . $data->cover_image))) {

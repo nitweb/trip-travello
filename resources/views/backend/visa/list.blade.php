@@ -83,6 +83,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="table_actions d-flex gap-2">
+                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#globalStatusModal" data-id="{{ $item->id }}" data-module="visa" data-status="{{ $item->status }}"><i class="fas fa-eye"></i></a>
                                                             <a href="{{ route('admin.visa.edit', $item->id) }}" class="btn btn-outline-primary" alt="Edit" title="Edit"><i class="far fa-edit"></i></a>
                                                             <a href="#!" class="btn btn-outline-danger" data-del="{{ route('admin.visa.delete', $item->id) }}" data-bs-toggle="modal" data-bs-target="#visa_delete_modal" data-id="{{ $item->id }}" data-name="{{ $item->country_name }}" alt="Delete" title="Delete"><i class="far fa-trash-alt"></i></a>
                                                         </div>
@@ -127,6 +128,8 @@
         </div>
     </div>
     {{-- End: Delete Modal --}}
+
+    @include('backend.partials.status_modal', ['statusType' => 'global'])
 
 @endsection
 

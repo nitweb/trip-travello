@@ -115,7 +115,6 @@ class AirlinesController extends Controller
                 'airline_name' => 'required|max:100|unique:airlines,airline_name',
                 'airline_description' => 'required',
                 'airline_logo' => 'image:allow_svg|mimes:jpeg,png,jpg,gif,svg|max:1024',
-                'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
@@ -143,7 +142,9 @@ class AirlinesController extends Controller
             $data->airline_name = $request->airline_name;
             $data->airline_slug = Str::slug($request->airline_name);
             $data->airline_description = $request->airline_description;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->hasFile('airline_logo')) {
                 // Delete old logo if exists

@@ -72,7 +72,7 @@
                                                         <td>
                                                             <div class="table_actions">
 
-                                                                <a href="#" class="btn btn-outline-primary statusBtn" data-toggle="modal" data-target="#tourPackageStatusModal" data-id="{{ $item->id }}">
+                                                                <a href="#" class="btn btn-outline-primary statusBtn" data-bs-toggle="modal" data-bs-target="#tourPackageStatusModal" data-id="{{ $item->id }}">
                                                                     <i class="fas fa-eye"></i> Status
                                                                 </a>
 
@@ -108,14 +108,12 @@
 
 
     <!-- Modal -->
-    <div class="modal fade" id="tourPackageStatusModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="tourPackageStatusModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <h5 class="modal-title" id="exampleModalLabel">Update Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
 

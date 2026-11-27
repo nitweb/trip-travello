@@ -112,7 +112,6 @@ class OurTeamController extends Controller
                 'name' => 'required|max:100',
                 'designation' => 'required|max:100',
                 'type' => 'required',
-                'status' => 'required',
                 'team_image' => 'image|max:1024',
             ],
             [
@@ -136,7 +135,9 @@ class OurTeamController extends Controller
             $data->name = $request->name;
             $data->designation = $request->designation;
             $data->type = $request->type;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
             $data->created_by = null;
             $data->updated_by = Auth::user()->id;
 

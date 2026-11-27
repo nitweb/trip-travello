@@ -49,23 +49,7 @@
                                             <label class="col-form-label">Offer Link (Optional)</label>
                                             <input type="text" class="form-control" name="offer_link" value="{{ $exclusive_offer->offer_link }}">
                                         </div>
-                                    </div>
-
-                                    <div class="form-group row mb-4">
-                                        <div class="col-md-8">
-                                            <label class="col-form-label">Status</label>
-                                            <select class="form-control selectric" name="status">
-                                                <option value="">- SELECT STATUS -</option>
-                                                @if (is_array(App\Inc\Settings::getGlobalStatus()))
-                                                    @foreach (App\Inc\Settings::getGlobalStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}" {{ $exclusive_offer->status == $statusKey ? 'selected' : '' }}>
-                                                            {{ $statusName }}
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-                                    </div>
+                                    </div> 
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">

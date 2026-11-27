@@ -54,20 +54,6 @@
                                             <textarea class="summernote" name="airline_description" required data-parsley-required-message="Airline Description is required*">{{ $airline->airline_description }}</textarea>
                                         </div>
 
-                                        <div class="col-md-12 mb-4">
-                                            <label class="col-form-label">Status</label>
-                                            <select class="form-control selectric" name="status">
-                                                <option value="">- SELECT STATUS -</option>
-                                                @if (is_array(App\Inc\Settings::getGlobalStatus()))
-                                                    @foreach (App\Inc\Settings::getGlobalStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}" {{ $airline->status == $statusKey ? 'selected' : '' }}>
-                                                            {{ $statusName }}
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-
                                         <div class="col-md-12">
                                             <label class="col-form-label"></label>
                                             <button class="btn btn-primary">Update</button>

@@ -74,6 +74,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="table_actions d-flex gap-2">
+                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#globalStatusModal" data-id="{{ $item->id }}" data-module="hotel_booking" data-status="{{ $item->status }}"><i class="fas fa-eye"></i></a>
                                                             <a href="{{ route('admin.hotel-booking.edit', $item->id) }}"
                                                                 class="btn btn-outline-primary" alt="Edit"
                                                                 title="Edit"><i class="far fa-edit"></i></a>
@@ -127,6 +128,8 @@
         </div>
     </div>
     {{-- End: Delete Modal --}}
+
+    @include('backend.partials.status_modal', ['statusType' => 'booking'])
 
 @endsection
 

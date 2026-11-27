@@ -3,6 +3,7 @@
 use App\Http\Controllers\Backend\AboutUsController;
 use App\Http\Controllers\Backend\Admin\AdminController;
 use App\Http\Controllers\Backend\AirlinesController;
+use App\Http\Controllers\Backend\StatusController;
 use App\Http\Controllers\Backend\BannerVideoController;
 use App\Http\Controllers\Backend\BreadcrumbController;
 use App\Http\Controllers\Backend\ContactController;
@@ -122,6 +123,9 @@ Route::group(
         'as' => 'admin.',
     ],
     function () {
+        // Global Status Update
+        Route::post('/status/update', [StatusController::class, 'update'])->name('status.update');
+
         // Admin Dashboard
         Route::controller(AdminController::class)->group(function () {
             Route::get('/dashboard', 'AdminDashboard')->name('dashboard');

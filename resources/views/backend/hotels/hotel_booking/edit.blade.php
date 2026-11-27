@@ -123,20 +123,6 @@
                                             <input id="total_price" type="text" class="form-control @error('total_price') is-invalid @enderror" name="total_price" value="{{ $hotel_booking->total_price }}" data-parsley-required-message="Total Price is required*" readonly>
                                         </div>
 
-                                        <div class="col-md-6 mb-4">
-                                            <label class="col-form-label">Status</label>
-                                            <select class="form-control selectric" name="status">
-                                                <option value="" disabled>- SELECT STATUS -</option>
-                                                @if (is_array(App\Inc\Settings::getHotelBookingStatus()))
-                                                    @foreach (App\Inc\Settings::getHotelBookingStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}" {{ $hotel_booking->status == $statusKey ? 'selected' : '' }}>
-                                                            {{ $statusName }}
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-
                                         <div class="col-md-12  mb-4">
                                             <label class="col-form-label"></label>
                                             <button class="btn btn-primary">Update</button>

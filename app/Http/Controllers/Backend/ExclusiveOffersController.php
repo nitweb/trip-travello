@@ -105,7 +105,6 @@ class ExclusiveOffersController extends Controller
             $request->all(),
             [
                 'id' => 'required|integer',
-                'status' => 'required',
                 'offer_image' => 'image:allow_svg|max:1024',
             ],
             [
@@ -122,7 +121,9 @@ class ExclusiveOffersController extends Controller
                 abort(404);
             }
             $data->offer_link = $request->offer_link;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->file('offer_image')) {
                 if (file_exists(base_path('public/' . $data->offer_image))) {

@@ -130,7 +130,6 @@ class HotelController extends Controller
                 'stars' => 'nullable|integer|min:1|max:5',
                 'description' => 'nullable|string',
                 'image' => 'nullable|image|max:2048',
-                'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
@@ -169,7 +168,9 @@ class HotelController extends Controller
             $data->discount_price = $request->discount_price;
             $data->stars = $request->stars;
             $data->description = $request->description;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->file('image')) {
                 if (file_exists(base_path('public/' . $data->image))) {

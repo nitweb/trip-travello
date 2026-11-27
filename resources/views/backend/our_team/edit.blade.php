@@ -56,23 +56,7 @@
                                             <label class="col-form-label">Designation</label>
                                             <input type="text" class="form-control @error('designation') is-invalid @enderror" name="designation" value="{{ $our_team->designation }}" data-parsley-required-message="Team designation is required*" required>
                                         </div>
-                                    </div>
-
-                                    <div class="form-group row mb-4">
-                                        <div class="col-md-8">
-                                            <label class="col-form-label">Status</label>
-                                            <select class="form-control selectric" name="status">
-                                                <option value="">- SELECT STATUS -</option>
-                                                @if (is_array(App\Inc\Settings::getGlobalStatus()))
-                                                    @foreach (App\Inc\Settings::getGlobalStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}" {{ $our_team->status == $statusKey ? 'selected' : '' }}>
-                                                            {{ $statusName }}
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-                                    </div>
+                                    </div> 
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">

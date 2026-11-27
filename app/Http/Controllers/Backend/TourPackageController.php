@@ -157,7 +157,6 @@ class TourPackageController extends Controller
                 'image' => 'image|mimes:jpeg,png,jpg,gif,svg|max:1024',
                 'policies' => 'required|array',
                 'policies.*' => 'required|string|max:255',
-                'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
@@ -203,7 +202,9 @@ class TourPackageController extends Controller
             $data->discount_price = $request->discount_price;
             $data->total_price = $request->total_price;
             $data->description = $request->description;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->file('image')) {
                 if (file_exists(base_path('public/' . $data->image))) {

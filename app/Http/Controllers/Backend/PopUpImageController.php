@@ -55,7 +55,9 @@ class PopUpImageController extends Controller
                 abort(404);
             }
 
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
 
             if ($request->file('popup_image')) {
                 if (file_exists(base_path('public/' . $data->popup_image))) {

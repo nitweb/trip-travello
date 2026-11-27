@@ -82,7 +82,6 @@ class NewsTickerController extends Controller
             [
                 'id' => 'required|integer',
                 'ticker_title' => 'required|max:100',
-                'status' => 'required',
             ],
             [
                 'id.required' => 'ID is required',
@@ -99,7 +98,9 @@ class NewsTickerController extends Controller
             }
             $data->ticker_title = $request->ticker_title;
             $data->ticker_link = $request->ticker_link;
-            $data->status = $request->status;
+            if ($request->filled('status')) {
+                $data->status = $request->status;
+            }
             $data->save();
 
             DB::commit();

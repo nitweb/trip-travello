@@ -182,7 +182,9 @@ class HotelBookingController extends Controller
                 $data->children = $request->children;
                 $data->infants = $request->infants;
                 $data->total_price = $request->total_price;
-                $data->status = $request->status;
+                if ($request->filled('status')) {
+                    $data->status = $request->status;
+                }
                 $data->save();
 
                 DB::commit();

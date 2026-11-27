@@ -96,20 +96,6 @@
                                             <textarea class="summernote" name="visa_information" required data-parsley-required-message="Visa Information is required*">{!! $visa->visa_information !!}</textarea>
                                         </div>
 
-                                        <div class="col-md-12">
-                                            <label class="col-form-label">Status</label>
-                                            <select class="form-control selectric" name="status">
-                                                <option value="">- SELECT STATUS -</option>
-                                                @if (is_array(App\Inc\Settings::getGlobalStatus()))
-                                                    @foreach (App\Inc\Settings::getGlobalStatus() as $statusKey => $statusName)
-                                                        <option value="{{ $statusKey }}" {{ $visa->status == $statusKey ? 'selected' : '' }}>
-                                                            {{ $statusName }}
-                                                        </option>
-                                                    @endforeach
-                                                @endif
-                                            </select>
-                                        </div>
-
                                     </div>
 
                                     <div class="form-group row mb-4">
