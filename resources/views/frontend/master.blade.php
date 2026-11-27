@@ -289,6 +289,26 @@
             s.async = 1;
             d.getElementsByTagName("head")[0].appendChild(s);
         })();
+
+        // Keep Crisp launcher above back-to-top (fallback for changing Crisp class names)
+        (function() {
+            function liftCrispLauncher() {
+                var offset = window.innerWidth <= 575 ? 70 : 80;
+                document.querySelectorAll('.crisp-client a, .crisp-client [role="button"]').forEach(function(el) {
+                    var cs = window.getComputedStyle(el);
+                    var rect = el.getBoundingClientRect();
+                    if (cs.position === 'fixed' && rect.height > 0 && rect.height < 100 && parseInt(cs.bottom, 10) < offset) {
+                        el.style.setProperty('bottom', offset + 'px', 'important');
+                    }
+                });
+            }
+            var tries = 0;
+            var timer = setInterval(function() {
+                liftCrispLauncher();
+                if (++tries > 40) clearInterval(timer);
+            }, 500);
+            window.addEventListener('resize', liftCrispLauncher);
+        })();
     </script>
 
     @php
@@ -474,11 +494,21 @@
             stroke: #fff;
         }
 
-        /* Move Crisp launcher up so back-to-top sits below it */
+        /* Crisp chat launcher: sits above back-to-top */
+        #crisp-chatbox-button,
+        #crisp-chatbox a[data-maximized="false"],
         .crisp-client .cc-1brb6 .cc-1m2mf,
-        .crisp-client .cc-tlyw .cc-kxkl .cc-nsge,
-        #crisp-chatbox > div > a {
+        .crisp-client .cc-tlyw .cc-kxkl .cc-nsge {
             bottom: 80px !important;
+        }
+
+        @media (max-width: 575px) {
+            #crisp-chatbox-button,
+            #crisp-chatbox a[data-maximized="false"],
+            .crisp-client .cc-1brb6 .cc-1m2mf,
+            .crisp-client .cc-tlyw .cc-kxkl .cc-nsge {
+                bottom: 70px !important;
+            }
         }
 
         @media (max-width: 575px) {
