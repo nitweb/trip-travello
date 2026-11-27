@@ -72,7 +72,7 @@
                                                         <td>
                                                             <div class="table_actions">
 
-                                                                <a href="#" class="btn btn-outline-primary statusBtn" data-bs-toggle="modal" data-bs-target="#tourPackageStatusModal" data-id="{{ $item->id }}">
+                                                                <a href="#" class="btn btn-outline-info statusBtn" data-bs-toggle="modal" data-bs-target="#tourPackageStatusModal" data-id="{{ $item->id }}">
                                                                     <i class="fas fa-toggle-on"></i> Status
                                                                 </a>
 

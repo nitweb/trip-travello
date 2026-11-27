@@ -35,14 +35,13 @@
                                         <thead>
                                             <tr>
                                                 <th>SL</th>
-                                                <th>User Name</th>
-                                                <th>User Phone</th>
-                                                <th>User Email</th>
-                                                <th>Flying From</th>
-                                                <th>Flying To</th>
+                                                <th>Name</th>
+                                                <th>Phone</th>
+                                                <th>Email</th>
+                                                <th>Route</th>
                                                 <th>Departing</th>
                                                 <th>Returning</th>
-                                                <th>Passengers</th>
+                                                <th>Pax</th>
                                                 <th>Coach</th>
                                                 <th>Status</th>
                                                 <th>Action</th>
@@ -62,8 +61,7 @@
                                                     </td>
                                                     <td>{{ $item->user->phone ?? '-' }}</td>
                                                     <td>{{ $item->user->email ?? '-' }}</td>
-                                                    <td>{{ $item->flying_from }}</td>
-                                                    <td>{{ $item->flying_to }}</td>
+                                                    <td>{{ $item->flying_from }} <i class="fas fa-arrow-right small"></i> {{ $item->flying_to }}</td>
                                                     <td>{{ $item->departing }}</td>
                                                     <td>{{ $item->returning }}</td>
                                                     <td>{{ $item->passengers }}</td>
@@ -80,16 +78,9 @@
                                                         </div>
                                                     </td>
                                                     <td>
-                                                        <div class="table_actions">
-
-                                                            <a href="#" class="btn btn-outline-primary statusBtn" data-bs-toggle="modal" data-bs-target="#visaStatusModal" data-id="{{ $item->id }}">
-                                                                <i class="fas fa-toggle-on"></i> Status
-                                                            </a>
-
-                                                            <a href="{{ route('admin.flight_booking.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm">
-                                                                <i class="fas fa-trash"></i> Delete
-                                                            </a>
-
+                                                        <div class="table_actions d-flex gap-2">
+                                                            <a href="#" class="btn btn-outline-info statusBtn" title="Status" data-bs-toggle="modal" data-bs-target="#visaStatusModal" data-id="{{ $item->id }}"><i class="fas fa-toggle-on"></i></a>
+                                                            <a href="{{ route('admin.flight_booking.delete', $item->id) }}" class="btn btn-outline-danger delete-confirm" title="Delete"><i class="far fa-trash-alt"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>
