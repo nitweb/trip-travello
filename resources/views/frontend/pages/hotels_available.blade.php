@@ -70,8 +70,13 @@
                                     <div class="card-price d-flex align-items-center justify-content-between">
                                         <p>
                                             <span class="price__from">From</span>
-                                            <span class="price__num">৳{{ $hotel->price_per_night }}</span>
-                                            <span class="price__text">Per night</span>
+                                            @php $minPrice = $hotel->rooms->where('is_available', true)->min('price_per_night'); @endphp
+                                            @if (is_null($minPrice))
+                                                <span class="price__num">N/A</span>
+                                            @else
+                                                <span class="price__num">৳{{ $hotel->discount_price ? $minPrice - ($minPrice * $hotel->discount_price) / 100 : $minPrice }}</span>
+                                                <span class="price__text">Per night</span>
+                                            @endif
                                         </p>
                                         <a href="{{ route('frontend.hotel.details', $hotel->slug) }}" class="btn-text">See
                                             details<i class="la la-angle-right"></i></a>

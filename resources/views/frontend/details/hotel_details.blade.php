@@ -9,27 +9,28 @@
 
 
     {{-- ############### Breadcrumb Area ############### --}}
-    <section class="breadcrumb-area py-0" style="background-image: linear-gradient(135deg, #0d233e 0%, #1a3d6b 60%, #d91213 140%);">
+    @php $bc = breadcrumb('hotel_details'); @endphp
+    <section class="breadcrumb-area bread-bg" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
-                <div class="row">
+                <div class="row align-items-center">
                     <div class="col-lg-12">
-                        <div class="breadcrumb-btn">
-                            <div class="btn-box">
-                                {{-- <a class="theme-btn" data-fancybox="video" data-src="https://www.youtube.com/watch?v=5u1WISBbo5I" data-speed="700">
-                                    <i class="la la-video-camera me-2"></i>Video
-                                </a>
-                                <a class="theme-btn" data-src="{{ asset('/frontend/images/img1.jpg') }}" data-fancybox="gallery" data-caption="Showing image - 01" data-speed="700">
-                                    <i class="la la-photo me-2"></i>More Photos
-                                </a> --}}
+                        <div class="breadcrumb-content">
+                            <div class="section-heading">
+                                <h2 class="sec__title text-white">{{ $bc->title ?? $hotel->name }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img2.jpg') }}" data-caption="Showing image - 02" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img3.jpg') }}" data-caption="Showing image - 03" data-speed="700"></a>
-                            <a class="d-none" data-fancybox="gallery" data-src="{{ asset('/frontend/images/img4.jpg') }}" data-caption="Showing image - 04" data-speed="700"></a>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="bread-svg-box">
+            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
+            </svg>
         </div>
     </section>
 

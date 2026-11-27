@@ -36,7 +36,7 @@
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">
-                                            <label class="col-form-label">Cover Image [1600px by 300px]</label>
+                                            <label class="col-form-label">Cover Image [786px by 442px]</label>
                                             <div id="image-preview" class="image-preview">
                                                 <label for="image-upload" id="image-label">Choose File</label>
                                                 <input type="file" name="cover_image" id="image-upload" />

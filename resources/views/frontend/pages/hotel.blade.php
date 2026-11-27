@@ -22,6 +22,32 @@
         #searchHotels li:hover {
             background: #f7f7f7;
         }
+
+        .hotel-card-col {
+            display: flex;
+        }
+
+        .hotel-card-col .card-item {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hotel-card-col .card-img img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hotel-card-col .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hotel-card-col .card-body .card-price {
+            margin-top: auto;
+        }
     </style>
     {{-- ############### Breadcrumb Area ############### --}}
     @php $bc = breadcrumb('hotel'); @endphp
@@ -145,7 +171,7 @@
                         @endphp
 
                         @if ($item->status == 'active' && $availableRooms->count() > 0)
-                            <div class="col-lg-4 responsive-column">
+                            <div class="col-lg-4 responsive-column hotel-card-col">
                                 <div class="card-item">
                                     <div class="card-img">
                                         <a href="{{ route('frontend.hotel.details', $item->slug) }}" class="d-block">
@@ -173,13 +199,17 @@
                                         <div class="card-price d-flex align-items-center justify-content-between">
                                             <p>
                                                 <span class="price__from">Starts from</span>
-                                                @if ($item->discount_price)
+                                                @if (is_null($minPrice))
+                                                    <span class="price__num">N/A</span>
+                                                @elseif ($item->discount_price)
                                                     <span class="price__num">৳ {{ $minPrice - ($minPrice * $item->discount_price) / 100 }}</span>
                                                     <span class="before-price">৳ {{ $minPrice }}</span>
                                                 @else
                                                     <span class="price__num">৳ {{ $minPrice }}</span>
                                                 @endif
-                                                /per night
+                                                @if (!is_null($minPrice))
+                                                    /per night
+                                                @endif
                                             </p>
                                         </div>
                                     </div>

@@ -35,19 +35,28 @@
         }
     </style>
 
-    <section class="breadcrumb-area py-0" style="background-image: linear-gradient(135deg, #0d233e 0%, #1a3d6b 60%, #d91213 140%);">
+    @php $bc = breadcrumb('umrah_hajj'); @endphp
+    <section class="breadcrumb-area bread-bg" {!! breadcrumbStyle($bc) !!}>
         <div class="breadcrumb-wrap">
             <div class="container">
-                <div class="row">
+                <div class="row align-items-center">
                     <div class="col-lg-12">
-                        <div class="breadcrumb-btn">
-                            <div class="btn-box">
-
+                        <div class="breadcrumb-content">
+                            <div class="section-heading">
+                                <h2 class="sec__title text-white">{{ $bc->title ?? 'Umrah & Hajj' }}</h2>
+                                @if ($bc && $bc->subtitle)
+                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
+                                @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="bread-svg-box">
+            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
+            </svg>
         </div>
     </section>
 

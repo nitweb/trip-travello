@@ -82,7 +82,7 @@ class UmrahHajjController extends Controller
                 $manager = new ImageManager(new Driver());
                 $name_gen = hexdec(uniqid()) . '.' . $cover_image->getClientOriginalExtension();
                 $image = $manager->read($cover_image);
-                $image->resize(1600, 300);
+                $image->cover(786, 442);
                 $image->toJpeg(80)->save(base_path('public/uploads/hajj/' . $name_gen));
                 $data->cover_image = 'uploads/hajj/' . $name_gen;
             }

@@ -436,9 +436,11 @@
         .detail-banner-image img {
             display: block;
             width: 100%;
+            aspect-ratio: 16 / 9;
             height: auto;
             max-height: 460px;
             object-fit: cover;
+            object-position: center;
             transition: transform 0.4s ease;
         }
 

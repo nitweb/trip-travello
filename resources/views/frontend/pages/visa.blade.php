@@ -101,13 +101,13 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <a class="d-block">
+                            <a class="d-block" href="{{ route('frontend.visa') }}">
                                 <img src="{{ asset('/frontend/images/visa_tourist.jpg') }}" alt="Destination-img" />
                             </a>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title">
-                                <a>Tourist Visa</a>
+                                <a href="{{ route('frontend.visa') }}">Tourist Visa</a>
                             </h3>
                             <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for tourism
                                 purposes, we offer a range of tourist visas that are designed to facilitate the travel of
@@ -119,13 +119,13 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <a class="d-block">
+                            <a class="d-block" href="{{ route('frontend.visa') }}">
                                 <img src="{{ asset('/frontend/images/visa_student.jpeg') }}" alt="Destination-img" />
                             </a>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title">
-                                <a>Student Visa</a>
+                                <a href="{{ route('frontend.visa') }}">Student Visa</a>
                             </h3>
                             <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for education
                                 purposes, we offer a range of student visas that are designed to facilitate the travel of
@@ -137,13 +137,13 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <a class="d-block">
+                            <a class="d-block" href="{{ route('frontend.visa') }}">
                                 <img src="{{ asset('/frontend/images/visa_work.jpg') }}" alt="Destination-img" />
                             </a>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title">
-                                <a>Work Permit Visa</a>
+                                <a href="{{ route('frontend.visa') }}">Work Permit Visa</a>
                             </h3>
                             <p class="card-meta mt-2" style="text-align: justify">For those seeking a visa for work
                                 purposes, we offer a range of work permit visas that are designed to facilitate the travel
@@ -155,13 +155,13 @@
                 <div class="col-lg-4 responsive-column">
                     <div class="card-item">
                         <div class="card-img">
-                            <a class="d-block">
+                            <a class="d-block" href="{{ route('frontend.visa') }}">
                                 <img src="{{ asset('/frontend/images/visa_medical.jpg') }}" alt="Destination-img" />
                             </a>
                         </div>
                         <div class="card-body">
                             <h3 class="card-title">
-                                <a>Medical Visa</a>
+                                <a href="{{ route('frontend.visa') }}">Medical Visa</a>
                             </h3>
                             <p class="card-meta mt-2" style="text-align: justify">For those seeking medical treatment
                                 abroad, we offer a range of medical visas that are designed to facilitate the travel of
