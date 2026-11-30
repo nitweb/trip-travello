@@ -1,9 +1,11 @@
 <section class="hero-wrapper">
 
     <div class="hero-box custom_hero_box_home">
+        @if (!empty($banner_video?->banner_video))
         <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
             <source src="{{ asset($banner_video->banner_video) }}" type="video/mp4">
         </video>
+        @endif
 
         <span class="line-bg line-bg1"></span>
         <span class="line-bg line-bg2"></span>

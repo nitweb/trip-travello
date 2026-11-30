@@ -557,6 +557,7 @@ class ComposerStaticInit94f81603c782a9a1f2aa0751b9738e10
         'App\\Http\\Controllers\\Backend\\BreadcrumbController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/BreadcrumbController.php',
         'App\\Http\\Controllers\\Backend\\CacheController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/CacheController.php',
         'App\\Http\\Controllers\\Backend\\ContactController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/ContactController.php',
+        'App\\Http\\Controllers\\Backend\\CustomerController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/CustomerController.php',
         'App\\Http\\Controllers\\Backend\\ExclusiveOffersController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/ExclusiveOffersController.php',
         'App\\Http\\Controllers\\Backend\\FlightBookingController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/FlightBookingController.php',
         'App\\Http\\Controllers\\Backend\\HotelBookingController' => __DIR__ . '/../..' . '/app/Http/Controllers/Backend/HotelBookingController.php',

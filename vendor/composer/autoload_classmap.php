@@ -22,6 +22,7 @@ return array(
     'App\\Http\\Controllers\\Backend\\BreadcrumbController' => $baseDir . '/app/Http/Controllers/Backend/BreadcrumbController.php',
     'App\\Http\\Controllers\\Backend\\CacheController' => $baseDir . '/app/Http/Controllers/Backend/CacheController.php',
     'App\\Http\\Controllers\\Backend\\ContactController' => $baseDir . '/app/Http/Controllers/Backend/ContactController.php',
+    'App\\Http\\Controllers\\Backend\\CustomerController' => $baseDir . '/app/Http/Controllers/Backend/CustomerController.php',
     'App\\Http\\Controllers\\Backend\\ExclusiveOffersController' => $baseDir . '/app/Http/Controllers/Backend/ExclusiveOffersController.php',
     'App\\Http\\Controllers\\Backend\\FlightBookingController' => $baseDir . '/app/Http/Controllers/Backend/FlightBookingController.php',
     'App\\Http\\Controllers\\Backend\\HotelBookingController' => $baseDir . '/app/Http/Controllers/Backend/HotelBookingController.php',

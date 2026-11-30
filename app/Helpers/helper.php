@@ -921,16 +921,15 @@ if (!function_exists('icons')) {
     if (!function_exists('siteSetting')) {
         function siteSetting()
         {
-            $site_info = Setting::find(1);
-            return $site_info;
+            // Fall back to an empty model so views don't crash before settings are saved.
+            return Setting::find(1) ?? new Setting();
         }
     }
 
     if (!function_exists('umrahHajj')) {
         function umrahHajj()
         {
-            $umrah_hajj_info = UmrahHajj::find(1);
-            return $umrah_hajj_info;
+            return UmrahHajj::find(1) ?? new UmrahHajj();
         }
     }
 }

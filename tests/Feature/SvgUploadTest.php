@@ -41,7 +41,7 @@ class SvgUploadTest extends TestCase
             '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>'
         );
 
-        $this->actingAs($admin)
+        $this->actingAs($admin, 'admin')
             ->post(route('admin.airlines.store'), [
                 'airline_name' => 'Test Air',
                 'airline_description' => 'A test airline',
