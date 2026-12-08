@@ -208,12 +208,13 @@
         /*==== Hotel-card-carousel =====*/
         if ($(hotelCardCarousel).length) {
             $(hotelCardCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 4,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 active: true,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>'],
@@ -241,12 +242,13 @@
         /*==== Hotel-card-carousel 2 =====*/
         if ($(hotelCardCarouselTwo).length) {
             $(hotelCardCarouselTwo).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 3,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 active: true,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>'],
@@ -270,12 +272,13 @@
         /*==== card-img-carousel =====*/
         if ($(cardImgCarousel).length) {
             $(cardImgCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 1,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 active: true,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>']
@@ -285,12 +288,13 @@
         /*==== Car-carousel =====*/
         if ($(carCarousel).length) {
             $(carCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 3,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 active: true,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>'],
@@ -314,12 +318,13 @@
         /*==== Trending-carousel =====*/
         if ($(trendingCarousel).length) {
             $(trendingCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 3,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 margin: 30,
                 navText: ['<i class="la la-long-arrow-left"></i>', '<i class="la la-long-arrow-right"></i>'],
                 responsive : {
@@ -342,10 +347,12 @@
         /*==== Gallery-carousel =====*/
         if ($(galleryCarousel).length) {
             $(galleryCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 1,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
                 margin: 20,
                 navText: ['<i class="la la-long-arrow-left"></i>', '<i class="la la-long-arrow-right"></i>']
@@ -355,12 +362,13 @@
         /*==== Client logo =====*/
         if ($(clientCarousel).length) {
             $(clientCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 6,
                 nav: false,
                 dots: false,
                 smartSpeed: 700,
-                autoplay: true,
                 responsive : {
                     // breakpoint from 0 up
                     0 : {
@@ -389,12 +397,13 @@
         /*==== testimonial-carousel =====*/
         if ($(testimonialCarousel).length) {
             $(testimonialCarousel).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 2,
                 nav: true,
                 dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>'],
                 responsive : {
@@ -414,12 +423,13 @@
         /*==== testimonial-carousel-2 =====*/
         if ($(testimonialCarouselTwo).length) {
             $(testimonialCarouselTwo).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 3,
                 nav: true,
-                dots: true,
+                dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 margin: 30,
                 navText: ['<i class="la la-long-arrow-left"></i>', '<i class="la la-long-arrow-right"></i>'],
                 responsive : {
@@ -441,12 +451,13 @@
         /*==== testimonial-carousel-3 =====*/
         if ($(testimonialCarouselThree).length) {
             $(testimonialCarouselThree).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 loop: true,
                 items: 1,
                 nav: true,
                 dots: false,
                 smartSpeed: 700,
-                autoplay: false,
                 margin: 30,
                 navText: ['<i class="la la-angle-left"></i>', '<i class="la la-angle-right"></i>'],
             });
@@ -626,6 +637,8 @@
 
         if ($(fullWidthSlider).length) {
             $(fullWidthSlider).owlCarousel({
+                autoplay: true,
+                autoplayTimeout: 3000,
                 center: true,
                 items: 2,
                 nav: true,
@@ -637,7 +650,6 @@
                 responsive:{
                     0:{
                         items:1,
-                        autoplay: true
                     },
                     576:{
                         items:2
