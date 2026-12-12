@@ -99,6 +99,8 @@
                                             </select>
                                         </div>
 
+                                        @include('backend.hotels.partials.booking_fields')
+
                                         <div class="col-md-12">
                                             <label class="col-form-label">Description</label>
                                             <textarea class="summernote" name="description" required data-parsley-required-message="Description is required*">{{ $hotel->description }}</textarea>

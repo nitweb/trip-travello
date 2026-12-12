@@ -96,6 +96,7 @@ class HotelController extends Controller
                 $data->cover_image = 'uploads/hotels/' . $cover_name;
             }
 
+            $this->fillBookingFields($data, $request);
             $data->save();
 
             DB::commit();
@@ -208,6 +209,7 @@ class HotelController extends Controller
                 $data->cover_image = 'uploads/hotels/' . $cover_name;
             }
 
+            $this->fillBookingFields($data, $request);
             $data->save();
 
             DB::commit();
@@ -226,6 +228,34 @@ class HotelController extends Controller
         }
     }
 
+    private function fillBookingFields(Hotel $hotel, Request $request): void
+    {
+        $hotel->amenities = $request->amenities;
+        $hotel->check_in_time = $request->check_in_time;
+        $hotel->check_out_time = $request->check_out_time;
+        $hotel->cancellation_policy = $request->cancellation_policy;
+        $hotel->child_policy = $request->child_policy;
+
+        $gallery = $hotel->gallery ?? [];
+
+        // Only files already in this hotel's gallery can be removed
+        foreach (array_intersect($gallery, (array) $request->input('remove_gallery', [])) as $photo) {
+            if (file_exists(base_path('public/' . $photo))) {
+                unlink(base_path('public/' . $photo));
+            }
+            $gallery = array_diff($gallery, [$photo]);
+        }
+
+        $manager = new ImageManager(new Driver());
+        foreach ((array) $request->file('gallery', []) as $file) {
+            $name = hexdec(uniqid()) . '.jpg';
+            $manager->read($file)->cover(786, 442)->toJpeg(80)->save(base_path('public/uploads/hotels/' . $name));
+            $gallery[] = 'uploads/hotels/' . $name;
+        }
+
+        $hotel->gallery = array_values($gallery);
+    }
+
     public function HotelDelete($id)
     {
         DB::beginTransaction();
@@ -237,6 +267,11 @@ class HotelController extends Controller
             }
             if ($hotel->cover_image && file_exists(base_path('public/' . $hotel->cover_image))) {
                 unlink(base_path('public/' . $hotel->cover_image));
+            }
+            foreach ($hotel->gallery ?? [] as $photo) {
+                if (file_exists(base_path('public/' . $photo))) {
+                    unlink(base_path('public/' . $photo));
+                }
             }
             $hotel->delete();
 

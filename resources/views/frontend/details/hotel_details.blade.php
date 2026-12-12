@@ -1,891 +1,319 @@
 @extends('frontend.master')
 
-@section('frontend_title', $hotel->name . '| Trip Travello')
+@section('frontend_title', $hotel->name . ' | Trip Travello')
 
 @section('frontend_content')
 
-
-
-    {{-- ############### Breadcrumb Area ############### --}}
-    @php $bc = null; @endphp
     @php
-        $coverStyle = $hotel->cover_image ? 'style="background-image: url(\'' . asset($hotel->cover_image) . '\');"' : breadcrumbStyle($bc);
+        $discount = $hotel->discountPercent();
+        $photos = $hotel->cover_image ? array_merge([$hotel->cover_image], $hotel->photos()) : $hotel->photos();
+        $free = $hotel->rooms->where('is_available', true)->sum('quantity');
     @endphp
-    <section class="breadcrumb-area bread-bg" {!! $coverStyle !!}>
-        <div class="breadcrumb-wrap">
+
+    <section class="tt-hero">
+        @foreach ($photos as $photo)
+            <img src="{{ asset($photo) }}" alt="{{ $hotel->name }}" class="{{ $loop->first ? 'active' : '' }}">
+        @endforeach
+        <div class="tt-hero-text">
             <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-12">
-                        <div class="breadcrumb-content">
-                            <div class="row align-items-center">
-                                <div class="col-lg-6">
-                                    <div class="breadcrumb-content">
-                                        <div class="section-heading">
-                                <h2 class="sec__title text-white">{{ $bc->title ?? $hotel->name }}</h2>
-                                @if ($bc && $bc->subtitle)
-                                    <p class="sec__desc text-white pt-2">{{ $bc->subtitle }}</p>
-                                @endif
-                            </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="breadcrumb-list text-end">
-                                        <ul class="list-items">
-                                            <li><a href="{{ route('frontend.index') }}">Home</a></li>
-                                            <li>{{ $bc->title ?? $hotel->name }}</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <h1 class="text-white font-size-35 font-weight-bold">{{ $hotel->name }}</h1>
+                <div class="mb-2"><i class="la la-map-marker"></i> {{ $hotel->address }} <span class="tt-stars ms-2">{{ str_repeat('★', (int) $hotel->stars) }}</span></div>
+                <div class="tt-chips">
+                    @foreach ($hotel->amenityList() as $amenity)
+                        <span class="tt-chip text-dark"><i class="la la-check"></i> {{ $amenity }}</span>
+                    @endforeach
                 </div>
             </div>
-        </div>
-        <div class="bread-svg-box">
-            <svg class="bread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none">
-                <polygon points="100 0 50 10 0 0 0 10 100 10"></polygon>
-            </svg>
         </div>
     </section>
 
-
-    {{-- ############### Hotel Details Area ############### --}}
-    <section class="tour-detail-area padding-bottom-90px">
-
-        <div class="single-content-navbar-wrap menu section-bg" id="single-content-navbar">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <div class="single-content-nav" id="single-content-nav">
-                            <ul>
-                                <li>
-                                    <a data-scroll="description" href="#description" class="scroll-link active">Hotel Details</a>
-                                </li>
-                                <li>
-                                    <a data-scroll="amenities" href="#amenities" class="scroll-link">Amenities</a>
-                                </li>
-                                <li>
-                                    <a data-scroll="faq" href="#faq" class="scroll-link">Faq</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+    <section class="tt-bar">
+        <div class="container">
+            <form class="row g-3 align-items-end" action="{{ route('frontend.hotel.details', $hotel->slug) }}">
+                <div class="col-lg-5 col-6">
+                    <label for="tt-in">Check-in</label>
+                    <input type="date" id="tt-in" name="check_in" class="tt-input" value="{{ $checkIn->toDateString() }}" min="{{ today()->toDateString() }}">
                 </div>
-            </div>
+                <div class="col-lg-5 col-6">
+                    <label for="tt-out">Check-out</label>
+                    <input type="date" id="tt-out" name="check_out" class="tt-input" value="{{ $checkOut->toDateString() }}" min="{{ $checkIn->copy()->addDay()->toDateString() }}">
+                </div>
+                <div class="col-lg-2">
+                    <button type="submit" class="tt-btn w-100"><i class="la la-refresh"></i> Update</button>
+                </div>
+            </form>
         </div>
+    </section>
 
-        <div class="single-content-box">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-lg-8">
-                        <div class="single-content-wrap padding-top-60px">
-
-                            <div id="description" class="page-scroll">
-
-                                @if ($hotel->image)
-                                    <div class="detail-banner-image mb-4">
-                                        <a data-fancybox="hotel-banner" data-src="{{ asset($hotel->image) }}" data-caption="{{ $hotel->name }}">
-                                            <img src="{{ asset($hotel->image) }}" alt="{{ $hotel->name }}" />
-                                        </a>
-                                    </div>
-                                @endif
-
-                                <div class="single-content-item pb-4">
-                                    <h3 class="title font-size-26">{{ $hotel->name }}</h3>
-                                    <div class="d-flex align-items-center pt-2">
-                                        <p class="me-2"><i class="la la-map-marker me-1"></i>{{ $hotel->address }}</p>
-                                    </div>
-                                </div>
-
-                                <div class="section-block"></div>
-
-                                <div class="single-content-item py-4">
-                                    <div class="row">
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-hotel"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Hotel Type
-                                                    </h3>
-                                                    <span class="font-size-13">{{ $hotel->stars }} Star</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-user"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Extra People
-                                                    </h3>
-                                                    <span class="font-size-13">No Charge</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-bed"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Minimum Stay
-                                                    </h3>
-                                                    <span class="font-size-13">2 Nights</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-money"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Security Deposit
-                                                    </h3>
-                                                    <span class="font-size-13">৳279</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-globe"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Country
-                                                    </h3>
-                                                    <span class="font-size-13">{{ $hotel->country }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-globe"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        City
-                                                    </h3>
-                                                    <span class="font-size-13">{{ $hotel->city }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-globe"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        State
-                                                    </h3>
-                                                    <span class="font-size-13">{{ $hotel->state }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-4 responsive-column">
-                                            <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                    <i class="la la-map"></i>
-                                                </div>
-                                                <div class="single-feature-titles">
-                                                    <h3 class="title font-size-15 font-weight-medium">
-                                                        Zip Code
-                                                    </h3>
-                                                    <span class="font-size-13">{{ $hotel->zip_code }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                <div class="section-block"></div>
-
-                                <div class="single-content-item padding-top-40px padding-bottom-40px">
-                                    <h3 class="title font-size-20">
-                                        About Hilton Hotel and Resorts
-                                    </h3>
-                                    <p class="py-3">
-                                        {!! $hotel->description !!}
-                                    </p>
-                                </div>
-
-                                <div class="section-block"></div>
-
-                            </div>
-
-                            <div id="amenities" class="page-scroll">
-                                <div class="single-content-item padding-top-40px padding-bottom-20px">
-                                    <h3 class="title font-size-20">Amenities</h3>
-                                    <div class="amenities-feature-item pt-4">
-                                        <div class="row">
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-wifi"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            WI-FI
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-check"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Swimming Pool
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-television"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Television
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-coffee"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Coffee
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-tree"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Air Conditioning
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-gear"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Fitness Facility
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-check"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Fridge
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-glass"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Wine Bar
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-music"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Entertainment
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-lock"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Secure Vault
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-car"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Pick And Drop
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-check"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Room Service
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-check-circle"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Pets Allowed
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-coffee"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Breakfast
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-car"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Free Parking
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-fire"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Fire Place
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-wheelchair"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Handicap Accessible
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-user-secret"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Doorman
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-building"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Elevator In Building
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-gift"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Suitable For Events
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                            <div class="col-lg-4 responsive-column">
-                                                <div class="single-tour-feature d-flex align-items-center mb-3">
-                                                    <div class="single-feature-icon icon-element ms-0 flex-shrink-0 me-3">
-                                                        <i class="la la-gamepad"></i>
-                                                    </div>
-                                                    <div class="single-feature-titles">
-                                                        <h3 class="title font-size-15 font-weight-medium">
-                                                            Play Place
-                                                        </h3>
-                                                    </div>
-                                                </div>
-                                                <!-- end single-tour-feature -->
-                                            </div>
-                                            <!-- end col-lg-4 -->
-                                        </div>
-                                        <!-- end row -->
-                                    </div>
-                                </div>
-                                <!-- end single-content-item -->
-                                <div class="section-block"></div>
-                            </div>
-
-                            <div id="faq" class="page-scroll">
-                                <div class="single-content-item padding-top-40px padding-bottom-40px">
-                                    <h3 class="title font-size-20">FAQs</h3>
-                                    <div class="accordion accordion-item padding-top-30px" id="accordionExample2">
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingFour">
-                                                <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFour" aria-expanded="true" aria-controls="faqCollapseFour">
-                                                        <span class="ms-3">How do I know a reservation is accepted or
-                                                            confirmed?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseFour" class="collapse show" aria-labelledby="faqHeadingFour" data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingFive">
-                                                <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
-                                                        <span class="ms-3">Am I allowed to decline reservation
-                                                            requests?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseFive" class="collapse" aria-labelledby="faqHeadingFive" data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingSix">
-                                                <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSix" aria-expanded="false" aria-controls="faqCollapseSix">
-                                                        <span class="ms-3">What happens if I let a reservation request
-                                                            expire?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseSix" class="collapse" aria-labelledby="faqHeadingSix" data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                        <div class="card">
-                                            <div class="card-header" id="faqHeadingSeven">
-                                                <h2 class="mb-0">
-                                                    <button class="btn btn-link d-flex align-items-center justify-content-end flex-row-reverse font-size-16" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseSeven" aria-expanded="false" aria-controls="faqCollapseSeven">
-                                                        <span class="ms-3">How do I set reservation requirements?</span>
-                                                        <i class="la la-minus"></i>
-                                                        <i class="la la-plus"></i>
-                                                    </button>
-                                                </h2>
-                                            </div>
-                                            <div id="faqCollapseSeven" class="collapse" aria-labelledby="faqHeadingSeven" data-bs-parent="#accordionExample2">
-                                                <div class="card-body d-flex">
-                                                    <p>
-                                                        Mea appareat omittantur eloquentiam ad, nam ei
-                                                        quas oportere democritum. Prima causae admodum id
-                                                        est, ei timeam inimicus sed. Sit an meis aliquam,
-                                                        cetero inermis vel ut. An sit illum euismod
-                                                        facilisis Nullam id dolor id nibh ultricies
-                                                        vehicula ut id elit.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- end card -->
-                                    </div>
-                                </div>
-                                <!-- end single-content-item -->
-                                <div class="section-block"></div>
-                            </div>
-
-                        </div>
+    <section class="tt-page">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="font-size-22 font-weight-bold">Available Rooms at {{ $hotel->name }}</h2>
+                        <span class="tt-chip">{{ $free }} available</span>
                     </div>
 
-                    <div class="col-lg-4">
-                        <div class="sidebar single-content-sidebar mb-0">
-
-                            <div class="sidebar-widget single-content-widget">
-
-                                <form action="{{ route('frontend.confirm.hotel.booking', $hotel->id) }}">
-                                    @csrf
-
-                                    <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
-                                    <input type="hidden" name="total_price" class="total_price" value="{{ $rooms->min('price_per_night') }}">
-                                    <input type="hidden" name="duration" id="duration" value="1">
-
-                                    <div class="sidebar-widget-item">
-                                        <div class="sidebar-book-title-wrap mb-3">
-                                            <h3>Popular</h3>
-                                            <p>
-                                                @if ($hotel->discount_price > 0)
-                                                    <span class="text-form">Starts from</span><span class="text-value ms-2 me-1">৳<span id="total_price">{{ $rooms->min('price_per_night') - ($rooms->min('price_per_night') * $hotel->discount_price) / 100 }}</span></span>
-                                                    <span class="before-price">৳{{ $rooms->min('price_per_night') }}</span>
-                                                @else
-                                                    <span class="text-form">Starts from</span><span class="text-value ms-2 me-1">৳{{ $rooms->min('price_per_night') }}</span>
-                                                @endif
-                                                /per night
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div class="sidebar-widget-item">
-                                        <div class="contact-form-action">
-                                            <div class="input-box">
-                                                <label class="label-text">Check In</label>
-                                                <div class="form-group">
-                                                    <input type="date" id="check_in_date" class="form-control" name="check_in_date" value="{{ \Carbon\Carbon::now()->toDateString() }}" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
-                                                </div>
-                                            </div>
-                                            <div class="input-box">
-                                                <label class="label-text">Check Out</label>
-                                                <div class="form-group">
-                                                    <input type="date" id="check_out_date" class="form-control" name="check_out_date" value="{{ \Carbon\Carbon::now()->addDay()->toDateString() }}" min="{{ \Carbon\Carbon::now()->toDateString() }}" required>
-                                                </div>
-                                            </div>
-
-                                            <div class="input-box">
-                                                <label class="label-text">Room Types</label>
-                                                <div class="form-group select2-container-wrapper">
-                                                    <div class="select-contain w-auto">
-                                                        <select class="select-contain-select" id="room_id" name="room_id" required>
-                                                            <option value="">- SELECT ROOM TYPE -</option>
-                                                            @foreach ($rooms as $room_type)
-                                                                <option value="{{ $room_type->id }}" {{ $loop->first ? 'selected' : '' }}>
-                                                                    {{ ucwords($room_type->room_type) }} (Capacity: {{ $room_type->capacity }}, Price: ৳{{ $room_type->price_per_night }})
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
-                                                <label class="font-size-16">Adults <span>Age 18+</span></label>
-                                                <div class="qtyBtn d-flex align-items-center">
-                                                    <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="adults" value="{{ $rooms->first()->capacity }}" id="adults" required />
-                                                    <div class="qtyInc"><i class="la la-plus"></i></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
-                                                <label class="font-size-16">Children <span>2-12 years old</span></label>
-                                                <div class="qtyBtn d-flex align-items-center">
-                                                    <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="children" value="0" required />
-                                                    <div class="qtyInc"><i class="la la-plus"></i></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="qty-box mb-2 d-flex align-items-center justify-content-between">
-                                                <label class="font-size-16">Infants <span>0-2 years old</span></label>
-                                                <div class="qtyBtn d-flex align-items-center">
-                                                    <div class="qtyDec"><i class="la la-minus"></i></div>
-                                                    <input type="text" name="infants" value="0" required />
-                                                    <div class="qtyInc"><i class="la la-plus"></i></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="btn-box pt-2">
-                                                <button type="submit" class="theme-btn text-center w-100 mb-2"><i class="la la-shopping-cart me-2 font-size-18"></i>
-                                                    Book Now
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </form>
-
-                            </div>
-
-                            <div class="sidebar-widget single-content-widget">
-                                <h3 class="title stroke-shape">Why Book With Us?</h3>
-                                <div class="sidebar-list">
-                                    <ul class="list-items">
-                                        <li>
-                                            <i class="la la-dollar icon-element me-2"></i>No-hassle best price guarantee
-                                        </li>
-                                        <li>
-                                            <i class="la la-microphone icon-element me-2"></i>Customer care available 24/7
-                                        </li>
-                                        <li>
-                                            <i class="la la-thumbs-up icon-element me-2"></i>Hand-picked Tours & Activities
-                                        </li>
-                                        <li>
-                                            <i class="la la-file-text icon-element me-2"></i>Free Travel Insureance
-                                        </li>
-                                    </ul>
+                    @forelse ($hotel->rooms as $room)
+                        @php
+                            $price = $room->nightlyPrice($discount);
+                            $image = asset($room->image ?: $hotel->photos()[0]);
+                        @endphp
+                        <article class="tt-card mb-3 overflow-hidden tt-room" data-id="{{ $room->id }}" data-name="{{ $room->title() }}" data-price="{{ $price }}" data-capacity="{{ $room->capacity }}" data-extra="{{ (float) $room->extra_person_price }}" data-max="{{ $room->maxPersons() }}">
+                            <div class="row g-0">
+                                <div class="col-md-3 position-relative">
+                                    <a href="{{ $image }}" data-fancybox="rooms" data-caption="{{ $room->title() }}">
+                                        <img src="{{ $image }}" alt="{{ $room->title() }}" class="tt-room-img">
+                                    </a>
+                                    @if ($discount > 0)
+                                        <span class="tt-badge tt-off">{{ $discount }}% OFF</span>
+                                    @endif
                                 </div>
-                                <!-- end sidebar-list -->
-                            </div>
-
-                            <div class="sidebar-widget single-content-widget">
-                                <h3 class="title stroke-shape">Get a Question?</h3>
-                                <p class="font-size-14 line-height-24">
-                                    Do not hesitate to give us a call. We are an expert team and we are happy to talk to you.
-                                </p>
-                                <div class="sidebar-list pt-3">
-                                    <ul class="list-items">
-                                        <li>
-                                            <i class="la la-map-marker icon-element me-2"></i>
-                                            <a>{{ siteSetting()->site_address }}</a>
-                                        </li>
-                                        <li>
-                                            <i class="la la-phone icon-element me-2"></i>
-                                            <a href="tel:{{ siteSetting()->site_phone }}">{{ siteSetting()->site_phone }}</a>
-                                        </li>
-                                        @if (!empty(siteSetting()->site_phone_alter))
-                                            <li><i class="fa-solid fa-phone-volume"></i> <a href="tel:{{ siteSetting()->site_phone_alter }}">{{ siteSetting()->site_phone_alter }}</a></li>
+                                <div class="col-md-6 p-3">
+                                    <h3 class="font-size-18 font-weight-bold mb-2">{{ $room->title() }}</h3>
+                                    <div class="tt-chips mb-2">
+                                        <span class="tt-chip">{{ ucwords($room->room_type) }}</span>
+                                        <span class="tt-chip"><i class="la la-users"></i> {{ $room->capacity }} Adults</span>
+                                        @if ($room->max_extra_guests)
+                                            <span class="tt-chip">+{{ $room->max_extra_guests }} extra allowed</span>
                                         @endif
-                                        <li>
-                                            <i class="la la-envelope icon-element me-2"></i>
-                                            <a href="mailto:{{ siteSetting()->site_email }}">{{ siteSetting()->site_email }}</a>
-                                        </li>
-                                    </ul>
+                                        @if ($room->breakfast_included)
+                                            <span class="tt-chip"><i class="la la-coffee"></i> Breakfast</span>
+                                        @endif
+                                    </div>
+                                    <div class="tt-chips">
+                                        @foreach (array_slice($room->facilityList(), 0, 5) as $facility)
+                                            <span class="tt-chip"><i class="la la-check"></i> {{ $facility }}</span>
+                                        @endforeach
+                                        @if (count($room->facilityList()) > 5)
+                                            <span class="tt-chip">+{{ count($room->facilityList()) - 5 }} more</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="col-md-3 p-3 text-md-end">
+                                    @if ($discount > 0)
+                                        <div class="tt-old">৳{{ number_format($room->price_per_night) }}</div>
+                                    @endif
+                                    <div class="tt-price">৳{{ number_format($price) }}</div>
+                                    <small class="d-block mb-2">per night</small>
+                                    <span class="tt-chip">{{ $nights }} {{ \Illuminate\Support\Str::plural('night', $nights) }}: ৳{{ number_format($price * $nights) }}</span>
                                 </div>
                             </div>
 
-                        </div>
-                    </div>
+                            <div class="d-flex flex-wrap justify-content-between gap-2 p-3 border-top">
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (['room' => 'Room Info', 'hotel' => 'Resort Info', 'policies' => 'Policies'] as $key => $label)
+                                        <button type="button" class="tt-outline" data-modal="tt-room-{{ $room->id }}" data-title="Room Details" data-open="{{ $key }}">{{ $label }}</button>
+                                    @endforeach
+                                </div>
+                                <button type="button" class="tt-btn tt-select" {{ $room->is_available ? '' : 'disabled' }}>{{ $room->is_available ? '+ Select Room' : 'Not Available' }}</button>
+                            </div>
 
+                            <div class="tt-pick p-3 border-top" hidden>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <label class="m-0"><i class="la la-users"></i> Persons
+                                        <select class="tt-input tt-persons w-auto ms-1"></select>
+                                    </label>
+                                    <label class="m-0"><i class="la la-layer-group"></i> Qty
+                                        <select class="tt-input tt-qty w-auto ms-1">
+                                            @for ($i = 1; $i <= max((int) $room->quantity, 1); $i++)
+                                                <option value="{{ $i }}">{{ $i }}</option>
+                                            @endfor
+                                        </select>
+                                    </label>
+                                </div>
+                                <strong>Total: ৳<span class="tt-room-total"></span> / night</strong>
+                                <button type="button" class="tt-btn tt-add">Add to Cart</button>
+                            </div>
+
+                            <template id="tt-room-{{ $room->id }}">
+                                <div class="tt-tabs">
+                                    <button type="button" data-tab="room">Room Info</button>
+                                    <button type="button" data-tab="hotel">Resort Info</button>
+                                    <button type="button" data-tab="policies">Policies</button>
+                                </div>
+                                <div class="tt-pane" data-pane="room">
+                                    <div class="tt-rate">
+                                        <div><small>RATE PER NIGHT</small>
+                                            <div class="font-size-28 font-weight-bold">৳{{ number_format($price) }}</div>
+                                        </div>
+                                        @if ($room->max_extra_guests)
+                                            <div class="text-end"><small>EXTRA PERSON</small>
+                                                <div class="font-weight-bold">+৳{{ number_format($room->extra_person_price) }} / person</div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="tt-title">Key Details</div>
+                                    <div class="tt-grid">
+                                        <div><small>Room type</small>{{ ucwords($room->room_type) }}</div>
+                                        <div><small>Base capacity</small>{{ $room->capacity }} Adults</div>
+                                        <div><small>Extra guests</small>{{ $room->max_extra_guests ? 'Up to ' . $room->max_extra_guests : 'Not allowed' }}</div>
+                                        <div><small>Breakfast</small>{{ $room->breakfast_included ? 'Included' : 'Not included' }}</div>
+                                        <div><small>Check-in</small>{{ $hotel->check_in_time ?: 'N/A' }}</div>
+                                        <div><small>Check-out</small>{{ $hotel->check_out_time ?: 'N/A' }}</div>
+                                    </div>
+                                    @if ($room->facilityList())
+                                        <div class="tt-title">Room Facilities</div>
+                                        <div class="tt-chips">
+                                            @foreach ($room->facilityList() as $facility)
+                                                <span class="tt-chip"><i class="la la-check-circle"></i> {{ $facility }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="tt-pane" data-pane="hotel">
+                                    <div class="tt-title">About</div>
+                                    {!! $hotel->description !!}
+                                </div>
+                                <div class="tt-pane" data-pane="policies">
+                                    @include('frontend.booking.policies')
+                                </div>
+                            </template>
+                        </article>
+                    @empty
+                        <div class="tt-card p-4 text-center">No rooms added yet.</div>
+                    @endforelse
+                </div>
+
+                <div class="col-lg-4">
+                    <form method="post" action="{{ route('frontend.hotel.checkout.store') }}" class="tt-card tt-cart overflow-hidden">
+                        @csrf
+                        <input type="hidden" name="hotel_id" value="{{ $hotel->id }}">
+                        <input type="hidden" name="check_in" value="{{ $checkIn->toDateString() }}">
+                        <input type="hidden" name="check_out" value="{{ $checkOut->toDateString() }}">
+                        <div class="tt-head"><span><i class="la la-shopping-cart"></i> Your Selection</span><span class="tt-chip text-dark" id="tt-cart-count">0</span></div>
+                        <div class="p-3">
+                            <div class="tt-grid mb-3">
+                                <div><small>Check-in</small>{{ $checkIn->format('d M Y') }}</div>
+                                <div><small>Check-out</small>{{ $checkOut->format('d M Y') }}</div>
+                            </div>
+                            <div id="tt-cart-items"></div>
+                            <p class="text-center py-3" id="tt-cart-empty">Select a room to start your booking</p>
+                            <div class="d-flex justify-content-between border-top py-3">
+                                <span>Subtotal ({{ $nights }} {{ \Illuminate\Support\Str::plural('night', $nights) }})</span>
+                                <strong class="tt-price">৳<span id="tt-subtotal">0</span></strong>
+                            </div>
+                            <button type="submit" class="tt-btn w-100" id="tt-checkout" disabled>Proceed to Checkout</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
-
     </section>
 
-    {{-- #################### Total Price (Include Number of days count) Script #################### --}}
+    <style>
+        .tt-hero { position: relative; height: 340px; background: #0d233e; }
+        .tt-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+        .tt-hero > img.active { opacity: 1; }
+        .tt-hero-text { position: absolute; inset: auto 0 0; padding: 60px 0 20px; color: #fff; background: linear-gradient(transparent, rgba(13, 35, 62, .9)); }
+        .tt-room-img { width: 100%; height: 100%; min-height: 180px; object-fit: cover; }
+        .tt-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #f8fafd; }
+        .tt-pick[hidden] { display: none; }
+        .tt-cart { position: sticky; top: 90px; }
+    </style>
+
+    @include('frontend.booking.assets')
+
     <script>
-        $(document).ready(function() {
-            // Function to calculate total days
-            function calculateTotalDays() {
-                let check_in_date = $('#check_in_date').val();
-                let check_out_date = $('#check_out_date').val();
+        document.addEventListener('DOMContentLoaded', function() {
+            const nights = {{ $nights }};
+            const items = document.getElementById('tt-cart-items');
+            const cart = new Map();
+            const money = value => value.toLocaleString('en-US');
 
-                // Ensure both dates are valid
-                if (check_in_date && check_out_date) {
-                    let days = Math.round((new Date(check_out_date) - new Date(check_in_date)) / (1000 * 60 * 60 *
-                        24));
-                    return days >= 0 ? days : 0; // Return 0 if the difference is negative
-                }
-                return 0;
-            }
+            function render() {
+                let total = 0;
+                items.innerHTML = '';
 
-            // Function to update total price
-            function updateTotalPrice() {
-                let room_id = $('#room_id').val();
-                let totalDays = calculateTotalDays();
-                if (totalDays == 0) {
-                    totalDays = 1;
-                }
-                let duration = $('#duration').val(totalDays);
+                cart.forEach((item, id) => {
+                    total += item.price * nights;
 
-                // Ensure valid room ID and total days before making AJAX call
-                if (room_id && totalDays > 0) {
-                    $.ajax({
-                        url: "{{ route('admin.hotel-booking.show-total-price') }}",
-                        type: 'POST',
-                        data: {
-                            room_id: room_id,
-                            _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                            // console.log(response);
-                            console.log(response.capacity);
-                            if (response && response.price_per_night) {
-                                let totalPrice = response.price_per_night * totalDays;
-                                $("#total_price").text(totalPrice);
-                                $(".total_price").val(totalPrice);
-                                $("#adults").val(response.capacity);
-                                console.log(`Total Price: ${totalPrice}`);
-                            } else {
-                                console.error('Invalid response data');
-                                $("#total_price").text('');
-                                $(".total_price").val('');
-                                $("#adults").val(response.capacity);
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error(`AJAX Error: ${error}`);
-                        }
+                    const row = document.createElement('div');
+                    row.className = 'd-flex justify-content-between align-items-center border-top py-2';
+                    row.innerHTML = '<div><strong></strong><small class="d-block"></small></div>' +
+                        '<div><span class="me-2"></span><button type="button" class="tt-outline" aria-label="Remove">&times;</button></div>' +
+                        '<input type="hidden">';
+                    row.querySelector('strong').textContent = item.name;
+                    row.querySelector('small').textContent = item.qty + ' room(s), ' + item.persons + ' person(s)';
+                    row.querySelector('span').textContent = '৳' + money(item.price * nights);
+
+                    const input = row.querySelector('input');
+                    input.name = `rooms[${id}][persons]`;
+                    input.value = item.persons;
+
+                    const qtyInput = input.cloneNode();
+                    qtyInput.name = `rooms[${id}][qty]`;
+                    qtyInput.value = item.qty;
+                    row.appendChild(qtyInput);
+
+                    row.querySelector('button').addEventListener('click', () => {
+                        cart.delete(id);
+                        render();
                     });
-                } else {
-                    $("#total_price").text('');
-                    $(".total_price").val('');
+
+                    items.appendChild(row);
+                });
+
+                document.getElementById('tt-cart-count').textContent = cart.size;
+                document.getElementById('tt-subtotal').textContent = money(total);
+                document.getElementById('tt-cart-empty').hidden = cart.size > 0;
+                document.getElementById('tt-checkout').disabled = !cart.size;
+
+                document.querySelectorAll('.tt-room').forEach(room => {
+                    room.querySelector('.tt-add').textContent = cart.has(room.dataset.id) ? 'Update Cart' : 'Add to Cart';
+                });
+            }
+
+            document.querySelectorAll('.tt-room').forEach(room => {
+                const pick = room.querySelector('.tt-pick');
+                const persons = room.querySelector('.tt-persons');
+                const qty = room.querySelector('.tt-qty');
+                const price = () => room.dataset.price * qty.value +
+                    Math.max(persons.value - room.dataset.capacity * qty.value, 0) * room.dataset.extra;
+                const update = () => room.querySelector('.tt-room-total').textContent = money(price());
+
+                // Persons range follows the selected quantity
+                function fillPersons() {
+                    const base = room.dataset.capacity * qty.value;
+                    persons.innerHTML = '';
+
+                    for (let i = base; i <= room.dataset.max * qty.value; i++) {
+                        persons.add(new Option(i, i));
+                    }
+
+                    update();
                 }
-            }
 
-            // Update total days display
-            function updateTotalDaysDisplay() {
-                let totalDays = calculateTotalDays();
-                $('#total_days').text(`Total Days: ${totalDays}`); // Optional: Display total days
-            }
-
-            // Bind events to check_in_date, check_out_date, and room_id
-            $('#check_in_date, #check_out_date').on('keyup change', function() {
-                updateTotalDaysDisplay();
-                updateTotalPrice(); // Update price on date changes
+                fillPersons();
+                qty.addEventListener('change', fillPersons);
+                persons.addEventListener('change', update);
+                room.querySelector('.tt-select').addEventListener('click', () => {
+                    pick.hidden = !pick.hidden;
+                    update();
+                });
+                room.querySelector('.tt-add').addEventListener('click', () => {
+                    cart.set(room.dataset.id, {
+                        name: room.dataset.name,
+                        persons: persons.value,
+                        qty: qty.value,
+                        price: price()
+                    });
+                    render();
+                });
             });
 
-            $('#room_id').on('change', function() {
-                updateTotalPrice(); // Update price on room change
-            });
+            // Hero slider, 3s
+            const slides = document.querySelectorAll('.tt-hero > img');
+            let slide = 0;
+
+            if (slides.length > 1) {
+                setInterval(() => {
+                    slides[slide].classList.remove('active');
+                    slide = (slide + 1) % slides.length;
+                    slides[slide].classList.add('active');
+                }, 3000);
+            }
         });
     </script>
-
-
 
 @endsection

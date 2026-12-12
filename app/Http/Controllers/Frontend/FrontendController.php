@@ -122,13 +122,13 @@ class FrontendController extends Controller
         return view('frontend.pages.hotel', compact('hotel'));
     }
 
-    public function HotelDetails($slug)
+    public function HotelDetails($slug, Request $request)
     {
-        $hotel = Hotel::where('slug', $slug)->first();
+        $hotel = Hotel::where('status', 'active')->where('slug', $slug)->with('rooms')->firstOrFail();
 
-        $rooms = HotelRoom::where('hotel_id', $hotel->id)->get();
+        [$checkIn, $checkOut, $nights] = HotelCheckoutController::stay($request->check_in, $request->check_out);
 
-        return view('frontend.details.hotel_details', compact('hotel', 'rooms'));
+        return view('frontend.details.hotel_details', compact('hotel', 'checkIn', 'checkOut', 'nights'));
     } // End Method
 
     public function Visa()
@@ -237,11 +237,15 @@ class FrontendController extends Controller
         return response()->json($Hotels);
     }
 
-    public function HotelsAvailable($city)
+    public function HotelsAvailable($city, Request $request)
     {
-        $hotels = Hotel::where('status', 'active')->where('city', $city)->orderBy('created_at', 'desc')->get();
+        $hotels = Hotel::where('status', 'active')->where('city', $city)->with('rooms')->latest()->get();
 
-        return view('frontend.pages.hotels_available', compact('hotels', 'city'));
+        $cities = Hotel::where('status', 'active')->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+
+        [$checkIn, $checkOut, $nights] = HotelCheckoutController::stay($request->check_in, $request->check_out);
+
+        return view('frontend.pages.hotels_available', compact('hotels', 'city', 'cities', 'checkIn', 'checkOut', 'nights'));
     }
 
     public function FrontendFlightBookingStore(Request $request)

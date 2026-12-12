@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class HotelRoomController extends Controller
 {
@@ -67,6 +69,7 @@ class HotelRoomController extends Controller
             $data->price_per_night = $request->price_per_night;
             $data->capacity = $request->capacity;
             $data->is_available = $request->is_available;
+            $this->fillBookingFields($data, $request);
             $data->save();
 
             DB::commit();
@@ -140,6 +143,7 @@ class HotelRoomController extends Controller
             $data->price_per_night = $request->price_per_night;
             $data->capacity = $request->capacity;
             $data->is_available = $request->is_available;
+            $this->fillBookingFields($data, $request);
             $data->save();
 
             DB::commit();
@@ -158,6 +162,25 @@ class HotelRoomController extends Controller
         }
     }
 
+    private function fillBookingFields(HotelRoom $room, Request $request): void
+    {
+        $room->name = $request->name;
+        $room->quantity = max((int) $request->quantity, 1);
+        $room->facilities = $request->facilities;
+        $room->extra_person_price = $request->extra_person_price ?: 0;
+        $room->max_extra_guests = $request->max_extra_guests ?: 0;
+        $room->breakfast_included = $request->boolean('breakfast_included');
+
+        if ($request->file('image')) {
+            if ($room->image && file_exists(base_path('public/' . $room->image))) {
+                unlink(base_path('public/' . $room->image));
+            }
+            $name = 'room-' . hexdec(uniqid()) . '.jpg';
+            (new ImageManager(new Driver()))->read($request->file('image'))->cover(786, 442)->toJpeg(80)->save(base_path('public/uploads/hotels/' . $name));
+            $room->image = 'uploads/hotels/' . $name;
+        }
+    }
+
     public function HotelRoomDelete($id)
     {
         DB::beginTransaction();
@@ -165,6 +188,9 @@ class HotelRoomController extends Controller
         try {
             $hotel = HotelRoom::find($id);
 
+            if ($hotel->image && file_exists(base_path('public/' . $hotel->image))) {
+                unlink(base_path('public/' . $hotel->image));
+            }
             $hotel->delete();
 
             DB::commit();

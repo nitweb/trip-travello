@@ -75,6 +75,25 @@
             background: linear-gradient(to bottom, rgba(40, 125, 250, .15) 35%, rgba(13, 35, 62, .9));
         }
 
+        /* Glossy shine sweep on center card hover */
+        .mpd-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -75%;
+            z-index: 2;
+            width: 55%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+            transform: skewX(-20deg);
+            transition: left .8s ease;
+            pointer-events: none;
+        }
+
+        .mpd-card.is-active:hover::before {
+            left: 130%;
+        }
+
         .mpd-badge,
         .mpd-name,
         .mpd-ghost {
@@ -192,6 +211,7 @@
                     card.style.zIndex = 10 - pos;
                     card.style.pointerEvents = pos === 4 ? 'none' : '';
                     card.tabIndex = pos ? -1 : 0;
+                    card.classList.toggle('is-active', pos === 0);
                 });
             }
 

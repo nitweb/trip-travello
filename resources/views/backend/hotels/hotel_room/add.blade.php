@@ -27,7 +27,7 @@
 
                                 @include('widgets.errors')
 
-                                <form id="form" action="{{ route('admin.hotel-room.store') }}" method="post" data-parsley-validate>
+                                <form id="form" action="{{ route('admin.hotel-room.store') }}" method="post" enctype="multipart/form-data" data-parsley-validate>
 
                                     @csrf
 
@@ -80,6 +80,8 @@
                                             </select>
                                         </div>
                                     </div>
+
+                                    @include('backend.hotels.hotel_room.partials.booking_fields')
 
                                     <div class="form-group row mb-4">
                                         <div class="col-md-8">

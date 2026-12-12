@@ -380,7 +380,7 @@ class UserController extends Controller
                     'alert-type' => 'success',
                 ];
 
-                return redirect()->route('user.profile')->with($notification);
+                return redirect()->intended(route('user.profile'))->with($notification);
             }
 
             return $this->loginFailed($request, 'Login Failed', 'Phone or Password is not valid', 401);

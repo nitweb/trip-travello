@@ -521,3 +521,13 @@ Route::post('/frontend/flight-booking/store', [FrontendController::class, 'Front
 
 require __DIR__ . '/auth.php';
 
+
+// Frontend Hotel Checkout (multiple rooms)
+Route::controller(\App\Http\Controllers\Frontend\HotelCheckoutController::class)
+    ->prefix('hotel-checkout')
+    ->name('frontend.hotel.checkout.')
+    ->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::post('/', 'store')->name('store');
+        Route::post('/confirm', 'confirm')->name('confirm');
+    });
